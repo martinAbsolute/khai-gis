@@ -1,8 +1,8 @@
-import { fetchQuery } from "convex/nextjs";
-import { cacheLife, cacheTag } from "next/cache";
-import { api } from "@/convex/_generated/api";
-import type { Locale } from "@/i18n/routing";
-import type { AlbumKind, NewsCategory } from "@/convex/model";
+import { fetchQuery } from "convex/nextjs"
+import { cacheLife, cacheTag } from "next/cache"
+import { api } from "@/convex/_generated/api"
+import type { AlbumKind, NewsCategory } from "@/convex/model"
+import type { Locale } from "@/i18n/routing"
 
 /*
  * Cached reads of published content from Convex for the public site.
@@ -12,61 +12,61 @@ import type { AlbumKind, NewsCategory } from "@/convex/model";
  * page keeps its last good copy for a month if Convex can't be reached.
  */
 
-export const contentTags = ["posts", "albums", "staff"] as const;
-export type ContentTag = (typeof contentTags)[number];
+export const contentTags = ["posts", "albums", "staff"] as const
+export type ContentTag = (typeof contentTags)[number]
 
 export async function getPublishedPosts(locale: Locale, category?: NewsCategory) {
-  "use cache";
-  cacheTag("posts");
-  cacheLife("content");
-  return await fetchQuery(api.posts.listPublished, { locale, category });
+  "use cache"
+  cacheTag("posts")
+  cacheLife("content")
+  return await fetchQuery(api.posts.listPublished, { locale, category })
 }
 
 export async function getLatestPublishedPosts(locale: Locale, limit: number) {
-  "use cache";
-  cacheTag("posts");
-  cacheLife("content");
-  return await fetchQuery(api.posts.listPublished, { locale, limit });
+  "use cache"
+  cacheTag("posts")
+  cacheLife("content")
+  return await fetchQuery(api.posts.listPublished, { locale, limit })
 }
 
 export async function getPublishedPost(locale: Locale, slug: string) {
-  "use cache";
-  cacheTag("posts");
-  cacheLife("content");
-  return await fetchQuery(api.posts.getPublished, { locale, slug });
+  "use cache"
+  cacheTag("posts")
+  cacheLife("content")
+  return await fetchQuery(api.posts.getPublished, { locale, slug })
 }
 
 export async function getPublishedPostSlugs() {
-  "use cache";
-  cacheTag("posts");
-  cacheLife("content");
-  return await fetchQuery(api.posts.publishedSlugs, {});
+  "use cache"
+  cacheTag("posts")
+  cacheLife("content")
+  return await fetchQuery(api.posts.publishedSlugs, {})
 }
 
 export async function getPublishedAlbums(kind: AlbumKind, locale: Locale) {
-  "use cache";
-  cacheTag("albums");
-  cacheLife("content");
-  return await fetchQuery(api.albums.listPublished, { kind, locale });
+  "use cache"
+  cacheTag("albums")
+  cacheLife("content")
+  return await fetchQuery(api.albums.listPublished, { kind, locale })
 }
 
 export async function getPublishedAlbum(kind: AlbumKind, locale: Locale, slug: string) {
-  "use cache";
-  cacheTag("albums");
-  cacheLife("content");
-  return await fetchQuery(api.albums.getPublished, { kind, locale, slug });
+  "use cache"
+  cacheTag("albums")
+  cacheLife("content")
+  return await fetchQuery(api.albums.getPublished, { kind, locale, slug })
 }
 
 export async function getPublishedAlbumSlugs(kind: AlbumKind) {
-  "use cache";
-  cacheTag("albums");
-  cacheLife("content");
-  return await fetchQuery(api.albums.publishedSlugs, { kind });
+  "use cache"
+  cacheTag("albums")
+  cacheLife("content")
+  return await fetchQuery(api.albums.publishedSlugs, { kind })
 }
 
 export async function getVisibleStaff(locale: Locale) {
-  "use cache";
-  cacheTag("staff");
-  cacheLife("content");
-  return await fetchQuery(api.staff.listVisible, { locale });
+  "use cache"
+  cacheTag("staff")
+  cacheLife("content")
+  return await fetchQuery(api.staff.listVisible, { locale })
 }

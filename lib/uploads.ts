@@ -22,9 +22,9 @@ export const uploadKinds = {
     maxBytes: 50 * 1024 * 1024,
     accept: ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.txt,.jpg,.jpeg,.png",
   },
-} as const satisfies Record<string, { contentTypes: string[]; maxBytes: number; accept: string }>;
+} as const satisfies Record<string, { contentTypes: string[]; maxBytes: number; accept: string }>
 
-export type UploadKind = keyof typeof uploadKinds;
+export type UploadKind = keyof typeof uploadKinds
 
 /** Blob folders, so the store stays browsable. */
-export type UploadFolder = "posts" | "galleries" | "museums" | "staff" | "files";
+export type UploadFolder = "posts" | "galleries" | "museums" | "staff" | "files"

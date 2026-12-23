@@ -1,29 +1,29 @@
-import { getLocale, getTranslations } from "next-intl/server";
-import { ChevronLeftIcon, ChevronRightIcon, NewspaperIcon } from "lucide-react";
-import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
-import { BrandIcon } from "@/components/site/brand-icon";
-import { EmptyState } from "@/components/site/empty-state";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import { getPosts, type NewsCategory } from "@/lib/news";
-import { social } from "@/lib/site";
-import { cn } from "@/lib/utils";
-import { NewsCard } from "./news-card";
+import { ChevronLeftIcon, ChevronRightIcon, NewspaperIcon } from "lucide-react"
+import { getLocale, getTranslations } from "next-intl/server"
+import { BrandIcon } from "@/components/site/brand-icon"
+import { EmptyState } from "@/components/site/empty-state"
+import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Link } from "@/i18n/navigation"
+import type { Locale } from "@/i18n/routing"
+import { getPosts, type NewsCategory } from "@/lib/news"
+import { social } from "@/lib/site"
+import { cn } from "@/lib/utils"
+import { NewsCard } from "./news-card"
 
-const LIST_ID = "news-list";
+const LIST_ID = "news-list"
 
 /** Category filter + post list + pager, shared by /news and /news/international. */
 export async function NewsList({ category, page = 1 }: { category?: NewsCategory; page?: number }) {
-  const locale = (await getLocale()) as Locale;
-  const t = await getTranslations("News");
-  const { posts, page: current, pageCount } = await getPosts(locale, { category, page });
-  const basePath = category === "international" ? "/news/international" : "/news";
+  const locale = (await getLocale()) as Locale
+  const t = await getTranslations("News")
+  const { posts, page: current, pageCount } = await getPosts(locale, { category, page })
+  const basePath = category === "international" ? "/news/international" : "/news"
 
   const filters = [
     { label: t("all"), href: `/news#${LIST_ID}`, active: !category },
     { label: t("internationalTitle"), href: `/news/international#${LIST_ID}`, active: category === "international" },
-  ];
+  ]
 
   return (
     // Filters and pages link to #news-list, so a click lands on the list under the header
@@ -36,7 +36,7 @@ export async function NewsList({ category, page = 1 }: { category?: NewsCategory
           {/* The newest post leads the first page. */}
           {current === 1 ? <NewsCard post={posts[0]} variant="featured" /> : null}
           <div className="flex flex-col">
-            {(current === 1 ? posts.slice(1) : posts).map((post) => (
+            {(current === 1 ? posts.slice(1) : posts).map(post => (
               <NewsCard key={post.slug} post={post} />
             ))}
           </div>
@@ -45,12 +45,7 @@ export async function NewsList({ category, page = 1 }: { category?: NewsCategory
               basePath={basePath}
               page={current}
               pageCount={pageCount}
-              labels={{
-                nav: t("pages"),
-                previous: t("previousPage"),
-                next: t("nextPage"),
-                page: (n) => t("page", { n }),
-              }}
+              labels={{ nav: t("pages"), previous: t("previousPage"), next: t("nextPage"), page: n => t("page", { n }) }}
             />
           ) : null}
         </>
@@ -68,35 +63,27 @@ export async function NewsList({ category, page = 1 }: { category?: NewsCategory
         </EmptyState>
       )}
     </div>
-  );
+  )
 }
 
-function NewsFilters({
-  label,
-  filters,
-}: {
-  label: string;
-  filters: { label: string; href: string; active: boolean }[];
-}) {
+function NewsFilters({ label, filters }: { label: string; filters: { label: string; href: string; active: boolean }[] }) {
   return (
     <nav aria-label={label} className="flex flex-wrap gap-x-6 border-b">
-      {filters.map((filter) => (
+      {filters.map(filter => (
         <Link
           key={filter.href}
           href={filter.href}
           aria-current={filter.active ? "page" : undefined}
           className={cn(
             "-mb-px inline-flex h-11 items-center border-b-2 text-xs font-semibold tracking-wider uppercase transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-            filter.active
-              ? "border-brand text-foreground"
-              : "border-transparent text-muted-foreground hover:border-brand/40 hover:text-primary",
+            filter.active ? "border-brand text-foreground" : "border-transparent text-muted-foreground hover:border-brand/40 hover:text-primary",
           )}
         >
           {filter.label}
         </Link>
       ))}
     </nav>
-  );
+  )
 }
 
 /** Placeholder while the list streams in (the page number comes from the URL). */
@@ -123,7 +110,7 @@ export function NewsListSkeleton() {
         </div>
       ))}
     </div>
-  );
+  )
 }
 
 function Pager({
@@ -132,18 +119,16 @@ function Pager({
   pageCount,
   labels,
 }: {
-  basePath: string;
-  page: number;
-  pageCount: number;
-  labels: { nav: string; previous: string; next: string; page: (n: number) => string };
+  basePath: string
+  page: number
+  pageCount: number
+  labels: { nav: string; previous: string; next: string; page: (n: number) => string }
 }) {
-  const href = (n: number) => `${n === 1 ? basePath : `${basePath}?page=${n}`}#${LIST_ID}`;
+  const href = (n: number) => `${n === 1 ? basePath : `${basePath}?page=${n}`}#${LIST_ID}`
   // First, last, and the current page with its neighbours; gaps become "…".
-  const shown = [...new Set([1, page - 1, page, page + 1, pageCount])]
-    .filter((n) => n >= 1 && n <= pageCount)
-    .sort((a, b) => a - b);
+  const shown = [...new Set([1, page - 1, page, page + 1, pageCount])].filter(n => n >= 1 && n <= pageCount).sort((a, b) => a - b)
   const square =
-    "inline-flex size-10 items-center justify-center text-sm font-semibold transition-colors hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
+    "inline-flex size-10 items-center justify-center text-sm font-semibold transition-colors hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
 
   return (
     <nav aria-label={labels.nav} className="flex items-center justify-center gap-1 border-t pt-8">
@@ -183,5 +168,5 @@ function Pager({
         </span>
       )}
     </nav>
-  );
+  )
 }

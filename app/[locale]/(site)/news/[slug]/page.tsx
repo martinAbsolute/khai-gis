@@ -1,55 +1,52 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import { notFound } from "next/navigation";
-import { getFormatter, getTranslations } from "next-intl/server";
-import { ArrowLeftIcon, DownloadIcon, FileTextIcon } from "lucide-react";
-import { Link } from "@/i18n/navigation";
-import { routing, type Locale } from "@/i18n/routing";
-import { JsonLd } from "@/components/site/json-ld";
-import { PhotoGallery } from "@/components/site/photo-gallery";
-import { RichText } from "@/components/site/rich-text";
-import { Container, SectionHeading } from "@/components/site/section";
-import { getPublishedPost, getPublishedPostSlugs } from "@/lib/content-source";
-import { absoluteUrl, metaDescription, ogImageSize, ogImageUrl } from "@/lib/seo";
-import { ids, itemBreadcrumbs } from "@/lib/structured-data";
-import { siteUrl } from "@/lib/site";
+import { ArrowLeftIcon, DownloadIcon, FileTextIcon } from "lucide-react"
+import type { Metadata } from "next"
+import { getFormatter, getTranslations } from "next-intl/server"
+import Image from "next/image"
+import { notFound } from "next/navigation"
+import { JsonLd } from "@/components/site/json-ld"
+import { PhotoGallery } from "@/components/site/photo-gallery"
+import { RichText } from "@/components/site/rich-text"
+import { Container, SectionHeading } from "@/components/site/section"
+import { Link } from "@/i18n/navigation"
+import { routing, type Locale } from "@/i18n/routing"
+import { getPublishedPost, getPublishedPostSlugs } from "@/lib/content-source"
+import { absoluteUrl, metaDescription, ogImageSize, ogImageUrl } from "@/lib/seo"
+import { siteUrl } from "@/lib/site"
+import { ids, itemBreadcrumbs } from "@/lib/structured-data"
 
-type Props = PageProps<"/[locale]/news/[slug]">;
+type Props = PageProps<"/[locale]/news/[slug]">
 
 /** Every published post in every language it exists in. */
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
-  const posts = await getPublishedPostSlugs();
-  const slugs = posts.filter((p) => params.locale === "uk" || p.hasEn).map((p) => ({ slug: p.slug }));
+  const posts = await getPublishedPostSlugs()
+  const slugs = posts.filter(p => params.locale === "uk" || p.hasEn).map(p => ({ slug: p.slug }))
   // Cache Components needs at least one param to validate the route; it 404s.
-  return slugs.length > 0 ? slugs : [{ slug: "__none__" }];
+  return slugs.length > 0 ? slugs : [{ slug: "__none__" }]
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug } = (await params) as { locale: Locale; slug: string };
-  const post = await getPublishedPost(locale, slug);
-  if (!post) return {};
-  const tm = await getTranslations({ locale, namespace: "Metadata" });
-  const ts = await getTranslations({ locale, namespace: "Seo" });
-  const href = `/news/${post.slug}`;
-  const locales = routing.locales.filter((l) => l === "uk" || post.hasEn);
-  const description = metaDescription(post.excerpt, ts("news.description"));
-  const fullTitle = tm("titleTemplate").replace("%s", post.title);
+  const { locale, slug } = (await params) as { locale: Locale; slug: string }
+  const post = await getPublishedPost(locale, slug)
+  if (!post) return {}
+  const tm = await getTranslations({ locale, namespace: "Metadata" })
+  const ts = await getTranslations({ locale, namespace: "Seo" })
+  const href = `/news/${post.slug}`
+  const locales = routing.locales.filter(l => l === "uk" || post.hasEn)
+  const description = metaDescription(post.excerpt, ts("news.description"))
+  const fullTitle = tm("titleTemplate").replace("%s", post.title)
   // The cover, or the news section's share card for a post without one.
   const images = [
     post.cover
       ? { url: post.cover.url, width: post.cover.width, height: post.cover.height, alt: post.title }
       : { url: ogImageUrl(locale, "news"), ...ogImageSize, alt: fullTitle },
-  ];
+  ]
 
   return {
     title: post.title,
     description,
     alternates: {
       canonical: absoluteUrl(locale, href),
-      languages: {
-        ...Object.fromEntries(locales.map((l) => [l, absoluteUrl(l, href)])),
-        "x-default": absoluteUrl("uk", href),
-      },
+      languages: { ...Object.fromEntries(locales.map(l => [l, absoluteUrl(l, href)])), "x-default": absoluteUrl("uk", href) },
     },
     openGraph: {
       type: "article",
@@ -65,18 +62,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images,
     },
     twitter: { card: "summary_large_image", title: fullTitle, description, images },
-  };
+  }
 }
 
 export default async function PostPage({ params }: Props) {
-  const { locale, slug } = (await params) as { locale: Locale; slug: string };
-  const post = await getPublishedPost(locale, slug);
-  if (!post) notFound();
+  const { locale, slug } = (await params) as { locale: Locale; slug: string }
+  const post = await getPublishedPost(locale, slug)
+  if (!post) notFound()
 
-  const t = await getTranslations({ locale, namespace: "News" });
-  const format = await getFormatter({ locale });
-  const url = absoluteUrl(locale, `/news/${post.slug}`);
-  const section = post.category === "international" ? "international" : "news";
+  const t = await getTranslations({ locale, namespace: "News" })
+  const format = await getFormatter({ locale })
+  const url = absoluteUrl(locale, `/news/${post.slug}`)
+  const section = post.category === "international" ? "international" : "news"
 
   return (
     <article>
@@ -114,9 +111,7 @@ export default async function PostPage({ params }: Props) {
           description={
             <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
               <time dateTime={post.date}>{format.dateTime(new Date(post.date), { dateStyle: "long" })}</time>
-              <span className="font-semibold tracking-wider text-primary uppercase">
-                {t(`categories.${post.category}`)}
-              </span>
+              <span className="font-semibold tracking-wider text-primary uppercase">{t(`categories.${post.category}`)}</span>
             </span>
           }
         />
@@ -126,14 +121,7 @@ export default async function PostPage({ params }: Props) {
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-10">
           {post.cover ? (
             <div className="relative aspect-[3/2] overflow-hidden bg-muted">
-              <Image
-                src={post.cover.url}
-                alt=""
-                fill
-                preload
-                sizes="(min-width: 768px) 48rem, 100vw"
-                className="object-cover"
-              />
+              <Image src={post.cover.url} alt="" fill preload sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
             </div>
           ) : null}
 
@@ -165,14 +153,9 @@ export default async function PostPage({ params }: Props) {
                 {t("files")}
               </h2>
               <ul className="flex flex-col divide-y border">
-                {post.files.map((file) => (
+                {post.files.map(file => (
                   <li key={file.url}>
-                    <a
-                      href={file.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center gap-3 p-4 transition-colors hover:bg-muted"
-                    >
+                    <a href={file.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 p-4 transition-colors hover:bg-muted">
                       <FileTextIcon className="size-5 shrink-0 text-primary" />
                       <span className="min-w-0 flex-1 truncate font-medium group-hover:text-primary">{file.name}</span>
                       {file.size ? (
@@ -190,5 +173,5 @@ export default async function PostPage({ params }: Props) {
         </div>
       </Container>
     </article>
-  );
+  )
 }

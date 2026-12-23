@@ -1,30 +1,28 @@
-import type { Metadata, Viewport } from "next";
-import { notFound } from "next/navigation";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { routing } from "@/i18n/routing";
-import { ConvexClientProvider } from "@/components/convex-client-provider";
-import { Toaster } from "@/components/ui/toast";
-import { siteUrl } from "@/lib/site";
-import { ogImageUrl } from "@/lib/seo";
-import { fontVariables } from "@/lib/fonts";
-import "../globals.css";
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
+import type { Metadata, Viewport } from "next"
+import { hasLocale, NextIntlClientProvider } from "next-intl"
+import { getTranslations } from "next-intl/server"
+import { notFound } from "next/navigation"
+import { ConvexClientProvider } from "@/components/convex-client-provider"
+import { Toaster } from "@/components/ui/toast"
+import { routing } from "@/i18n/routing"
+import { fontVariables } from "@/lib/fonts"
+import { ogImageUrl } from "@/lib/seo"
+import { siteUrl } from "@/lib/site"
+import "../globals.css"
 
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return routing.locales.map(locale => ({ locale }))
 }
 
-export const viewport: Viewport = {
-  themeColor: "#222222",
-};
+export const viewport: Viewport = { themeColor: "#222222" }
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) return {};
-  const t = await getTranslations({ locale, namespace: "Metadata" });
-  const ts = await getTranslations({ locale, namespace: "Seo" });
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) return {}
+  const t = await getTranslations({ locale, namespace: "Metadata" })
+  const ts = await getTranslations({ locale, namespace: "Seo" })
 
   return {
     metadataBase: new URL(siteUrl),
@@ -46,12 +44,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       images: [{ url: ogImageUrl(locale, "home"), width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image", images: [ogImageUrl(locale, "home")] },
-  };
+  }
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
 
   return (
     <html lang={locale} className={fontVariables} data-scroll-behavior="smooth">
@@ -65,5 +63,5 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <SpeedInsights />
       </body>
     </html>
-  );
+  )
 }

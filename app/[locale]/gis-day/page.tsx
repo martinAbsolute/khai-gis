@@ -1,25 +1,25 @@
-import Image from "next/image";
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { ArrowLeftIcon } from "lucide-react";
-import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
-import { Countdown } from "@/components/gis-day/countdown";
-import { LanguageSwitch } from "@/components/site/language-switch";
-import { Logo } from "@/components/site/logo";
-import { pageMetadata } from "@/lib/seo";
-import { PageStructuredData } from "@/components/site/page-structured-data";
+import { ArrowLeftIcon } from "lucide-react"
+import type { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
+import Image from "next/image"
+import { Countdown } from "@/components/gis-day/countdown"
+import { LanguageSwitch } from "@/components/site/language-switch"
+import { Logo } from "@/components/site/logo"
+import { PageStructuredData } from "@/components/site/page-structured-data"
+import { Link } from "@/i18n/navigation"
+import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo"
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/gis-day">): Promise<Metadata> {
-  const { locale } = (await params) as { locale: Locale };
-  return pageMetadata({ locale, page: "gisDay" });
+  const { locale } = (await params) as { locale: Locale }
+  return pageMetadata({ locale, page: "gisDay" })
 }
 
 /** Standalone teaser page (no site header/footer), like the original. */
 export default async function GisDayPage({ params }: PageProps<"/[locale]/gis-day">) {
-  const { locale } = (await params) as { locale: Locale };
-  const t = await getTranslations({ locale, namespace: "GisDay" });
-  const tc = await getTranslations({ locale, namespace: "Common" });
+  const { locale } = (await params) as { locale: Locale }
+  const t = await getTranslations({ locale, namespace: "GisDay" })
+  const tc = await getTranslations({ locale, namespace: "Common" })
 
   return (
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-ink text-white">
@@ -58,5 +58,5 @@ export default async function GisDayPage({ params }: PageProps<"/[locale]/gis-da
         </Link>
       </div>
     </main>
-  );
+  )
 }

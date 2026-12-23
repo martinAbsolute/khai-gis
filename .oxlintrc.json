@@ -1,30 +1,9 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "unicorn",
-    "oxc",
-    "react",
-    "react-perf",
-    "nextjs",
-    "jsx-a11y",
-    "import"
-  ],
-  "jsPlugins": [
-    "@convex-dev/eslint-plugin",
-    {
-      "name": "next-js",
-      "specifier": "@next/eslint-plugin-next"
-    }
-  ],
-  "categories": {
-    "correctness": "error"
-  },
-  "env": {
-    "browser": true,
-    "node": true,
-    "es2024": true
-  },
+  "plugins": ["typescript", "unicorn", "oxc", "react", "react-perf", "nextjs", "jsx-a11y", "import"],
+  "jsPlugins": ["@convex-dev/eslint-plugin", { "name": "next-js", "specifier": "@next/eslint-plugin-next" }],
+  "categories": { "correctness": "error" },
+  "env": { "browser": true, "node": true, "es2024": true },
   "ignorePatterns": [
     ".agents/**",
     ".claude/**",
@@ -43,17 +22,8 @@
     "react/react-in-jsx-scope": "off",
     "typescript/no-explicit-any": "error",
     "typescript/ban-ts-comment": "error",
-    "no-unused-vars": [
-      "error",
-      {
-        "argsIgnorePattern": "^_",
-        "varsIgnorePattern": "^_"
-      }
-    ],
-    "eqeqeq": [
-      "error",
-      "smart"
-    ],
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+    "eqeqeq": ["error", "smart"],
     "no-var": "error",
     "prefer-const": "error",
     "jsx-a11y/prefer-tag-over-role": "off",
@@ -88,26 +58,12 @@
     "import/no-anonymous-default-export": "warn",
     "next-js/no-location-assign-relative-destination": "error",
     "import/namespace": "off",
-    "jsx-a11y/no-autofocus": [
-      "error",
-      {
-        "ignoreNonDOM": true
-      }
-    ]
+    "jsx-a11y/no-autofocus": ["error", { "ignoreNonDOM": true }]
   },
-  "settings": {
-    "jsx-a11y": {
-      "components": {
-        "Image": "img",
-        "Link": "a"
-      }
-    }
-  },
+  "settings": { "jsx-a11y": { "components": { "Image": "img", "Link": "a" } } },
   "overrides": [
     {
-      "files": [
-        "convex/**/*.ts"
-      ],
+      "files": ["convex/**/*.ts"],
       "rules": {
         "@convex-dev/no-old-registered-function-syntax": "error",
         "@convex-dev/require-args-validator": "error",

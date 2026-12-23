@@ -1,14 +1,12 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { Logo } from "@/components/site/logo";
-import { LoginForm } from "./login-form";
+import type { Metadata } from "next"
+import Link from "next/link"
+import { Logo } from "@/components/site/logo"
+import { LoginForm } from "./login-form"
 
 /** Behind sign-in and waits on the session, so not an instant navigation. */
-export const instant = false;
+export const instant = false
 
-export const metadata: Metadata = {
-  title: "Вхід",
-};
+export const metadata: Metadata = { title: "Вхід" }
 
 export default function AdminLoginPage() {
   return (
@@ -26,5 +24,5 @@ export default function AdminLoginPage() {
         </div>
       </div>
     </main>
-  );
+  )
 }

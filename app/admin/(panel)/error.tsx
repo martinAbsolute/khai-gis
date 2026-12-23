@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { TriangleAlertIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import { TriangleAlertIcon } from "lucide-react"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 
 /** Something threw while rendering an admin page (a bad link, a lost connection). */
 export default function AdminError({ retry }: { error: unknown; retry: () => void }) {
@@ -27,5 +27,5 @@ export default function AdminError({ retry }: { error: unknown; retry: () => voi
         </EmptyContent>
       </Empty>
     </main>
-  );
+  )
 }

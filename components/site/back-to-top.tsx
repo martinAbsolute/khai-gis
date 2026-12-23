@@ -1,29 +1,29 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
-import { ArrowUpIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ArrowUpIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { useEffect, useState } from "react"
+import { cn } from "@/lib/utils"
 
 /** Green square "back to top" button, shown after scrolling a screen. */
 export function BackToTop() {
-  const t = useTranslations("Common");
-  const [visible, setVisible] = useState(false);
+  const t = useTranslations("Common")
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const onScroll = () => setVisible(window.scrollY > window.innerHeight)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   return (
     <button
       type="button"
       onClick={() => {
-        const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
-        document.getElementById("main")?.focus({ preventScroll: true });
+        const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" })
+        document.getElementById("main")?.focus({ preventScroll: true })
       }}
       aria-label={t("backToTop")}
       title={t("backToTop")}
@@ -36,5 +36,5 @@ export function BackToTop() {
     >
       <ArrowUpIcon className="size-5" aria-hidden="true" />
     </button>
-  );
+  )
 }

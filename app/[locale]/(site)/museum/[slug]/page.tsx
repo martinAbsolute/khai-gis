@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
-import type { Locale } from "@/i18n/routing";
-import { AlbumDetail, AlbumDetailSkeleton, albumMetadata, albumStaticParams } from "@/components/albums/album-pages";
+import type { Metadata } from "next"
+import { Suspense } from "react"
+import { AlbumDetail, AlbumDetailSkeleton, albumMetadata, albumStaticParams } from "@/components/albums/album-pages"
+import type { Locale } from "@/i18n/routing"
 
-type Props = PageProps<"/[locale]/museum/[slug]">;
+type Props = PageProps<"/[locale]/museum/[slug]">
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
-  return albumStaticParams("museum", params.locale);
+  return albumStaticParams("museum", params.locale)
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug } = (await params) as { locale: Locale; slug: string };
-  return albumMetadata("museum", locale, slug);
+  const { locale, slug } = (await params) as { locale: Locale; slug: string }
+  return albumMetadata("museum", locale, slug)
 }
 
 export default function Page({ params }: Props) {
@@ -21,10 +21,10 @@ export default function Page({ params }: Props) {
     <Suspense fallback={<AlbumDetailSkeleton />}>
       <Album params={params} />
     </Suspense>
-  );
+  )
 }
 
 async function Album({ params }: Pick<Props, "params">) {
-  const { locale, slug } = (await params) as { locale: Locale; slug: string };
-  return <AlbumDetail kind="museum" locale={locale} slug={slug} />;
+  const { locale, slug } = (await params) as { locale: Locale; slug: string }
+  return <AlbumDetail kind="museum" locale={locale} slug={slug} />
 }

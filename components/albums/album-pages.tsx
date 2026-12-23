@@ -1,29 +1,29 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import { notFound } from "next/navigation";
-import { getFormatter, getTranslations } from "next-intl/server";
-import { ArrowLeftIcon, ImagesIcon, LandmarkIcon } from "lucide-react";
-import type { AlbumKind } from "@/convex/model";
-import { Link } from "@/i18n/navigation";
-import { routing, type Locale } from "@/i18n/routing";
-import { EmptyState } from "@/components/site/empty-state";
-import { JsonLd } from "@/components/site/json-ld";
-import { PhotoGallery } from "@/components/site/photo-gallery";
-import { Container } from "@/components/site/section";
-import { getPublishedAlbum, getPublishedAlbums, getPublishedAlbumSlugs } from "@/lib/content-source";
-import { absoluteUrl, metaDescription, ogImageSize, ogImageUrl } from "@/lib/seo";
-import { ids, itemBreadcrumbs } from "@/lib/structured-data";
-import { cn } from "@/lib/utils";
+import { ArrowLeftIcon, ImagesIcon, LandmarkIcon } from "lucide-react"
+import type { Metadata } from "next"
+import { getFormatter, getTranslations } from "next-intl/server"
+import Image from "next/image"
+import { notFound } from "next/navigation"
+import { EmptyState } from "@/components/site/empty-state"
+import { JsonLd } from "@/components/site/json-ld"
+import { PhotoGallery } from "@/components/site/photo-gallery"
+import { Container } from "@/components/site/section"
+import type { AlbumKind } from "@/convex/model"
+import { Link } from "@/i18n/navigation"
+import { routing, type Locale } from "@/i18n/routing"
+import { getPublishedAlbum, getPublishedAlbums, getPublishedAlbumSlugs } from "@/lib/content-source"
+import { absoluteUrl, metaDescription, ogImageSize, ogImageUrl } from "@/lib/seo"
+import { ids, itemBreadcrumbs } from "@/lib/structured-data"
+import { cn } from "@/lib/utils"
 
 /*
  * Galleries and museum collections are the same thing in Convex (an album of
  * pictures with captions); these render both, worded per kind.
  */
 
-const pathOf: Record<AlbumKind, "/gallery" | "/museum"> = { gallery: "/gallery", museum: "/museum" };
-const namespaceOf = { gallery: "Gallery", museum: "Museum" } as const;
+const pathOf: Record<AlbumKind, "/gallery" | "/museum"> = { gallery: "/gallery", museum: "/museum" }
+const namespaceOf = { gallery: "Gallery", museum: "Museum" } as const
 
-type AlbumCard = Awaited<ReturnType<typeof getPublishedAlbums>>["albums"][number];
+type AlbumCard = Awaited<ReturnType<typeof getPublishedAlbums>>["albums"][number]
 
 /*
  * Index tiles sit in a 6-column grid on large screens and 2 on small ones.
@@ -31,66 +31,49 @@ type AlbumCard = Awaited<ReturnType<typeof getPublishedAlbums>>["albums"][number
  * the rest go three to a row (museum: two), and the last row's tiles widen to
  * fill it, so a section never ends with a gap.
  */
-type TileSize = "feature" | 2 | 3 | 6;
-const lgSpan: Record<TileSize, string> = {
-  feature: "lg:col-span-4 lg:row-span-2",
-  2: "lg:col-span-2",
-  3: "lg:col-span-3",
-  6: "lg:col-span-6",
-};
+type TileSize = "feature" | 2 | 3 | 6
+const lgSpan: Record<TileSize, string> = { feature: "lg:col-span-4 lg:row-span-2", 2: "lg:col-span-2", 3: "lg:col-span-3", 6: "lg:col-span-6" }
 
 function tileLayout(count: number, perRow: 2 | 3, featured: boolean) {
-  const start = featured && count >= 3 ? 3 : 0;
-  const remainder = (count - start) % perRow;
+  const start = featured && count >= 3 ? 3 : 0
+  const remainder = (count - start) % perRow
   const lg = Array.from({ length: count }, (_, i): TileSize => {
-    if (start && i === 0) return "feature";
-    if (i < start) return 2;
-    if (remainder && i >= count - remainder) return (6 / remainder) as 3 | 6;
-    return (6 / perRow) as 2 | 3;
-  });
+    if (start && i === 0) return "feature"
+    if (i < start) return 2
+    if (remainder && i >= count - remainder) return (6 / remainder) as 3 | 6
+    return (6 / perRow) as 2 | 3
+  })
   // Two columns below lg: the featured tile spans both; an odd one out at the end too.
-  const small = count - (start ? 1 : 0);
-  const sm = Array.from(
-    { length: count },
-    (_, i) => (start && i === 0) || (small % 2 === 1 && i === count - 1 && count > 1),
-  );
-  return lg.map((size, i) => ({ size, wide: sm[i] }));
+  const small = count - (start ? 1 : 0)
+  const sm = Array.from({ length: count }, (_, i) => (start && i === 0) || (small % 2 === 1 && i === count - 1 && count > 1))
+  return lg.map((size, i) => ({ size, wide: sm[i] }))
 }
 
 /** The album grid on /gallery (grouped by category) and /museum. */
 export async function AlbumIndex({ kind, locale }: { kind: AlbumKind; locale: Locale }) {
-  const t = await getTranslations({ locale, namespace: namespaceOf[kind] });
-  const tg = await getTranslations({ locale, namespace: "Gallery" });
-  const { categories, albums } = await getPublishedAlbums(kind, locale);
+  const t = await getTranslations({ locale, namespace: namespaceOf[kind] })
+  const tg = await getTranslations({ locale, namespace: "Gallery" })
+  const { categories, albums } = await getPublishedAlbums(kind, locale)
 
   if (albums.length === 0) {
-    return (
-      <EmptyState
-        icon={kind === "gallery" ? ImagesIcon : LandmarkIcon}
-        title={t("emptyTitle")}
-        description={t("emptyText")}
-      />
-    );
+    return <EmptyState icon={kind === "gallery" ? ImagesIcon : LandmarkIcon} title={t("emptyTitle")} description={t("emptyText")} />
   }
 
   // Galleries: one section per category (in the admin's order) when there are any.
   const groups =
-    kind === "gallery" && albums.some((a) => a.categoryId)
+    kind === "gallery" && albums.some(a => a.categoryId)
       ? [
-          ...categories.map((c) => ({ id: c.id, name: c.name, albums: albums.filter((a) => a.categoryId === c.id) })),
-          { id: "other", name: tg("other"), albums: albums.filter((a) => !a.categoryId) },
-        ].filter((g) => g.albums.length > 0)
-      : [{ id: "all", name: null, albums }];
+          ...categories.map(c => ({ id: c.id, name: c.name, albums: albums.filter(a => a.categoryId === c.id) })),
+          { id: "other", name: tg("other"), albums: albums.filter(a => !a.categoryId) },
+        ].filter(g => g.albums.length > 0)
+      : [{ id: "all", name: null, albums }]
 
   return (
     <div className="flex flex-col gap-16 sm:gap-20">
       {groups.length > 1 ? (
-        <nav
-          aria-label={tg("categories")}
-          className="-mx-4 [scrollbar-width:none] overflow-x-auto px-4 sm:mx-0 sm:px-0"
-        >
+        <nav aria-label={tg("categories")} className="-mx-4 [scrollbar-width:none] overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <ul className="flex gap-2 sm:flex-wrap">
-            {groups.map((group) => (
+            {groups.map(group => (
               <li key={group.id} className="shrink-0">
                 <a
                   href={`#group-${group.id}`}
@@ -105,8 +88,8 @@ export async function AlbumIndex({ kind, locale }: { kind: AlbumKind; locale: Lo
         </nav>
       ) : null}
 
-      {groups.map((group) => {
-        const layout = tileLayout(group.albums.length, kind === "museum" ? 2 : 3, kind === "gallery");
+      {groups.map(group => {
+        const layout = tileLayout(group.albums.length, kind === "museum" ? 2 : 3, kind === "gallery")
         return (
           <section
             key={group.id}
@@ -116,15 +99,10 @@ export async function AlbumIndex({ kind, locale }: { kind: AlbumKind; locale: Lo
           >
             {group.name ? (
               <header className="flex items-baseline justify-between gap-4 border-b border-border pb-3">
-                <h2
-                  id={`group-${group.id}-title`}
-                  className="font-heading text-xl font-black tracking-tight text-brand-blue uppercase sm:text-2xl"
-                >
+                <h2 id={`group-${group.id}-title`} className="font-heading text-xl font-black tracking-tight text-brand-blue uppercase sm:text-2xl">
                   {group.name}
                 </h2>
-                <p className="shrink-0 text-sm text-muted-foreground">
-                  {tg("albumCount", { count: group.albums.length })}
-                </p>
+                <p className="shrink-0 text-sm text-muted-foreground">{tg("albumCount", { count: group.albums.length })}</p>
               </header>
             ) : null}
             <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-6">
@@ -135,10 +113,10 @@ export async function AlbumIndex({ kind, locale }: { kind: AlbumKind; locale: Lo
               ))}
             </ul>
           </section>
-        );
+        )
       })}
     </div>
-  );
+  )
 }
 
 /** A cover with the title over it; `feature` is the large first tile of a section. */
@@ -149,25 +127,22 @@ export async function AlbumTile({
   feature = false,
   headingLevel = 3,
 }: {
-  kind: AlbumKind;
-  album: AlbumCard;
-  locale: Locale;
-  feature?: boolean;
-  headingLevel?: 2 | 3;
+  kind: AlbumKind
+  album: AlbumCard
+  locale: Locale
+  feature?: boolean
+  headingLevel?: 2 | 3
 }) {
-  const t = await getTranslations({ locale, namespace: namespaceOf[kind] });
-  const format = await getFormatter({ locale });
-  const count =
-    kind === "gallery" ? t("photoCount", { count: album.itemCount }) : t("exhibitCount", { count: album.itemCount });
-  const Heading = headingLevel === 2 ? "h2" : "h3";
+  const t = await getTranslations({ locale, namespace: namespaceOf[kind] })
+  const format = await getFormatter({ locale })
+  const count = kind === "gallery" ? t("photoCount", { count: album.itemCount }) : t("exhibitCount", { count: album.itemCount })
+  const Heading = headingLevel === 2 ? "h2" : "h3"
 
   return (
     <article
       className={cn(
         "group relative isolate flex h-full flex-col justify-end overflow-hidden bg-ink text-white",
-        feature
-          ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[32rem]"
-          : "aspect-[4/3] lg:aspect-auto lg:h-64",
+        feature ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[32rem]" : "aspect-[4/3] lg:aspect-auto lg:h-64",
       )}
     >
       {album.cover ? (
@@ -175,9 +150,7 @@ export async function AlbumTile({
           src={album.cover.url}
           alt=""
           fill
-          sizes={
-            feature ? "(min-width: 1024px) 50rem, 100vw" : "(min-width: 1024px) 25rem, (min-width: 640px) 50vw, 100vw"
-          }
+          sizes={feature ? "(min-width: 1024px) 50rem, 100vw" : "(min-width: 1024px) 25rem, (min-width: 640px) 50vw, 100vw"}
           className="-z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
       ) : null}
@@ -187,12 +160,7 @@ export async function AlbumTile({
       />
       <div className={cn("flex flex-col gap-2", feature ? "p-5 sm:p-8" : "p-5")}>
         <span aria-hidden="true" className="h-1 w-8 bg-primary transition-[width] duration-500 group-hover:w-16" />
-        <Heading
-          className={cn(
-            "font-heading leading-tight font-extrabold text-balance uppercase",
-            feature ? "text-xl sm:text-3xl" : "text-base sm:text-lg",
-          )}
-        >
+        <Heading className={cn("font-heading leading-tight font-extrabold text-balance uppercase", feature ? "text-xl sm:text-3xl" : "text-base sm:text-lg")}>
           <Link
             href={`${pathOf[kind]}/${album.slug}`}
             className="after:absolute after:inset-0 focus-visible:outline-none after:focus-visible:ring-3 after:focus-visible:ring-primary after:focus-visible:ring-inset"
@@ -201,55 +169,43 @@ export async function AlbumTile({
           </Link>
         </Heading>
         <p className="flex flex-wrap gap-x-3 text-sm text-white/75">
-          <time dateTime={album.date.slice(0, 7)}>
-            {format.dateTime(new Date(album.date), { year: "numeric", month: "long" })}
-          </time>
+          <time dateTime={album.date.slice(0, 7)}>{format.dateTime(new Date(album.date), { year: "numeric", month: "long" })}</time>
           <span aria-hidden="true">·</span>
           <span>{count}</span>
         </p>
       </div>
     </article>
-  );
+  )
 }
 
 /** Params for every published album in the languages it exists in. */
 export async function albumStaticParams(kind: AlbumKind, locale: string) {
-  const albums = await getPublishedAlbumSlugs(kind);
-  const slugs = albums.filter((a) => locale === "uk" || a.hasEn).map((a) => ({ slug: a.slug }));
+  const albums = await getPublishedAlbumSlugs(kind)
+  const slugs = albums.filter(a => locale === "uk" || a.hasEn).map(a => ({ slug: a.slug }))
   // Cache Components needs at least one param to validate the route; it 404s.
-  return slugs.length > 0 ? slugs : [{ slug: "__none__" }];
+  return slugs.length > 0 ? slugs : [{ slug: "__none__" }]
 }
 
 export async function albumMetadata(kind: AlbumKind, locale: Locale, slug: string): Promise<Metadata> {
-  const album = await getPublishedAlbum(kind, locale, slug);
-  if (!album) return {};
-  const tm = await getTranslations({ locale, namespace: "Metadata" });
-  const href = `${pathOf[kind]}/${album.slug}`;
+  const album = await getPublishedAlbum(kind, locale, slug)
+  if (!album) return {}
+  const tm = await getTranslations({ locale, namespace: "Metadata" })
+  const href = `${pathOf[kind]}/${album.slug}`
   // An album exists on /en only with an English title, so both languages share one check.
-  const enAlbum = locale === "en" ? album : await getPublishedAlbum(kind, "en", slug);
-  const locales = routing.locales.filter((l) => l === "uk" || enAlbum);
-  const ts = await getTranslations({ locale, namespace: "Seo" });
+  const enAlbum = locale === "en" ? album : await getPublishedAlbum(kind, "en", slug)
+  const locales = routing.locales.filter(l => l === "uk" || enAlbum)
+  const ts = await getTranslations({ locale, namespace: "Seo" })
   // Albums rarely have a description of their own: say what it is and how big it is.
-  const description = metaDescription(
-    album.description,
-    ts(`${kind}Album`, { title: album.title, count: album.items.length }),
-  );
-  const fullTitle = tm("titleTemplate").replace("%s", album.title);
-  const images = [
-    album.cover
-      ? { url: album.cover.url, alt: album.title }
-      : { url: ogImageUrl(locale, kind), ...ogImageSize, alt: fullTitle },
-  ];
+  const description = metaDescription(album.description, ts(`${kind}Album`, { title: album.title, count: album.items.length }))
+  const fullTitle = tm("titleTemplate").replace("%s", album.title)
+  const images = [album.cover ? { url: album.cover.url, alt: album.title } : { url: ogImageUrl(locale, kind), ...ogImageSize, alt: fullTitle }]
 
   return {
     title: album.title,
     description,
     alternates: {
       canonical: absoluteUrl(locale, href),
-      languages: {
-        ...Object.fromEntries(locales.map((l) => [l, absoluteUrl(l, href)])),
-        "x-default": absoluteUrl("uk", href),
-      },
+      languages: { ...Object.fromEntries(locales.map(l => [l, absoluteUrl(l, href)])), "x-default": absoluteUrl("uk", href) },
     },
     openGraph: {
       type: "website",
@@ -262,16 +218,16 @@ export async function albumMetadata(kind: AlbumKind, locale: Locale, slug: strin
       images,
     },
     twitter: { card: "summary_large_image", title: fullTitle, description, images },
-  };
+  }
 }
 
 export async function AlbumDetail({ kind, locale, slug }: { kind: AlbumKind; locale: Locale; slug: string }) {
-  const album = await getPublishedAlbum(kind, locale, slug);
-  if (!album) notFound();
-  const t = await getTranslations({ locale, namespace: namespaceOf[kind] });
-  const format = await getFormatter({ locale });
-  const url = absoluteUrl(locale, `${pathOf[kind]}/${album.slug}`);
-  const museum = kind === "museum";
+  const album = await getPublishedAlbum(kind, locale, slug)
+  if (!album) notFound()
+  const t = await getTranslations({ locale, namespace: namespaceOf[kind] })
+  const format = await getFormatter({ locale })
+  const url = absoluteUrl(locale, `${pathOf[kind]}/${album.slug}`)
+  const museum = kind === "museum"
 
   return (
     <>
@@ -286,14 +242,12 @@ export async function AlbumDetail({ kind, locale, slug }: { kind: AlbumKind; loc
           dateCreated: album.date,
           dateModified: new Date(album.updatedAt).toISOString(),
           publisher: { "@id": ids.organization },
-          image: album.items.slice(0, 20).map((item) => item.image.url),
+          image: album.items.slice(0, 20).map(item => item.image.url),
         }}
       />
       <JsonLd data={await itemBreadcrumbs(locale, kind, album.title, `${pathOf[kind]}/${album.slug}`)} />
       <section className="relative isolate overflow-hidden bg-ink text-white">
-        {album.cover ? (
-          <Image src={album.cover.url} alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-70" />
-        ) : null}
+        {album.cover ? <Image src={album.cover.url} alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-70" /> : null}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-ink/25" />
         <Container className="flex min-h-[19rem] flex-col justify-end gap-6 pt-10 pb-10 sm:min-h-[24rem] sm:pt-14 sm:pb-14">
           <Link
@@ -308,22 +262,12 @@ export async function AlbumDetail({ kind, locale, slug }: { kind: AlbumKind; loc
             <h1 className="font-heading text-[min(2.25rem,calc((100vw-2rem)/12))] leading-[1.05] font-black tracking-tight text-balance uppercase sm:text-5xl">
               {album.title}
             </h1>
-            {album.description ? (
-              <p className="max-w-2xl text-base leading-relaxed whitespace-pre-line text-white/80">
-                {album.description}
-              </p>
-            ) : null}
+            {album.description ? <p className="max-w-2xl text-base leading-relaxed whitespace-pre-line text-white/80">{album.description}</p> : null}
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/75">
               {/* Album dates are approximate (many were dated by upload), so month and year only. */}
-              <time dateTime={album.date.slice(0, 7)}>
-                {format.dateTime(new Date(album.date), { year: "numeric", month: "long" })}
-              </time>
+              <time dateTime={album.date.slice(0, 7)}>{format.dateTime(new Date(album.date), { year: "numeric", month: "long" })}</time>
               <span aria-hidden="true">·</span>
-              <span>
-                {museum
-                  ? t("exhibitCount", { count: album.items.length })
-                  : t("photoCount", { count: album.items.length })}
-              </span>
+              <span>{museum ? t("exhibitCount", { count: album.items.length }) : t("photoCount", { count: album.items.length })}</span>
               {album.category ? (
                 <>
                   <span aria-hidden="true">·</span>
@@ -352,42 +296,29 @@ export async function AlbumDetail({ kind, locale, slug }: { kind: AlbumKind; loc
       </Container>
       <MoreAlbums kind={kind} locale={locale} slug={album.slug} categoryId={album.categoryId} />
     </>
-  );
+  )
 }
 
 /** Up to three other albums at the end of an album: same category first, then the latest. */
-async function MoreAlbums({
-  kind,
-  locale,
-  slug,
-  categoryId,
-}: {
-  kind: AlbumKind;
-  locale: Locale;
-  slug: string;
-  categoryId: string | null;
-}) {
-  const { albums } = await getPublishedAlbums(kind, locale);
-  const others = albums.filter((a) => a.slug !== slug);
-  const picks = [
-    ...others.filter((a) => categoryId && a.categoryId === categoryId),
-    ...others.filter((a) => !categoryId || a.categoryId !== categoryId),
-  ].slice(0, 3);
-  if (picks.length === 0) return null;
-  const t = await getTranslations({ locale, namespace: namespaceOf[kind] });
+async function MoreAlbums({ kind, locale, slug, categoryId }: { kind: AlbumKind; locale: Locale; slug: string; categoryId: string | null }) {
+  const { albums } = await getPublishedAlbums(kind, locale)
+  const others = albums.filter(a => a.slug !== slug)
+  const picks = [...others.filter(a => categoryId && a.categoryId === categoryId), ...others.filter(a => !categoryId || a.categoryId !== categoryId)].slice(
+    0,
+    3,
+  )
+  if (picks.length === 0) return null
+  const t = await getTranslations({ locale, namespace: namespaceOf[kind] })
   const heading =
     kind === "museum"
       ? (await getTranslations({ locale, namespace: "Museum" }))("moreCollections")
-      : (await getTranslations({ locale, namespace: "Gallery" }))("moreAlbums");
+      : (await getTranslations({ locale, namespace: "Gallery" }))("moreAlbums")
 
   return (
     <section aria-labelledby="more-albums" className="border-t border-border bg-muted/40">
       <Container className="flex flex-col gap-6 py-12 sm:py-16">
         <header className="flex items-baseline justify-between gap-4">
-          <h2
-            id="more-albums"
-            className="font-heading text-xl font-black tracking-tight text-brand-blue uppercase sm:text-2xl"
-          >
+          <h2 id="more-albums" className="font-heading text-xl font-black tracking-tight text-brand-blue uppercase sm:text-2xl">
             {heading}
           </h2>
           <Link
@@ -398,7 +329,7 @@ async function MoreAlbums({
           </Link>
         </header>
         <ul className="grid gap-3 sm:grid-cols-3 sm:gap-4">
-          {picks.map((album) => (
+          {picks.map(album => (
             <li key={album.slug}>
               <AlbumTile kind={kind} album={album} locale={locale} />
             </li>
@@ -406,7 +337,7 @@ async function MoreAlbums({
         </ul>
       </Container>
     </section>
-  );
+  )
 }
 
 /** Stands in for an album page while its URL-specific content streams in. */
@@ -426,5 +357,5 @@ export function AlbumDetailSkeleton() {
         ))}
       </Container>
     </div>
-  );
+  )
 }

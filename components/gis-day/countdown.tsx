@@ -1,52 +1,52 @@
-"use client";
+"use client"
 
-import { useSyncExternalStore } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl"
+import { useSyncExternalStore } from "react"
 
 /** GIS Day is held worldwide on the third Wednesday of November. */
 export function gisDay(year: number) {
-  const first = new Date(year, 10, 1);
-  const firstWednesday = 1 + ((3 - first.getDay() + 7) % 7);
-  return new Date(year, 10, firstWednesday + 14);
+  const first = new Date(year, 10, 1)
+  const firstWednesday = 1 + ((3 - first.getDay() + 7) % 7)
+  return new Date(year, 10, firstWednesday + 14)
 }
 
 function nextGisDay(now: Date) {
-  const thisYear = gisDay(now.getFullYear());
-  const endOfDay = new Date(thisYear);
-  endOfDay.setDate(endOfDay.getDate() + 1);
-  return now < endOfDay ? thisYear : gisDay(now.getFullYear() + 1);
+  const thisYear = gisDay(now.getFullYear())
+  const endOfDay = new Date(thisYear)
+  endOfDay.setDate(endOfDay.getDate() + 1)
+  return now < endOfDay ? thisYear : gisDay(now.getFullYear() + 1)
 }
 
-const RING = 2 * Math.PI * 46;
+const RING = 2 * Math.PI * 46
 
 /** A clock that ticks once per second; null during server render and hydration. */
 function subscribe(onTick: () => void) {
-  const id = window.setInterval(onTick, 1000);
-  return () => window.clearInterval(id);
+  const id = window.setInterval(onTick, 1000)
+  return () => window.clearInterval(id)
 }
-const getSecond = () => Math.floor(Date.now() / 1000);
-const getServerSecond = () => null;
+const getSecond = () => Math.floor(Date.now() / 1000)
+const getServerSecond = () => null
 
 function useNow() {
-  const second = useSyncExternalStore(subscribe, getSecond, getServerSecond);
-  return second === null ? null : new Date(second * 1000);
+  const second = useSyncExternalStore(subscribe, getSecond, getServerSecond)
+  return second === null ? null : new Date(second * 1000)
 }
 
 export function Countdown() {
-  const t = useTranslations("GisDay");
-  const format = useFormatter();
-  const now = useNow();
+  const t = useTranslations("GisDay")
+  const format = useFormatter()
+  const now = useNow()
 
-  const target = now ? nextGisDay(now) : null;
-  const diff = now && target ? Math.max(0, target.getTime() - now.getTime()) : 0;
-  const isToday = Boolean(now && target && diff === 0);
+  const target = now ? nextGisDay(now) : null
+  const diff = now && target ? Math.max(0, target.getTime() - now.getTime()) : 0
+  const isToday = Boolean(now && target && diff === 0)
 
   const parts = [
     { key: "days", label: t("days"), value: Math.floor(diff / 86_400_000), max: 365 },
     { key: "hours", label: t("hours"), value: Math.floor(diff / 3_600_000) % 24, max: 24 },
     { key: "minutes", label: t("minutes"), value: Math.floor(diff / 60_000) % 60, max: 60 },
     { key: "seconds", label: t("seconds"), value: Math.floor(diff / 1000) % 60, max: 60 },
-  ];
+  ]
 
   return (
     <div className="flex flex-col items-center gap-8">
@@ -62,18 +62,10 @@ export function Countdown() {
         ) : null}
       </p>
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6" aria-hidden={now ? undefined : true}>
-        {parts.map((part) => (
+        {parts.map(part => (
           <li key={part.key} className="relative grid size-32 place-items-center sm:size-36">
             <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90" aria-hidden="true">
-              <circle
-                cx="50"
-                cy="50"
-                r="46"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                className="text-white/15"
-              />
+              <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="2" className="text-white/15" />
               <circle
                 cx="50"
                 cy="50"
@@ -96,5 +88,5 @@ export function Countdown() {
         ))}
       </ul>
     </div>
-  );
+  )
 }

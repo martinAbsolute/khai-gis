@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import { Children, useEffect, useState, type ReactNode } from "react";
-import Autoplay from "embla-carousel-autoplay";
-import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
-import { cn } from "@/lib/utils";
+import Autoplay from "embla-carousel-autoplay"
+import { Children, useEffect, useState, type ReactNode } from "react"
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel"
+import { cn } from "@/lib/utils"
 
 /**
  * The hero's latest news: three tiles on wide screens, two on
@@ -11,25 +11,25 @@ import { cn } from "@/lib/utils";
  * or a finger. It pauses while hovered or focused, so a link can be read and clicked.
  */
 export function NewsCarousel({ children, label }: { children: ReactNode; label: string }) {
-  const slides = Children.toArray(children);
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
-  const [snapCount, setSnapCount] = useState(0);
+  const slides = Children.toArray(children)
+  const [api, setApi] = useState<CarouselApi>()
+  const [current, setCurrent] = useState(0)
+  const [snapCount, setSnapCount] = useState(0)
 
   useEffect(() => {
-    if (!api) return;
+    if (!api) return
     const update = () => {
-      setCurrent(api.selectedScrollSnap());
-      setSnapCount(api.scrollSnapList().length);
-    };
-    update();
-    api.on("select", update);
-    api.on("reInit", update);
+      setCurrent(api.selectedScrollSnap())
+      setSnapCount(api.scrollSnapList().length)
+    }
+    update()
+    api.on("select", update)
+    api.on("reInit", update)
     return () => {
-      api.off("select", update);
-      api.off("reInit", update);
-    };
-  }, [api]);
+      api.off("select", update)
+      api.off("reInit", update)
+    }
+  }, [api])
 
   return (
     <Carousel
@@ -74,5 +74,5 @@ export function NewsCarousel({ children, label }: { children: ReactNode; label: 
           : null}
       </div>
     </Carousel>
-  );
+  )
 }

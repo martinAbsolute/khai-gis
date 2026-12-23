@@ -1,4 +1,4 @@
-import { ConvexError } from "convex/values";
+import { ConvexError } from "convex/values"
 
 /* Ukrainian messages for the error codes the backend and Convex Auth return. */
 
@@ -16,44 +16,44 @@ type AuthUserError =
   | { error: "USERNAME_HAS_INVALID_CHARACTERS" }
   | { error: "USERNAME_TAKEN" }
   | { error: "NOT_LOGGED_IN" }
-  | { error: "OTHER_ERROR"; cause?: unknown };
+  | { error: "OTHER_ERROR"; cause?: unknown }
 
 export function authErrorMessage(e: AuthUserError): string {
   switch (e.error) {
     case "PASSWORD_TOO_SHORT":
-      return `Пароль занадто короткий: щонайменше ${e.minimumLength} символів.`;
+      return `Пароль занадто короткий: щонайменше ${e.minimumLength} символів.`
     case "PASSWORD_TOO_LONG":
-      return `Пароль занадто довгий: не більше ${e.maximumLength} символів.`;
+      return `Пароль занадто довгий: не більше ${e.maximumLength} символів.`
     case "PASSWORD_HAS_SURROUNDING_WHITESPACE":
-      return "Пароль не може починатися чи закінчуватися пробілом.";
+      return "Пароль не може починатися чи закінчуватися пробілом."
     case "PASSWORD_TOO_COMMON":
-      return "Цей пароль надто поширений. Оберіть інший.";
+      return "Цей пароль надто поширений. Оберіть інший."
     case "INVALID_CREDENTIALS":
     case "USER_NOT_FOUND":
-      return "Неправильне імʼя користувача або пароль.";
+      return "Неправильне імʼя користувача або пароль."
     case "RATE_LIMITED":
-      return `Забагато спроб. Спробуйте ще раз за ${Math.max(1, Math.ceil(e.retryAfterMs / 60000))} хв.`;
+      return `Забагато спроб. Спробуйте ще раз за ${Math.max(1, Math.ceil(e.retryAfterMs / 60000))} хв.`
     case "USERNAME_TOO_SHORT":
-      return "Імʼя користувача не може бути порожнім.";
+      return "Імʼя користувача не може бути порожнім."
     case "USERNAME_TOO_LONG":
-      return `Імʼя користувача задовге: не більше ${e.maximumLength} символів.`;
+      return `Імʼя користувача задовге: не більше ${e.maximumLength} символів.`
     case "USERNAME_HAS_SURROUNDING_WHITESPACE":
-      return "Імʼя користувача не може починатися чи закінчуватися пробілом.";
+      return "Імʼя користувача не може починатися чи закінчуватися пробілом."
     case "USERNAME_HAS_INVALID_CHARACTERS":
-      return "Імʼя користувача містить недопустимі символи.";
+      return "Імʼя користувача містить недопустимі символи."
     case "USERNAME_TAKEN":
-      return "Таке імʼя користувача вже зайняте.";
+      return "Таке імʼя користувача вже зайняте."
     case "NOT_LOGGED_IN":
-      return "Сесія завершилася. Увійдіть знову.";
+      return "Сесія завершилася. Увійдіть знову."
     case "OTHER_ERROR":
-      return "Не вдалося звʼязатися з сервером. Перевірте зʼєднання і спробуйте ще раз.";
+      return "Не вдалося звʼязатися з сервером. Перевірте зʼєднання і спробуйте ще раз."
     default:
-      e satisfies never;
-      return "Щось пішло не так.";
+      e satisfies never
+      return "Щось пішло не так."
   }
 }
 
-export const signInErrorMessage = authErrorMessage;
+export const signInErrorMessage = authErrorMessage
 
 const appMessages: Record<string, string> = {
   UNAUTHENTICATED: "Сесія завершилася. Увійдіть знову.",
@@ -67,16 +67,16 @@ const appMessages: Record<string, string> = {
   SLUG_TAKEN: "Така адреса вже зайнята.",
   TOO_MANY_ATTACHMENTS: "Забагато вкладень.",
   TOO_MANY_ITEMS: "В альбомі забагато фотографій.",
-};
+}
 
 /** A message for anything a mutation throws. */
 export function errorMessage(error: unknown): string {
   if (error instanceof ConvexError) {
-    const data = error.data as { code?: string; error?: string } & Record<string, unknown>;
+    const data = error.data as { code?: string; error?: string } & Record<string, unknown>
     if ((data.code === "USERNAME" || data.code === "PASSWORD") && typeof data.error === "string") {
-      return authErrorMessage(data as unknown as AuthUserError);
+      return authErrorMessage(data as unknown as AuthUserError)
     }
-    if (data.code && appMessages[data.code]) return appMessages[data.code];
+    if (data.code && appMessages[data.code]) return appMessages[data.code]
   }
-  return "Не вдалося зберегти. Перевірте зʼєднання і спробуйте ще раз.";
+  return "Не вдалося зберегти. Перевірте зʼєднання і спробуйте ще раз."
 }

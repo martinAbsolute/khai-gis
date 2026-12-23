@@ -1,12 +1,12 @@
-import Image from "next/image";
-import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowRightIcon } from "lucide-react";
-import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
-import { NewsCard } from "@/components/news/news-card";
-import { NewsCarousel } from "@/components/home/news-carousel";
-import { Container } from "@/components/site/section";
-import { getLatestPosts } from "@/lib/news";
+import { ArrowRightIcon } from "lucide-react"
+import { getLocale, getTranslations } from "next-intl/server"
+import Image from "next/image"
+import { NewsCarousel } from "@/components/home/news-carousel"
+import { NewsCard } from "@/components/news/news-card"
+import { Container } from "@/components/site/section"
+import { Link } from "@/i18n/navigation"
+import type { Locale } from "@/i18n/routing"
+import { getLatestPosts } from "@/lib/news"
 
 /**
  * Home hero: the terrain image, a centred uppercase title, the scrolling
@@ -14,31 +14,20 @@ import { getLatestPosts } from "@/lib/news";
  * all inside the first screen on desktop.
  */
 export async function Hero() {
-  const t = await getTranslations("Home");
-  const locale = (await getLocale()) as Locale;
-  const posts = await getLatestPosts(locale, 9);
+  const t = await getTranslations("Home")
+  const locale = (await getLocale()) as Locale
+  const posts = await getLatestPosts(locale, 9)
 
   const stats = [
     { value: "62", label: t("stats.disciplines"), href: "#about" },
     { value: "21", label: t("stats.years"), href: "#about" },
     { value: t("stats.firstPlaces"), label: t("stats.firstPlacesLabel"), href: "#partners" },
     { value: "1000+", label: t("stats.graduates"), href: "#programs" },
-  ];
+  ]
 
   return (
-    <section
-      aria-labelledby="hero-title"
-      className="relative isolate -mt-(--header-h) flex min-h-svh flex-col overflow-hidden bg-ink text-white"
-    >
-      <Image
-        src="/images/home/hero.jpg"
-        alt=""
-        fill
-        preload
-        fetchPriority="high"
-        sizes="100vw"
-        className="-z-20 object-cover object-center"
-      />
+    <section aria-labelledby="hero-title" className="relative isolate -mt-(--header-h) flex min-h-svh flex-col overflow-hidden bg-ink text-white">
+      <Image src="/images/home/hero.jpg" alt="" fill preload fetchPriority="high" sizes="100vw" className="-z-20 object-cover object-center" />
       {/* Shade under the header, then a black fade over the bottom third so the green and white type on top of it reads. */}
       <div
         aria-hidden="true"
@@ -66,17 +55,15 @@ export async function Hero() {
           className="group relative block w-full max-w-4xl overflow-hidden bg-black/40 [mask-image:linear-gradient(90deg,transparent,black_5%,black_95%,transparent)] text-[0.9375rem] font-normal text-white/85 backdrop-blur-[2px] transition-colors hover:bg-black/55 sm:text-base 2xl:max-w-5xl"
         >
           <span className="sr-only">
-            {t.rich("ribbon", { b: (chunks) => chunks })}. {t("admissionsCta")}
+            {t.rich("ribbon", { b: chunks => chunks })}. {t("admissionsCta")}
           </span>
           <span
             aria-hidden="true"
             className="flex w-max animate-marquee group-hover:[animation-play-state:paused] group-focus-visible:[animation-play-state:paused]"
           >
-            {[0, 1].map((copy) => (
+            {[0, 1].map(copy => (
               <span key={copy} className="flex h-11 shrink-0 items-center gap-4 pr-6 leading-none whitespace-nowrap">
-                <span>
-                  {t.rich("ribbon", { b: (chunks) => <span className="font-semibold text-brand">{chunks}</span> })}
-                </span>
+                <span>{t.rich("ribbon", { b: chunks => <span className="font-semibold text-brand">{chunks}</span> })}</span>
                 <span className="inline-flex items-center gap-1.5 border border-white/30 px-2.5 py-1.5 text-[0.6875rem] font-semibold tracking-[0.12em] text-white uppercase transition-colors group-hover:border-brand group-hover:bg-brand">
                   {t("admissionsCta")}
                   <ArrowRightIcon className="size-3.5" />
@@ -91,7 +78,7 @@ export async function Hero() {
           // Wider (so taller) where the screen has height to spare, still fitting the first screen at 1280x720.
           <div className="w-full max-w-5xl lg:max-w-[clamp(64rem,calc(100svh*1.42),80rem)]">
             <NewsCarousel label={t("latestNews")}>
-              {posts.map((post) => (
+              {posts.map(post => (
                 <NewsCard key={post.slug} post={post} variant="hero" />
               ))}
             </NewsCarousel>
@@ -105,10 +92,7 @@ export async function Hero() {
       */}
       <ul className="grid grid-cols-2 border-t border-white/15 bg-black/30 backdrop-blur-[2px] lg:grid-cols-4 lg:bg-transparent lg:backdrop-blur-none">
         {stats.map(({ value, label, href }, i) => (
-          <li
-            key={label}
-            className="border-white/25 even:border-l lg:[&:not(:first-child)]:border-l max-lg:[&:nth-child(n+3)]:border-t"
-          >
+          <li key={label} className="border-white/25 even:border-l lg:[&:not(:first-child)]:border-l max-lg:[&:nth-child(n+3)]:border-t">
             <a
               href={href}
               className="group relative isolate flex h-full min-h-40 flex-col items-center justify-center gap-3 px-4 py-8 text-center outline-none sm:min-h-44 lg:min-h-0 lg:gap-[clamp(0.25rem,1.2svh,0.75rem)] lg:py-[clamp(0.75rem,2.6svh,2rem)]"
@@ -139,5 +123,5 @@ export async function Hero() {
         ))}
       </ul>
     </section>
-  );
+  )
 }

@@ -1,18 +1,8 @@
-import Image from "next/image";
-import { cn } from "@/lib/utils";
+import Image from "next/image"
+import { cn } from "@/lib/utils"
 
 /** The KhAI GIS wordmark. `inverted` is the white version for dark backgrounds. */
-export function Logo({
-  inverted = false,
-  className,
-  eager = false,
-  alt,
-}: {
-  inverted?: boolean;
-  className?: string;
-  eager?: boolean;
-  alt: string;
-}) {
+export function Logo({ inverted = false, className, eager = false, alt }: { inverted?: boolean; className?: string; eager?: boolean; alt: string }) {
   return (
     <Image
       src={inverted ? "/images/brand/logo-white.png" : "/images/brand/logo.png"}
@@ -23,5 +13,5 @@ export function Logo({
       sizes="120px"
       className={cn("h-10 w-auto", className)}
     />
-  );
+  )
 }

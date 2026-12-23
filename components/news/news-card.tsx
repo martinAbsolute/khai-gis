@@ -1,9 +1,9 @@
-import Image from "next/image";
-import { getFormatter, getTranslations } from "next-intl/server";
-import { ArrowRightIcon } from "lucide-react";
-import { Link } from "@/i18n/navigation";
-import { postAnchor, type NewsPost } from "@/lib/news";
-import { cn } from "@/lib/utils";
+import { ArrowRightIcon } from "lucide-react"
+import { getFormatter, getTranslations } from "next-intl/server"
+import Image from "next/image"
+import { Link } from "@/i18n/navigation"
+import { postAnchor, type NewsPost } from "@/lib/news"
+import { cn } from "@/lib/utils"
 
 /**
  * Layouts:
@@ -14,12 +14,12 @@ import { cn } from "@/lib/utils";
  * Posts the list shows in full (`post.complete`) have no link or "Read more" there.
  */
 export async function NewsCard({ post, variant = "list" }: { post: NewsPost; variant?: "hero" | "featured" | "list" }) {
-  const format = await getFormatter();
-  const t = await getTranslations("Common");
-  const tc = await getTranslations("News.categories");
-  const date = new Date(post.date);
+  const format = await getFormatter()
+  const t = await getTranslations("Common")
+  const tc = await getTranslations("News.categories")
+  const date = new Date(post.date)
   // A post the list shows in full is read in place: the hero links to it there, lists don't link it.
-  const href = post.complete ? `/news#${postAnchor(post.slug)}` : `/news/${post.slug}`;
+  const href = post.complete ? `/news#${postAnchor(post.slug)}` : `/news/${post.slug}`
 
   if (variant === "hero") {
     return (
@@ -46,31 +46,23 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
           </p>
         </div>
       </article>
-    );
+    )
   }
 
   // Show the opening of each post; fall back to the teaser when a post has no body text.
-  const paragraphs =
-    post.preview.paragraphs.length > 0
-      ? post.preview.paragraphs
-      : post.excerpt && post.excerpt !== post.title
-        ? [post.excerpt]
-        : [];
-  const day = format.dateTime(date, { day: "numeric" });
+  const paragraphs = post.preview.paragraphs.length > 0 ? post.preview.paragraphs : post.excerpt && post.excerpt !== post.title ? [post.excerpt] : []
+  const day = format.dateTime(date, { day: "numeric" })
   // Month as it reads after a day ("8 жовтня", not "жовтень"), without the day itself.
-  const month = format.dateTime(date, { day: "numeric", month: "long" }).replace(/\d+/g, "").trim();
-  const year = format.dateTime(date, { year: "numeric" });
+  const month = format.dateTime(date, { day: "numeric", month: "long" }).replace(/\d+/g, "").trim()
+  const year = format.dateTime(date, { year: "numeric" })
   const readMore = (color = "text-brand-red") => (
     <span className={`inline-flex items-center gap-1.5 text-sm font-semibold ${color}`}>
       {t("readMore")}
-      <ArrowRightIcon
-        className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-        aria-hidden="true"
-      />
+      <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
     </span>
-  );
+  )
 
-  const full = post.complete;
+  const full = post.complete
   const title = (hoverColor: string) =>
     full ? (
       post.title
@@ -78,16 +70,13 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
       <Link href={href} className={cn("transition-colors after:absolute after:inset-0", hoverColor)}>
         {post.title}
       </Link>
-    );
+    )
 
   if (variant === "featured") {
     return (
       <article
         id={postAnchor(post.slug)}
-        className={cn(
-          "relative grid overflow-hidden bg-ink text-white lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]",
-          !full && "group",
-        )}
+        className={cn("relative grid overflow-hidden bg-ink text-white lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]", !full && "group")}
       >
         <div className="relative aspect-[16/10] overflow-hidden bg-black/40 lg:aspect-auto lg:min-h-[26rem]">
           {post.cover ? (
@@ -108,16 +97,9 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
               {format.dateTime(date, { dateStyle: "long" })}
             </time>
           </p>
-          <h2 className="font-heading text-2xl leading-tight font-black uppercase sm:text-3xl">
-            {title("group-hover:text-brand")}
-          </h2>
+          <h2 className="font-heading text-2xl leading-tight font-black uppercase sm:text-3xl">{title("group-hover:text-brand")}</h2>
           {/* A teaser is trimmed to fit; a post read in place shows all of its text. */}
-          <div
-            className={cn(
-              "flex flex-col gap-3 text-sm leading-relaxed text-white/75 sm:text-base",
-              !full && "[&>p:nth-child(n+3)]:max-lg:hidden",
-            )}
-          >
+          <div className={cn("flex flex-col gap-3 text-sm leading-relaxed text-white/75 sm:text-base", !full && "[&>p:nth-child(n+3)]:max-lg:hidden")}>
             {(full ? paragraphs : paragraphs.slice(0, 4)).map((text, i) => (
               <p key={i} className={full ? undefined : "line-clamp-5"}>
                 {text}
@@ -127,7 +109,7 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
           {full ? null : <div className="mt-auto pt-2">{readMore("text-[#ff4d74]")}</div>}
         </div>
       </article>
-    );
+    )
   }
 
   return (
@@ -147,16 +129,9 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
       </p>
       <div className="flex min-w-0 flex-col gap-3">
         <p className="text-xs font-semibold tracking-wider text-primary uppercase">{tc(post.category)}</p>
-        <h2 className="font-heading text-lg leading-snug font-extrabold uppercase sm:text-xl">
-          {title("group-hover:text-primary")}
-        </h2>
+        <h2 className="font-heading text-lg leading-snug font-extrabold uppercase sm:text-xl">{title("group-hover:text-primary")}</h2>
         {paragraphs.length > 0 ? (
-          <div
-            className={cn(
-              "flex flex-col gap-2.5 leading-relaxed text-muted-foreground",
-              !full && "max-sm:[&>p:nth-child(n+3)]:hidden",
-            )}
-          >
+          <div className={cn("flex flex-col gap-2.5 leading-relaxed text-muted-foreground", !full && "max-sm:[&>p:nth-child(n+3)]:hidden")}>
             {paragraphs.map((text, i) => (
               <p key={i}>{text}</p>
             ))}
@@ -176,5 +151,5 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
         </div>
       ) : null}
     </article>
-  );
+  )
 }

@@ -1,20 +1,20 @@
-import type { AlbumKind } from "@/convex/model";
-import type { UploadFolder } from "@/lib/uploads";
+import type { AlbumKind } from "@/convex/model"
+import type { UploadFolder } from "@/lib/uploads"
 
 export type AlbumLabels = {
-  list: string;
-  listDescription: string;
-  newTitle: string;
-  untitled: string;
-  item: string;
-  items: string;
-  itemsHint: string;
-  empty: string;
-  deleted: string;
-  folder: UploadFolder;
-  basePath: string;
-  publicPath: string;
-};
+  list: string
+  listDescription: string
+  newTitle: string
+  untitled: string
+  item: string
+  items: string
+  itemsHint: string
+  empty: string
+  deleted: string
+  folder: UploadFolder
+  basePath: string
+  publicPath: string
+}
 
 export const albumLabels: Record<AlbumKind, AlbumLabels> = {
   gallery: {
@@ -45,18 +45,13 @@ export const albumLabels: Record<AlbumKind, AlbumLabels> = {
     basePath: "/admin/museum",
     publicPath: "/museum",
   },
-};
+}
 
 /** "12 фото", "1 експонат", "5 експонатів". */
 export function countLabel(kind: AlbumKind, n: number) {
-  if (kind === "gallery") return `${n} фото`;
-  const mod10 = n % 10;
-  const mod100 = n % 100;
-  const word =
-    mod10 === 1 && mod100 !== 11
-      ? "експонат"
-      : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
-        ? "експонати"
-        : "експонатів";
-  return `${n} ${word}`;
+  if (kind === "gallery") return `${n} фото`
+  const mod10 = n % 10
+  const mod100 = n % 100
+  const word = mod10 === 1 && mod100 !== 11 ? "експонат" : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? "експонати" : "експонатів"
+  return `${n} ${word}`
 }

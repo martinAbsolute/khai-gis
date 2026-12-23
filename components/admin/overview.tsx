@@ -1,28 +1,20 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import Link from "next/link";
-import type { ReactNode } from "react";
-import { useQuery } from "convex/react";
-import {
-  CalendarClockIcon,
-  ImageIcon,
-  ImagesIcon,
-  LandmarkIcon,
-  NewspaperIcon,
-  PlusIcon,
-  UsersRoundIcon,
-} from "lucide-react";
-import { api } from "@/convex/_generated/api";
-import { AdminPage, Panel } from "@/components/admin/page";
-import { formatDateTime, formatRelative } from "@/components/admin/format";
-import { StatusBadge } from "@/components/admin/publication";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { useQuery } from "convex/react"
+import { CalendarClockIcon, ImageIcon, ImagesIcon, LandmarkIcon, NewspaperIcon, PlusIcon, UsersRoundIcon } from "lucide-react"
+import Image from "next/image"
+import Link from "next/link"
+import type { ReactNode } from "react"
+import { formatDateTime, formatRelative } from "@/components/admin/format"
+import { AdminPage, Panel } from "@/components/admin/page"
+import { StatusBadge } from "@/components/admin/publication"
+import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
+import { api } from "@/convex/_generated/api"
 
 export function Overview() {
-  const me = useQuery(api.users.me);
-  const data = useQuery(api.dashboard.overview);
+  const me = useQuery(api.users.me)
+  const data = useQuery(api.dashboard.overview)
 
   return (
     <AdminPage
@@ -35,12 +27,7 @@ export function Overview() {
             <PlusIcon />
             Новина
           </Button>
-          <Button
-            variant="outline"
-            className="h-10 px-4"
-            nativeButton={false}
-            render={<Link href="/admin/galleries/new" />}
-          >
+          <Button variant="outline" className="h-10 px-4" nativeButton={false} render={<Link href="/admin/galleries/new" />}>
             <PlusIcon />
             Галерея
           </Button>
@@ -74,11 +61,7 @@ export function Overview() {
           icon={<UsersRoundIcon />}
           label="Викладачі на сайті"
           value={data?.staff.visible}
-          note={
-            data && data.staff.total !== data.staff.visible
-              ? `ще ${data.staff.total - data.staff.visible} приховано`
-              : undefined
-          }
+          note={data && data.staff.total !== data.staff.visible ? `ще ${data.staff.total - data.staff.visible} приховано` : undefined}
         />
       </div>
 
@@ -97,7 +80,7 @@ export function Overview() {
             <p className="text-sm text-muted-foreground">Новин ще немає.</p>
           ) : (
             <ul className="-my-2 flex flex-col divide-y">
-              {data.recentlyEdited.map((post) => (
+              {data.recentlyEdited.map(post => (
                 <li key={post.id}>
                   <Link href={`/admin/news/${post.id}`} className="flex items-center gap-3 py-2.5 hover:text-primary">
                     <span className="relative aspect-[3/2] w-16 shrink-0 overflow-hidden bg-muted">
@@ -126,20 +109,14 @@ export function Overview() {
             {data === undefined ? (
               <Skeleton className="h-24" />
             ) : data.scheduled.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                Нічого не заплановано. Новину чи галерею можна опублікувати пізніше: оберіть «Запланувати».
-              </p>
+              <p className="text-sm text-muted-foreground">Нічого не заплановано. Новину чи галерею можна опублікувати пізніше: оберіть «Запланувати».</p>
             ) : (
               <ul className="flex flex-col gap-3">
-                {data.scheduled.map((item) => (
+                {data.scheduled.map(item => (
                   <li key={item.id}>
                     <Link
                       href={
-                        item.kind === "post"
-                          ? `/admin/news/${item.id}`
-                          : item.kind === "gallery"
-                            ? `/admin/galleries/${item.id}`
-                            : `/admin/museum/${item.id}`
+                        item.kind === "post" ? `/admin/news/${item.id}` : item.kind === "gallery" ? `/admin/galleries/${item.id}` : `/admin/museum/${item.id}`
                       }
                       className="flex items-start gap-3 hover:text-primary"
                     >
@@ -156,30 +133,16 @@ export function Overview() {
           </Panel>
           {data && data.posts.withoutEn > 0 ? (
             <Panel title="Без перекладу">
-              <p className="text-sm text-muted-foreground">
-                {data.posts.withoutEn} опублікованих новин не мають англійської версії, тому їх не видно на /en.
-              </p>
+              <p className="text-sm text-muted-foreground">{data.posts.withoutEn} опублікованих новин не мають англійської версії, тому їх не видно на /en.</p>
             </Panel>
           ) : null}
         </div>
       </div>
     </AdminPage>
-  );
+  )
 }
 
-function Stat({
-  href,
-  icon,
-  label,
-  value,
-  note,
-}: {
-  href: string;
-  icon: ReactNode;
-  label: string;
-  value: number | undefined;
-  note?: string;
-}) {
+function Stat({ href, icon, label, value, note }: { href: string; icon: ReactNode; label: string; value: number | undefined; note?: string }) {
   return (
     <Link
       href={href}
@@ -189,12 +152,8 @@ function Stat({
         {label}
         {icon}
       </span>
-      {value === undefined ? (
-        <Skeleton className="h-9 w-16" />
-      ) : (
-        <span className="font-heading text-3xl font-black text-foreground tabular-nums">{value}</span>
-      )}
+      {value === undefined ? <Skeleton className="h-9 w-16" /> : <span className="font-heading text-3xl font-black text-foreground tabular-nums">{value}</span>}
       <span className="min-h-4 text-xs text-muted-foreground">{note}</span>
     </Link>
-  );
+  )
 }

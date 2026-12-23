@@ -1,61 +1,48 @@
-import Image from "next/image";
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { MapPinIcon, NavigationIcon, PhoneIcon } from "lucide-react";
-import type { Locale } from "@/i18n/routing";
-import { ContactForm } from "@/components/contact/contact-form";
-import { LocationMap } from "@/components/contact/location-map";
-import { BrandIcon } from "@/components/site/brand-icon";
-import { Container, PageHeader, SectionHeading } from "@/components/site/section";
-import { contact, messengerLinks, social } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
-import { PageStructuredData } from "@/components/site/page-structured-data";
+import { MapPinIcon, NavigationIcon, PhoneIcon } from "lucide-react"
+import type { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
+import Image from "next/image"
+import { ContactForm } from "@/components/contact/contact-form"
+import { LocationMap } from "@/components/contact/location-map"
+import { BrandIcon } from "@/components/site/brand-icon"
+import { PageStructuredData } from "@/components/site/page-structured-data"
+import { Container, PageHeader, SectionHeading } from "@/components/site/section"
+import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo"
+import { contact, messengerLinks, social } from "@/lib/site"
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
-  const { locale } = (await params) as { locale: Locale };
-  return pageMetadata({ locale, page: "contact" });
+  const { locale } = (await params) as { locale: Locale }
+  return pageMetadata({ locale, page: "contact" })
 }
 
 export default async function ContactPage({ params }: PageProps<"/[locale]/contact">) {
-  const { locale } = (await params) as { locale: Locale };
-  const t = await getTranslations({ locale, namespace: "Contact" });
-  const tc = await getTranslations({ locale, namespace: "Common" });
+  const { locale } = (await params) as { locale: Locale }
+  const t = await getTranslations({ locale, namespace: "Contact" })
+  const tc = await getTranslations({ locale, namespace: "Common" })
 
-  const { lat, lng } = contact.coordinates;
-  const address = `${contact.street[locale]}, ${contact.city[locale]}, ${contact.postalCode}`;
+  const { lat, lng } = contact.coordinates
+  const address = `${contact.street[locale]}, ${contact.city[locale]}, ${contact.postalCode}`
   // Google Maps driving directions from the visitor's location to the building.
   const directionsHref = `https://www.google.com/maps/dir/?${new URLSearchParams({
     api: "1",
     destination: `${contact.street.uk}, ${contact.city.uk}, ${contact.postalCode}`,
     travelmode: "driving",
-  })}`;
+  })}`
 
   const developers = [
-    {
-      name: locale === "uk" ? "Нечаусов Артем" : "Artem Nechausov",
-      role: t("devNechausovRole"),
-      photo: "/images/devs/nechausov.jpg",
-    },
-    {
-      name: locale === "uk" ? "Багнюк Мартін" : "Martin Bahniuk",
-      role: t("devBahniukRole"),
-      photo: "/images/devs/bahniuk.jpg",
-    },
-  ];
+    { name: locale === "uk" ? "Нечаусов Артем" : "Artem Nechausov", role: t("devNechausovRole"), photo: "/images/devs/nechausov.jpg" },
+    { name: locale === "uk" ? "Багнюк Мартін" : "Martin Bahniuk", role: t("devBahniukRole"), photo: "/images/devs/bahniuk.jpg" },
+  ]
 
-  const iconBadge = "flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground";
+  const iconBadge = "flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground"
 
   return (
     <>
       <PageStructuredData locale={locale} page="contact" />
       {/* Full-width map first. */}
       <div className="h-[22rem] border-b sm:h-[26rem]">
-        <LocationMap
-          lat={lat}
-          lng={lng}
-          label={t("mapLabel")}
-          popup={`${tc("departmentShort")}, ${contact.street[locale]}`}
-        />
+        <LocationMap lat={lat} lng={lng} label={t("mapLabel")} popup={`${tc("departmentShort")}, ${contact.street[locale]}`} />
       </div>
 
       <PageHeader title={t("title")} description={t("formDescription")} />
@@ -77,11 +64,9 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               </address>
               {/* Rooms inside the building: the number in a green box, what is there beside it. */}
               <div className="mt-1 flex w-full max-w-xs flex-col gap-2">
-                <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  {t("roomsTitle")}
-                </p>
+                <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{t("roomsTitle")}</p>
                 <ul className="flex flex-col divide-y border-y">
-                  {contact.rooms.map((room) => (
+                  {contact.rooms.map(room => (
                     <li key={room.number} className="flex items-center gap-3 py-2">
                       <span className="inline-flex h-7 min-w-11 items-center justify-center bg-primary/10 px-2 font-heading text-xs font-bold text-primary tabular-nums">
                         {room.number}
@@ -110,7 +95,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 {t("phonesTitle")}
               </h2>
               <ul className="flex flex-col items-start gap-2">
-                {contact.phones.map((phone) => (
+                {contact.phones.map(phone => (
                   <li key={phone.tel} className="flex flex-col items-start">
                     <a href={`tel:${phone.tel}`} className="font-semibold tabular-nums hover:text-primary">
                       {phone.display}
@@ -119,7 +104,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                       <div className="mt-2 flex flex-col gap-2">
                         <span className="text-xs text-muted-foreground">{t("messengers")}</span>
                         <ul className="flex flex-wrap gap-2">
-                          {messengerLinks(phone.tel).map((m) => (
+                          {messengerLinks(phone.tel).map(m => (
                             <li key={m.name}>
                               <a
                                 href={m.href}
@@ -150,12 +135,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 {t("instagramTitle")}
               </h2>
               <p className="max-w-xs text-sm text-muted-foreground">{t("instagramText")}</p>
-              <a
-                href={social.instagram.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-semibold text-brand-red hover:underline"
-              >
+              <a href={social.instagram.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-brand-red hover:underline">
                 {social.instagram.handle}
               </a>
             </section>
@@ -174,7 +154,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         <Container>
           <SectionHeading id="developers-title" align="start" title={t("developersTitle")} />
           <ul className="mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
-            {developers.map((dev) => (
+            {developers.map(dev => (
               <li key={dev.photo} className="flex items-center gap-4 bg-background p-5">
                 <Image src={dev.photo} alt="" width={64} height={64} className="size-16 rounded-full object-cover" />
                 <div>
@@ -187,5 +167,5 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         </Container>
       </section>
     </>
-  );
+  )
 }

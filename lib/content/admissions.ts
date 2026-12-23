@@ -1,56 +1,50 @@
-import type { Localized } from "@/lib/site";
+import type { Localized } from "@/lib/site"
 
 export type ProgramDocument = {
-  kind: "program" | "research-program" | "entrance";
-  href: string;
-  title?: Localized;
-  rows: Array<{ label: Localized; value: Localized }>;
-};
+  kind: "program" | "research-program" | "entrance"
+  href: string
+  title?: Localized
+  rows: Array<{ label: Localized; value: Localized }>
+}
 
-export type Fact = { label: Localized; value: Localized };
+export type Fact = { label: Localized; value: Localized }
 
-export type SpecialtyColumn = {
-  title: Localized;
-  subtitle?: Localized;
-  facts: Fact[];
-  about?: Localized[];
-  programHref?: string;
-};
+export type SpecialtyColumn = { title: Localized; subtitle?: Localized; facts: Fact[]; about?: Localized[]; programHref?: string }
 
-export type Source = { label: Localized; href: string };
+export type Source = { label: Localized; href: string }
 
-const L = (uk: string, en: string): Localized => ({ uk, en });
+const L = (uk: string, en: string): Localized => ({ uk, en })
 
-const level = L("Рівень вищої освіти", "Level of higher education");
-const specialty = L("Спеціальність", "Specialty");
-const field = L("Галузь знань", "Field of study");
-const qualification = L("Кваліфікація", "Qualification");
-const degree = L("Освітній ступінь", "Degree");
-const program = L("Освітня програма", "Educational program");
+const level = L("Рівень вищої освіти", "Level of higher education")
+const specialty = L("Спеціальність", "Specialty")
+const field = L("Галузь знань", "Field of study")
+const qualification = L("Кваліфікація", "Qualification")
+const degree = L("Освітній ступінь", "Degree")
+const program = L("Освітня програма", "Educational program")
 
-const e4 = L("E4 Науки про Землю", "E4 Earth Sciences");
-const g18 = L("G18 Геодезія та землеустрій", "G18 Geodesy and Land Management");
-const fieldE = L("E Природничі науки, математика та статистика", "E Natural Sciences, Mathematics and Statistics");
-const fieldG = L("G Інженерія, виробництво та будівництво", "G Engineering, Manufacturing and Construction");
-const spaceMonitoring = L("Космічний моніторинг Землі", "Space Monitoring of the Earth");
-const geodesy = L("Геодезія та землеустрій", "Geodesy and Land Management");
-const gis = L("Геоінформаційні системи і технології", "Geoinformation Systems and Technologies");
-const remoteResearch = L("Дистанційні аерокосмічні дослідження", "Remote Aerospace Research");
+const e4 = L("E4 Науки про Землю", "E4 Earth Sciences")
+const g18 = L("G18 Геодезія та землеустрій", "G18 Geodesy and Land Management")
+const fieldE = L("E Природничі науки, математика та статистика", "E Natural Sciences, Mathematics and Statistics")
+const fieldG = L("G Інженерія, виробництво та будівництво", "G Engineering, Manufacturing and Construction")
+const spaceMonitoring = L("Космічний моніторинг Землі", "Space Monitoring of the Earth")
+const geodesy = L("Геодезія та землеустрій", "Geodesy and Land Management")
+const gis = L("Геоінформаційні системи і технології", "Geoinformation Systems and Technologies")
+const remoteResearch = L("Дистанційні аерокосмічні дослідження", "Remote Aerospace Research")
 
-const term = L("Термін навчання", "Duration");
-const termNqf = L("Термін навчання на основі НРК5", "Duration with an NQF level 5 qualification");
-const credits = L("Перезарахування кредитів", "Credit recognition");
-const licensed = L("Ліцензійний обсяг", "Licensed places");
-const stateFunded = L("Державне замовлення", "State-funded places");
-const tuition = L("Вартість навчання", "Tuition fee");
-const fourth = L("Четвертий предмет НМТ на вибір (коефіцієнт)", "Fourth NMT subject of choice (coefficient)");
-const accreditation = L("Акредитація", "Accreditation");
-const exams = L("Вступні випробування", "Entrance examinations");
-const positions = L("Посади випускників", "Graduate positions");
+const term = L("Термін навчання", "Duration")
+const termNqf = L("Термін навчання на основі НРК5", "Duration with an NQF level 5 qualification")
+const credits = L("Перезарахування кредитів", "Credit recognition")
+const licensed = L("Ліцензійний обсяг", "Licensed places")
+const stateFunded = L("Державне замовлення", "State-funded places")
+const tuition = L("Вартість навчання", "Tuition fee")
+const fourth = L("Четвертий предмет НМТ на вибір (коефіцієнт)", "Fourth NMT subject of choice (coefficient)")
+const accreditation = L("Акредитація", "Accreditation")
+const exams = L("Вступні випробування", "Entrance examinations")
+const positions = L("Посади випускників", "Graduate positions")
 
-const programPage = (href: string) => href;
+const programPage = (href: string) => href
 
-export const rulesHref = "https://khai.edu/pravila-prijomu";
+export const rulesHref = "https://khai.edu/pravila-prijomu"
 
 export const bachelor = {
   documents: [
@@ -73,10 +67,7 @@ export const bachelor = {
         { label: level, value: L("перший (бакалаврський)", "first (bachelor's)") },
         { label: specialty, value: g18 },
         { label: field, value: fieldG },
-        {
-          label: qualification,
-          value: L("Бакалавр із геодезії та землеустрою", "Bachelor of Geodesy and Land Management"),
-        },
+        { label: qualification, value: L("Бакалавр із геодезії та землеустрою", "Bachelor of Geodesy and Land Management") },
       ],
     },
     {
@@ -91,10 +82,7 @@ export const bachelor = {
             "complete secondary education or an NQF level 5 qualification (professional junior bachelor, junior bachelor, junior specialist)",
           ),
         },
-        {
-          label: L("Вступне випробування", "Entrance examination"),
-          value: L("національний мультипредметний тест (НМТ)", "National Multi-Subject Test (NMT)"),
-        },
+        { label: L("Вступне випробування", "Entrance examination"), value: L("національний мультипредметний тест (НМТ)", "National Multi-Subject Test (NMT)") },
       ],
     },
   ] satisfies ProgramDocument[],
@@ -108,13 +96,7 @@ export const bachelor = {
       facts: [
         { label: term, value: L("3 роки 10 місяців, 240 кредитів ЄКТС", "3 years 10 months, 240 ECTS credits") },
         { label: termNqf, value: L("2 роки 10 місяців", "2 years 10 months") },
-        {
-          label: credits,
-          value: L(
-            "не більше 60 кредитів ЄКТС попередньої програми НРК5",
-            "up to 60 ECTS credits from the previous NQF level 5 program",
-          ),
-        },
+        { label: credits, value: L("не більше 60 кредитів ЄКТС попередньої програми НРК5", "up to 60 ECTS credits from the previous NQF level 5 program") },
         { label: licensed, value: L("денна форма – 15, заочна форма – 5", "full-time – 15, part-time – 5") },
         { label: stateFunded, value: L("денна форма – 15", "full-time – 15") },
         {
@@ -131,13 +113,7 @@ export const bachelor = {
             "physics (0.4), foreign language (0.3), chemistry (0.3), geography (0.3), biology (0.2), Ukrainian literature (0.2)",
           ),
         },
-        {
-          label: accreditation,
-          value: L(
-            "сертифікат УД № 21020913, дійсний до 01.07.2029",
-            "certificate UD No. 21020913, valid until 1 July 2029",
-          ),
-        },
+        { label: accreditation, value: L("сертифікат УД № 21020913, дійсний до 01.07.2029", "certificate UD No. 21020913, valid until 1 July 2029") },
       ],
       about: [
         L(
@@ -179,13 +155,7 @@ export const bachelor = {
             "physics (0.5), chemistry (0.5), geography (0.5), biology (0.35), foreign language (0.3), Ukrainian literature (0.2)",
           ),
         },
-        {
-          label: accreditation,
-          value: L(
-            "сертифікат УД № 21020612, дійсний до 01.07.2029",
-            "certificate UD No. 21020612, valid until 1 July 2029",
-          ),
-        },
+        { label: accreditation, value: L("сертифікат УД № 21020612, дійсний до 01.07.2029", "certificate UD No. 21020612, valid until 1 July 2029") },
         {
           label: L("Особлива підтримка", "Special support"),
           value: L(
@@ -208,10 +178,7 @@ export const bachelor = {
     },
   ] satisfies SpecialtyColumn[],
   features: [
-    L(
-      "Сучасне ліцензійне програмне забезпечення та сучасне геодезичне обладнання",
-      "Modern licensed software and up-to-date geodetic equipment",
-    ),
+    L("Сучасне ліцензійне програмне забезпечення та сучасне геодезичне обладнання", "Modern licensed software and up-to-date geodetic equipment"),
     L(
       "4 навчальні аудиторії, 2 компʼютерні класи та навчальний геодезичний полігон на території університету",
       "4 classrooms, 2 computer labs and a training geodetic range on the university grounds",
@@ -226,31 +193,22 @@ export const bachelor = {
     ),
   ],
   sources: [
-    {
-      label: L("додатки до правил прийому", "appendices to the admission rules"),
-      href: "https://khai.edu/dodatki-do-pravil-prijomu",
-    },
+    { label: L("додатки до правил прийому", "appendices to the admission rules"), href: "https://khai.edu/dodatki-do-pravil-prijomu" },
     { label: L("державне замовлення", "state-funded places"), href: "https://khai.edu/derzavne-zamovlenna" },
     { label: L("вартість навчання", "tuition fees"), href: "https://khai.edu/vartist-navcanna" },
-    {
-      label: L("вартість навчання на основі НРК5", "tuition fees with an NQF level 5 qualification"),
-      href: "https://khai.edu/vartist-navchannya-nrk5",
-    },
-    {
-      label: L("етапи вступної кампанії", "admission campaign stages"),
-      href: "https://khai.edu/etapi-vstupnoi-kompanii",
-    },
+    { label: L("вартість навчання на основі НРК5", "tuition fees with an NQF level 5 qualification"), href: "https://khai.edu/vartist-navchannya-nrk5" },
+    { label: L("етапи вступної кампанії", "admission campaign stages"), href: "https://khai.edu/etapi-vstupnoi-kompanii" },
   ] satisfies Source[],
-};
+}
 
 const masterExams = L(
   "ЄВІ (тест загальної навчальної компетентності та тест з іноземної мови) і фаховий іспит",
   "Unified Entrance Exam (general learning competence test and foreign language test) and a professional exam",
-);
+)
 const masterTuition = L(
   "денна форма – 36 000 грн за перший рік, 54 000 грн за весь термін; заочна форма – 31 000 грн за перший рік, 46 500 грн за весь термін",
   "full-time – UAH 36,000 for the first year, UAH 54,000 in total; part-time – UAH 31,000 for the first year, UAH 46,500 in total",
-);
+)
 
 export const master = {
   documents: [
@@ -262,10 +220,7 @@ export const master = {
         { label: level, value: L("другий (магістерський)", "second (master's)") },
         { label: specialty, value: g18 },
         { label: field, value: fieldG },
-        {
-          label: qualification,
-          value: L("Магістр з геодезії та землеустрою", "Master of Geodesy and Land Management"),
-        },
+        { label: qualification, value: L("Магістр з геодезії та землеустрою", "Master of Geodesy and Land Management") },
       ],
     },
     {
@@ -351,18 +306,12 @@ export const master = {
     },
   ] satisfies SpecialtyColumn[],
   sources: [
-    {
-      label: L("додатки до правил прийому", "appendices to the admission rules"),
-      href: "https://khai.edu/dodatki-do-pravil-prijomu",
-    },
+    { label: L("додатки до правил прийому", "appendices to the admission rules"), href: "https://khai.edu/dodatki-do-pravil-prijomu" },
     { label: L("державне замовлення", "state-funded places"), href: "https://khai.edu/derzavne-zamovlenna-magistr" },
     { label: L("вартість навчання", "tuition fees"), href: "https://khai.edu/vartist-navcanna-magistr" },
-    {
-      label: L("етапи вступної кампанії", "admission campaign stages"),
-      href: "https://khai.edu/etapi-vstupnoi-kompanii-magistr",
-    },
+    { label: L("етапи вступної кампанії", "admission campaign stages"), href: "https://khai.edu/etapi-vstupnoi-kompanii-magistr" },
   ] satisfies Source[],
-};
+}
 
 export const phd = {
   documents: [
@@ -374,10 +323,7 @@ export const phd = {
         { label: level, value: L("третій (освітньо-науковий)", "third (educational and scientific)") },
         { label: specialty, value: e4 },
         { label: field, value: fieldE },
-        {
-          label: qualification,
-          value: L("Доктор філософії з наук про Землю", "Doctor of Philosophy in Earth Sciences"),
-        },
+        { label: qualification, value: L("Доктор філософії з наук про Землю", "Doctor of Philosophy in Earth Sciences") },
       ],
     },
     {
@@ -393,14 +339,8 @@ export const phd = {
   column: {
     title: L("Навчання в аспірантурі", "Postgraduate study"),
     facts: [
-      {
-        label: term,
-        value: L("4 роки, освітня складова – 48 кредитів ЄКТС", "4 years, educational component – 48 ECTS credits"),
-      },
-      {
-        label: L("Хто може вступати", "Who can apply"),
-        value: L("особи, які здобули ступінь магістра", "holders of a master's degree"),
-      },
+      { label: term, value: L("4 роки, освітня складова – 48 кредитів ЄКТС", "4 years, educational component – 48 ECTS credits") },
+      { label: L("Хто може вступати", "Who can apply"), value: L("особи, які здобули ступінь магістра", "holders of a master's degree") },
       {
         label: exams,
         value: L(
@@ -435,10 +375,7 @@ export const phd = {
       label: L("Структура програми та навчальні плани", "Program structure and curricula"),
       href: "https://khai.edu/korotkiy-opis-struktura-i-komponenti-op-77886",
     },
-    {
-      label: L("Перелік компонентів програми", "List of program components"),
-      href: "https://khai.edu/perelik-komponentiv-op-77886",
-    },
+    { label: L("Перелік компонентів програми", "List of program components"), href: "https://khai.edu/perelik-komponentiv-op-77886" },
     {
       label: L("Графік освітнього процесу", "Academic calendar"),
       href: "https://khai.edu/grafik-osvitnogo-procesu-v-nacionalnomu-aerokosmicnomu-universiteti-harkivskij-aviacijnij-institut",
@@ -447,30 +384,16 @@ export const phd = {
       label: L("Вступ до аспірантури та докторантури", "Admission to postgraduate and doctoral studies"),
       href: "https://khai.edu/vstup-dlya-maybutnikh-aspirantiv-ta-doktorantiv",
     },
-    {
-      label: L("Вартість навчання в аспірантурі", "Postgraduate tuition fees"),
-      href: "https://khai.edu/vartist-navcanna-aspirant",
-    },
+    { label: L("Вартість навчання в аспірантурі", "Postgraduate tuition fees"), href: "https://khai.edu/vartist-navcanna-aspirant" },
   ] satisfies Source[],
   sources: [
-    {
-      label: L("додатки до правил прийому", "appendices to the admission rules"),
-      href: "https://khai.edu/dodatki-do-pravil-prijomu",
-    },
+    { label: L("додатки до правил прийому", "appendices to the admission rules"), href: "https://khai.edu/dodatki-do-pravil-prijomu" },
     { label: L("державне замовлення", "state-funded places"), href: "https://khai.edu/derzhavne-zamovlennya-asp" },
-    {
-      label: L("етапи вступної кампанії", "admission campaign stages"),
-      href: "https://khai.edu/etapi-vstupnoyi-kampaniyi-a-ta-d",
-    },
+    { label: L("етапи вступної кампанії", "admission campaign stages"), href: "https://khai.edu/etapi-vstupnoyi-kampaniyi-a-ta-d" },
   ] satisfies Source[],
-};
+}
 
-export type LifeStory = {
-  title: Localized;
-  body: Localized;
-  link?: { label: Localized; href: string; internal?: boolean };
-  photos: string[];
-};
+export type LifeStory = { title: Localized; body: Localized; link?: { label: Localized; href: string; internal?: boolean }; photos: string[] }
 
 export const studentLife: LifeStory[] = [
   {
@@ -507,7 +430,7 @@ export const studentLife: LifeStory[] = [
     link: { label: L("Сайт профспілки", "Union website"), href: "https://profkomstud.khai.edu/info" },
     photos: [],
   },
-];
+]
 
 export const careers = {
   fields: [
@@ -539,74 +462,53 @@ export const careers = {
   ],
   sources: [
     { label: L("кафедра 407", "Department 407"), href: "https://khai.edu/kafedra-407" },
-    {
-      label: L("профіль програми «Геодезія та землеустрій»", "Geodesy and Land Management program profile"),
-      href: "https://khai.edu/profil-id-77889",
-    },
-    {
-      label: L("профіль програми «Космічний моніторинг Землі»", "Space Monitoring of the Earth program profile"),
-      href: "https://khai.edu/profil-id-77882",
-    },
+    { label: L("профіль програми «Геодезія та землеустрій»", "Geodesy and Land Management program profile"), href: "https://khai.edu/profil-id-77889" },
+    { label: L("профіль програми «Космічний моніторинг Землі»", "Space Monitoring of the Earth program profile"), href: "https://khai.edu/profil-id-77882" },
   ] satisfies Source[],
-};
+}
 
 /*
  * Frequently asked questions, built from the facts above so the answers always
  * match the admissions tables. Shown on /admissions and published as FAQPage
  * structured data for search and answer engines.
  */
-export type Faq = { question: Localized; answer: Localized };
+export type Faq = { question: Localized; answer: Localized }
 
 const asSentence = (text: string) => {
-  const capped = `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
-  return /[.!?]$/.test(capped) ? capped : `${capped}.`;
-};
-const sentence = (value: Localized): Localized => ({ uk: asSentence(value.uk), en: asSentence(value.en) });
+  const capped = `${text.charAt(0).toUpperCase()}${text.slice(1)}`
+  return /[.!?]$/.test(capped) ? capped : `${capped}.`
+}
+const sentence = (value: Localized): Localized => ({ uk: asSentence(value.uk), en: asSentence(value.en) })
 
 const levels = [
   { columns: bachelor.columns, uk: "бакалавраті", en: "bachelor's program" },
   { columns: master.columns, uk: "магістратурі", en: "master's program" },
-];
+]
 
 const questions = [
-  {
-    label: term,
-    uk: "Скільки триває навчання на {level} за спеціальністю {title}?",
-    en: "How long is the {level} in {title}?",
-  },
+  { label: term, uk: "Скільки триває навчання на {level} за спеціальністю {title}?", en: "How long is the {level} in {title}?" },
   {
     label: stateFunded,
     uk: "Скільки бюджетних місць на {level} за спеціальністю {title}?",
     en: "How many state-funded places does the {level} in {title} have?",
   },
-  {
-    label: tuition,
-    uk: "Скільки коштує навчання на {level} за спеціальністю {title}?",
-    en: "What is the tuition fee for the {level} in {title}?",
-  },
-  {
-    label: exams,
-    uk: "Які вступні випробування на {level} за спеціальністю {title}?",
-    en: "What are the entrance examinations for the {level} in {title}?",
-  },
-];
+  { label: tuition, uk: "Скільки коштує навчання на {level} за спеціальністю {title}?", en: "What is the tuition fee for the {level} in {title}?" },
+  { label: exams, uk: "Які вступні випробування на {level} за спеціальністю {title}?", en: "What are the entrance examinations for the {level} in {title}?" },
+]
 
 export const faqs: Faq[] = [
   {
-    question: L(
-      "Які спеціальності можна здобути на кафедрі 407 ХАІ?",
-      "Which specialties can I study at KhAI Department 407?",
-    ),
+    question: L("Які спеціальності можна здобути на кафедрі 407 ХАІ?", "Which specialties can I study at KhAI Department 407?"),
     answer: L(
       `${g18.uk} та ${e4.uk} (освітня програма «${spaceMonitoring.uk}») на бакалавраті й магістратурі, а також аспірантура за спеціальністю ${e4.uk} (програма «${remoteResearch.uk}»).`,
       `${g18.en} and ${e4.en} (the ${spaceMonitoring.en} program) at bachelor's and master's level, and a PhD in ${e4.en} (the ${remoteResearch.en} program).`,
     ),
   },
   ...levels.flatMap(({ columns, uk, en }) =>
-    columns.flatMap((column) =>
-      questions.flatMap((q) => {
-        const fact = column.facts.find((f) => f.label === q.label);
-        if (!fact) return [];
+    columns.flatMap(column =>
+      questions.flatMap(q => {
+        const fact = column.facts.find(f => f.label === q.label)
+        if (!fact) return []
         return [
           {
             question: {
@@ -615,8 +517,8 @@ export const faqs: Faq[] = [
             },
             answer: sentence(fact.value),
           },
-        ];
+        ]
       }),
     ),
   ),
-];
+]

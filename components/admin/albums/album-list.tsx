@@ -1,44 +1,44 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import Link from "next/link";
-import { useMemo, useState } from "react";
-import { useQuery } from "convex/react";
-import { FolderTreeIcon, ImageIcon, ImagesIcon, PlusIcon, SearchIcon } from "lucide-react";
-import { api } from "@/convex/_generated/api";
-import type { AlbumKind, PublicationStatus } from "@/convex/model";
-import { AdminPage } from "@/components/admin/page";
-import { formatDay } from "@/components/admin/format";
-import { StatusBadge } from "@/components/admin/publication";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
-import { Skeleton } from "@/components/ui/skeleton";
-import { CategoriesSheet } from "./categories-sheet";
-import { albumLabels, countLabel } from "./labels";
+import { useQuery } from "convex/react"
+import { FolderTreeIcon, ImageIcon, ImagesIcon, PlusIcon, SearchIcon } from "lucide-react"
+import Image from "next/image"
+import Link from "next/link"
+import { useMemo, useState } from "react"
+import { formatDay } from "@/components/admin/format"
+import { AdminPage } from "@/components/admin/page"
+import { StatusBadge } from "@/components/admin/publication"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { Skeleton } from "@/components/ui/skeleton"
+import { api } from "@/convex/_generated/api"
+import type { AlbumKind, PublicationStatus } from "@/convex/model"
+import { CategoriesSheet } from "./categories-sheet"
+import { albumLabels, countLabel } from "./labels"
 
 export function AlbumList({ kind }: { kind: AlbumKind }) {
-  const labels = albumLabels[kind];
-  const albums = useQuery(api.albums.adminList, { kind });
-  const categories = useQuery(api.albums.categories, kind === "gallery" ? {} : "skip");
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<"all" | PublicationStatus>("all");
-  const [category, setCategory] = useState<string>("all");
-  const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const labels = albumLabels[kind]
+  const albums = useQuery(api.albums.adminList, { kind })
+  const categories = useQuery(api.albums.categories, kind === "gallery" ? {} : "skip")
+  const [search, setSearch] = useState("")
+  const [status, setStatus] = useState<"all" | PublicationStatus>("all")
+  const [category, setCategory] = useState<string>("all")
+  const [categoriesOpen, setCategoriesOpen] = useState(false)
 
   const visible = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = search.trim().toLowerCase()
     return albums?.filter(
-      (a) =>
+      a =>
         (status === "all" || a.status === status) &&
         (category === "all" || (category === "none" ? !a.categoryId : a.categoryId === category)) &&
         (!q || a.title.toLowerCase().includes(q) || a.titleEn?.toLowerCase().includes(q)),
-    );
-  }, [albums, search, status, category]);
+    )
+  }, [albums, search, status, category])
 
-  const categoryName = (id?: string) => categories?.find((c) => c._id === id)?.name.uk;
+  const categoryName = (id?: string) => categories?.find(c => c._id === id)?.name.uk
 
   return (
     <AdminPage
@@ -65,34 +65,18 @@ export function AlbumList({ kind }: { kind: AlbumKind }) {
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
-          <InputGroupInput
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Пошук за назвою"
-            aria-label="Пошук"
-          />
+          <InputGroupInput type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Пошук за назвою" aria-label="Пошук" />
         </InputGroup>
-        <NativeSelect
-          className="w-full sm:w-44 [&_select]:h-10"
-          value={status}
-          onChange={(e) => setStatus(e.target.value as typeof status)}
-          aria-label="Статус"
-        >
+        <NativeSelect className="w-full sm:w-44 [&_select]:h-10" value={status} onChange={e => setStatus(e.target.value as typeof status)} aria-label="Статус">
           <NativeSelectOption value="all">Усі статуси</NativeSelectOption>
           <NativeSelectOption value="published">Опубліковані</NativeSelectOption>
           <NativeSelectOption value="scheduled">Заплановані</NativeSelectOption>
           <NativeSelectOption value="draft">Чернетки</NativeSelectOption>
         </NativeSelect>
         {kind === "gallery" ? (
-          <NativeSelect
-            className="w-full sm:w-52 [&_select]:h-10"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            aria-label="Категорія"
-          >
+          <NativeSelect className="w-full sm:w-52 [&_select]:h-10" value={category} onChange={e => setCategory(e.target.value)} aria-label="Категорія">
             <NativeSelectOption value="all">Усі категорії</NativeSelectOption>
-            {categories?.map((c) => (
+            {categories?.map(c => (
               <NativeSelectOption key={c._id} value={c._id}>
                 {c.name.uk}
               </NativeSelectOption>
@@ -115,9 +99,7 @@ export function AlbumList({ kind }: { kind: AlbumKind }) {
               <ImagesIcon />
             </EmptyMedia>
             <EmptyTitle>{albums?.length ? "Нічого не знайдено" : labels.empty}</EmptyTitle>
-            <EmptyDescription>
-              {albums?.length ? "Змініть пошук або фільтри." : labels.listDescription}
-            </EmptyDescription>
+            <EmptyDescription>{albums?.length ? "Змініть пошук або фільтри." : labels.listDescription}</EmptyDescription>
           </EmptyHeader>
           {!albums?.length ? (
             <EmptyContent>
@@ -130,7 +112,7 @@ export function AlbumList({ kind }: { kind: AlbumKind }) {
         </Empty>
       ) : (
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
-          {visible.map((album) => (
+          {visible.map(album => (
             <li key={album._id}>
               <Link
                 href={`${labels.basePath}/${album._id}`}
@@ -163,9 +145,7 @@ export function AlbumList({ kind }: { kind: AlbumKind }) {
                       </Badge>
                     ) : null}
                   </span>
-                  {kind === "gallery" && album.categoryId ? (
-                    <span className="truncate text-xs text-primary">{categoryName(album.categoryId)}</span>
-                  ) : null}
+                  {kind === "gallery" && album.categoryId ? <span className="truncate text-xs text-primary">{categoryName(album.categoryId)}</span> : null}
                 </div>
               </Link>
             </li>
@@ -175,5 +155,5 @@ export function AlbumList({ kind }: { kind: AlbumKind }) {
 
       {kind === "gallery" ? <CategoriesSheet open={categoriesOpen} onOpenChange={setCategoriesOpen} /> : null}
     </AdminPage>
-  );
+  )
 }

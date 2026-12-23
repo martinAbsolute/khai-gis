@@ -1,5 +1,5 @@
-import { setupConvexAuthServer } from "@convex-dev/auth/ssr";
-import { api } from "@/convex/_generated/api";
+import { setupConvexAuthServer } from "@convex-dev/auth/ssr"
+import { api } from "@/convex/_generated/api"
 
 /**
  * Convex Auth route handlers (mounted at /auth/signin, /auth/refresh,
@@ -12,4 +12,4 @@ export const authServer = setupConvexAuthServer({
   signOut: api.auth.signOut,
   signIn: [api.auth.signInWithUsernamePassword],
   cookieOptions: { secure: process.env.NODE_ENV === "production" },
-});
+})

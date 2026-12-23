@@ -1,26 +1,26 @@
-import { cacheLife } from "next/cache";
-import { getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
-import { CallbackForm } from "@/components/site/callback-form";
-import { footerLinks } from "@/components/site/navigation";
-import { SocialLinks } from "@/components/site/social-links";
-import { ArrowUpRightIcon } from "lucide-react";
-import { contact, studentServices } from "@/lib/site";
+import { ArrowUpRightIcon } from "lucide-react"
+import { getLocale, getTranslations } from "next-intl/server"
+import { cacheLife } from "next/cache"
+import { CallbackForm } from "@/components/site/callback-form"
+import { footerLinks } from "@/components/site/navigation"
+import { SocialLinks } from "@/components/site/social-links"
+import { Link } from "@/i18n/navigation"
+import type { Locale } from "@/i18n/routing"
+import { contact, studentServices } from "@/lib/site"
 
 async function currentYear() {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
+  "use cache"
+  cacheLife("days")
+  return new Date().getFullYear()
 }
 
 /** Footer: a dark call-back band, then centred links, socials and copyright. */
 export async function SiteFooter() {
-  const locale = (await getLocale()) as Locale;
-  const t = await getTranslations("Footer");
-  const tn = await getTranslations("Nav");
-  const tc = await getTranslations("Common");
-  const year = await currentYear();
+  const locale = (await getLocale()) as Locale
+  const t = await getTranslations("Footer")
+  const tn = await getTranslations("Nav")
+  const tc = await getTranslations("Common")
+  const year = await currentYear()
 
   return (
     <footer className="bg-ink text-ink-foreground">
@@ -40,7 +40,7 @@ export async function SiteFooter() {
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-10 text-center sm:px-6 lg:px-8">
         <nav aria-label={t("navigate")}>
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium tracking-wider uppercase">
-            {footerLinks.map((link) => (
+            {footerLinks.map(link => (
               <li key={link.key}>
                 <Link href={link.href} className="text-white transition-colors hover:text-brand">
                   {tn(link.key)}
@@ -50,11 +50,8 @@ export async function SiteFooter() {
           </ul>
         </nav>
 
-        <ul
-          aria-label={tn("studentServices")}
-          className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium tracking-wider uppercase"
-        >
-          {studentServices.map((service) => (
+        <ul aria-label={tn("studentServices")} className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium tracking-wider uppercase">
+          {studentServices.map(service => (
             <li key={service.href}>
               <a
                 href={service.href}
@@ -78,12 +75,8 @@ export async function SiteFooter() {
             {tc("departmentShort")}, {contact.street[locale]}, {contact.city[locale]}
           </span>
           <span className="flex gap-5">
-            {contact.phones.map((phone) => (
-              <a
-                key={phone.tel}
-                href={`tel:${phone.tel}`}
-                className="tracking-normal whitespace-nowrap transition-colors hover:text-brand"
-              >
+            {contact.phones.map(phone => (
+              <a key={phone.tel} href={`tel:${phone.tel}`} className="tracking-normal whitespace-nowrap transition-colors hover:text-brand">
                 {phone.display}
               </a>
             ))}
@@ -95,5 +88,5 @@ export async function SiteFooter() {
         </p>
       </div>
     </footer>
-  );
+  )
 }

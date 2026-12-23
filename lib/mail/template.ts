@@ -13,51 +13,46 @@ const colors = {
   muted: "#777777",
   border: "#e5e5e5",
   page: "#f2f2f2",
-};
+}
 
-const fonts = "'Montserrat', 'Segoe UI', Arial, sans-serif";
+const fonts = "'Montserrat', 'Segoe UI', Arial, sans-serif"
 
-export type MailRow = { label: string; value: string; href?: string; multiline?: boolean };
+export type MailRow = { label: string; value: string; href?: string; multiline?: boolean }
 
 export type MailContent = {
   /** Small uppercase line above the heading, e.g. "Повідомлення з сайту". */
-  kicker: string;
-  heading: string;
-  intro: string;
-  rows: MailRow[];
+  kicker: string
+  heading: string
+  intro: string
+  rows: MailRow[]
   /** A short line under the details, e.g. what to do next. */
-  note?: string;
+  note?: string
   /** A call-to-action button. */
-  action?: { label: string; href: string };
-};
+  action?: { label: string; href: string }
+}
 
 export function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;")
 }
 
 function rowHtml({ label, value, href, multiline }: MailRow): string {
-  const text = escapeHtml(value);
+  const text = escapeHtml(value)
   const body = href
     ? `<a href="${escapeHtml(href)}" style="color:${colors.primary};text-decoration:none;font-weight:600;">${text}</a>`
     : multiline
       ? text.replace(/\r?\n/g, "<br>")
-      : text;
+      : text
   return `
     <tr>
       <td style="padding:12px 0;border-bottom:1px solid ${colors.border};">
         <div style="font-family:${fonts};font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:${colors.muted};">${escapeHtml(label)}</div>
         <div style="padding-top:4px;font-size:15px;line-height:1.55;color:${colors.text};">${body}</div>
       </td>
-    </tr>`;
+    </tr>`
 }
 
 export function renderMailHtml(content: MailContent): string {
-  const { kicker, heading, intro, rows, note, action } = content;
+  const { kicker, heading, intro, rows, note, action } = content
   return `<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -110,15 +105,15 @@ export function renderMailHtml(content: MailContent): string {
   </tr>
 </table>
 </body>
-</html>`;
+</html>`
 }
 
 /** The plain-text part, for clients that do not show HTML and for spam filters. */
 export function renderMailText(content: MailContent): string {
-  const lines = [content.heading.toUpperCase(), "", content.intro, ""];
-  for (const row of content.rows) lines.push(`${row.label}:`, row.value, "");
-  if (content.action) lines.push(`${content.action.label}: ${content.action.href}`, "");
-  if (content.note) lines.push(content.note, "");
-  lines.push("—", "Лист надіслано автоматично з сайту кафедри 407 ХАІ.");
-  return lines.join("\n");
+  const lines = [content.heading.toUpperCase(), "", content.intro, ""]
+  for (const row of content.rows) lines.push(`${row.label}:`, row.value, "")
+  if (content.action) lines.push(`${content.action.label}: ${content.action.href}`, "")
+  if (content.note) lines.push(content.note, "")
+  lines.push("—", "Лист надіслано автоматично з сайту кафедри 407 ХАІ.")
+  return lines.join("\n")
 }

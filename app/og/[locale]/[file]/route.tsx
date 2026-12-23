@@ -1,10 +1,10 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-import { ImageResponse } from "next/og";
-import { getTranslations } from "next-intl/server";
-import { hasLocale } from "next-intl";
-import { routing } from "@/i18n/routing";
-import { ogImageSize, seoPages, type SeoPage } from "@/lib/seo";
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
+import { hasLocale } from "next-intl"
+import { getTranslations } from "next-intl/server"
+import { ImageResponse } from "next/og"
+import { routing } from "@/i18n/routing"
+import { ogImageSize, seoPages, type SeoPage } from "@/lib/seo"
 
 /*
  * Share cards for social networks and messengers, one per page and language:
@@ -14,14 +14,14 @@ import { ogImageSize, seoPages, type SeoPage } from "@/lib/seo";
  */
 
 export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => Object.keys(seoPages).map((page) => ({ locale, file: `${page}.png` })));
+  return routing.locales.flatMap(locale => Object.keys(seoPages).map(page => ({ locale, file: `${page}.png` })))
 }
 
-const fontDir = join(process.cwd(), "node_modules/@fontsource/montserrat/files");
-const publicDir = join(process.cwd(), "public");
+const fontDir = join(process.cwd(), "node_modules/@fontsource/montserrat/files")
+const publicDir = join(process.cwd(), "public")
 
 async function dataUrl(path: string, type: string) {
-  return `data:${type};base64,${(await readFile(join(publicDir, path))).toString("base64")}`;
+  return `data:${type};base64,${(await readFile(join(publicDir, path))).toString("base64")}`
 }
 
 async function assets() {
@@ -32,36 +32,30 @@ async function assets() {
     readFile(join(fontDir, "montserrat-latin-700-normal.woff")),
     dataUrl("images/home/hero.jpg", "image/jpeg"),
     dataUrl("images/brand/logo-white.png", "image/png"),
-  ]);
-  return { black, bold, latinBlack, latinBold, hero, logo };
+  ])
+  return { black, bold, latinBlack, latinBold, hero, logo }
 }
 
 export async function GET(_request: Request, { params }: RouteContext<"/og/[locale]/[file]">) {
-  const { locale, file } = await params;
-  const page = file.replace(/\.png$/, "") as SeoPage;
+  const { locale, file } = await params
+  const page = file.replace(/\.png$/, "") as SeoPage
   if (!hasLocale(routing.locales, locale) || !file.endsWith(".png") || !(page in seoPages)) {
-    return new Response("Not found", { status: 404 });
+    return new Response("Not found", { status: 404 })
   }
 
-  const t = await getTranslations({ locale, namespace: "Seo" });
-  const th = await getTranslations({ locale, namespace: "Home" });
-  const tc = await getTranslations({ locale, namespace: "Common" });
-  const { black, bold, latinBlack, latinBold, hero, logo } = await assets();
+  const t = await getTranslations({ locale, namespace: "Seo" })
+  const th = await getTranslations({ locale, namespace: "Home" })
+  const tc = await getTranslations({ locale, namespace: "Common" })
+  const { black, bold, latinBlack, latinBold, hero, logo } = await assets()
 
   // The home card carries the department's full name; other pages their own title.
-  const title = page === "home" ? th("heroTitle") : t(`${page}.title`);
-  const eyebrow = page === "home" ? tc("university") : tc("department");
+  const title = page === "home" ? th("heroTitle") : t(`${page}.title`)
+  const eyebrow = page === "home" ? tc("university") : tc("department")
 
   return new ImageResponse(
     <div style={{ display: "flex", width: "100%", height: "100%", position: "relative", background: "#222222" }}>
       {/* oxlint-disable-next-line nextjs/no-img-element -- ImageResponse renders plain <img> */}
-      <img
-        src={hero}
-        alt=""
-        width={1200}
-        height={675}
-        style={{ position: "absolute", top: -22, left: 0, width: 1200, height: 675, objectFit: "cover" }}
-      />
+      <img src={hero} alt="" width={1200} height={675} style={{ position: "absolute", top: -22, left: 0, width: 1200, height: 675, objectFit: "cover" }} />
       <div
         style={{
           position: "absolute",
@@ -70,8 +64,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/og/[loca
           width: 1200,
           height: 630,
           display: "flex",
-          backgroundImage:
-            "linear-gradient(90deg, rgba(17,17,17,0.94) 0%, rgba(17,17,17,0.82) 60%, rgba(17,17,17,0.45) 100%)",
+          backgroundImage: "linear-gradient(90deg, rgba(17,17,17,0.94) 0%, rgba(17,17,17,0.82) 60%, rgba(17,17,17,0.45) 100%)",
         }}
       />
       <div
@@ -116,15 +109,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/og/[loca
             {title}
           </div>
         </div>
-        <div
-          style={{
-            display: "flex",
-            fontFamily: "Montserrat, MontserratCyrillic",
-            fontWeight: 700,
-            fontSize: 24,
-            color: "rgba(255,255,255,0.75)",
-          }}
-        >
+        <div style={{ display: "flex", fontFamily: "Montserrat, MontserratCyrillic", fontWeight: 700, fontSize: 24, color: "rgba(255,255,255,0.75)" }}>
           khai-gis.info
         </div>
       </div>
@@ -138,5 +123,5 @@ export async function GET(_request: Request, { params }: RouteContext<"/og/[loca
         { name: "MontserratCyrillic", data: bold, weight: 700, style: "normal" },
       ],
     },
-  );
+  )
 }

@@ -1,13 +1,12 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import type { ReactNode } from "react";
-import { useQuery } from "convex/react";
-import { useAuthActions } from "@convex-dev/auth/react";
-import { ChevronsUpDownIcon, ExternalLinkIcon, LogOutIcon, UserRoundIcon } from "lucide-react";
-import { api } from "@/convex/_generated/api";
-import { Logo } from "@/components/site/logo";
+import { useAuthActions } from "@convex-dev/auth/react"
+import { useQuery } from "convex/react"
+import { ChevronsUpDownIcon, ExternalLinkIcon, LogOutIcon, UserRoundIcon } from "lucide-react"
+import Link from "next/link"
+import { usePathname, useRouter } from "next/navigation"
+import type { ReactNode } from "react"
+import { Logo } from "@/components/site/logo"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,7 +15,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu"
 import {
   Sidebar,
   SidebarContent,
@@ -33,9 +32,10 @@ import {
   SidebarRail,
   SidebarTrigger,
   useSidebar,
-} from "@/components/ui/sidebar";
-import { Skeleton } from "@/components/ui/skeleton";
-import { adminNav, isActive } from "./nav";
+} from "@/components/ui/sidebar"
+import { Skeleton } from "@/components/ui/skeleton"
+import { api } from "@/convex/_generated/api"
+import { adminNav, isActive } from "./nav"
 
 export function AdminShell({ children }: { children: ReactNode }) {
   return (
@@ -51,22 +51,18 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <div className="flex flex-1 flex-col">{children}</div>
       </SidebarInset>
     </SidebarProvider>
-  );
+  )
 }
 
 function AdminSidebar() {
-  const pathname = usePathname();
-  const me = useQuery(api.users.me);
-  const { setOpenMobile } = useSidebar();
+  const pathname = usePathname()
+  const me = useQuery(api.users.me)
+  const { setOpenMobile } = useSidebar()
 
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b">
-        <Link
-          href="/admin"
-          onClick={() => setOpenMobile(false)}
-          className="flex items-center gap-3 px-1 py-1.5 group-data-[collapsible=icon]:justify-center"
-        >
+        <Link href="/admin" onClick={() => setOpenMobile(false)} className="flex items-center gap-3 px-1 py-1.5 group-data-[collapsible=icon]:justify-center">
           <Logo alt="" className="h-9 shrink-0 group-data-[collapsible=icon]:h-6" eager />
           <span className="flex flex-col leading-tight group-data-[collapsible=icon]:hidden">
             <span className="font-heading text-xs font-black tracking-wide text-brand-blue uppercase">Редакторам</span>
@@ -76,14 +72,14 @@ function AdminSidebar() {
       </SidebarHeader>
       <SidebarContent>
         {adminNav.map((group, index) => {
-          const items = group.items.filter((item) => !item.adminOnly || me?.role === "admin");
-          if (items.length === 0) return null;
+          const items = group.items.filter(item => !item.adminOnly || me?.role === "admin")
+          if (items.length === 0) return null
           return (
             <SidebarGroup key={group.label ?? index}>
               {group.label ? <SidebarGroupLabel>{group.label}</SidebarGroupLabel> : null}
               <SidebarGroupContent>
                 <SidebarMenu>
-                  {items.map((item) => (
+                  {items.map(item => (
                     <SidebarMenuItem key={item.href}>
                       <SidebarMenuButton
                         isActive={isActive(pathname, item.href)}
@@ -99,17 +95,13 @@ function AdminSidebar() {
                 </SidebarMenu>
               </SidebarGroupContent>
             </SidebarGroup>
-          );
+          )
         })}
       </SidebarContent>
       <SidebarFooter className="border-t">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton
-              tooltip="Відкрити сайт"
-              className="h-10 md:h-8"
-              render={<a href="/" target="_blank" rel="noopener noreferrer" />}
-            >
+            <SidebarMenuButton tooltip="Відкрити сайт" className="h-10 md:h-8" render={<a href="/" target="_blank" rel="noopener noreferrer" />}>
               <ExternalLinkIcon />
               <span>Відкрити сайт</span>
             </SidebarMenuButton>
@@ -121,18 +113,18 @@ function AdminSidebar() {
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
-  );
+  )
 }
 
 function AccountMenu({ me }: { me: { username: string; role: "admin" | "editor" } | null | undefined }) {
-  const router = useRouter();
-  const { signOut } = useAuthActions();
-  const { setOpenMobile } = useSidebar();
+  const router = useRouter()
+  const { signOut } = useAuthActions()
+  const { setOpenMobile } = useSidebar()
 
   async function onSignOut() {
-    await signOut();
-    router.replace("/admin/login");
-    router.refresh();
+    await signOut()
+    router.replace("/admin/login")
+    router.refresh()
   }
 
   return (
@@ -145,9 +137,7 @@ function AccountMenu({ me }: { me: { username: string; role: "admin" | "editor" 
           {me ? (
             <>
               <span className="truncate text-sm font-semibold">{me.username}</span>
-              <span className="truncate text-xs text-muted-foreground">
-                {me.role === "admin" ? "Адміністратор" : "Редактор"}
-              </span>
+              <span className="truncate text-xs text-muted-foreground">{me.role === "admin" ? "Адміністратор" : "Редактор"}</span>
             </>
           ) : (
             <>
@@ -165,8 +155,8 @@ function AccountMenu({ me }: { me: { username: string; role: "admin" | "editor" 
         <DropdownMenuSeparator />
         <DropdownMenuItem
           onClick={() => {
-            setOpenMobile(false);
-            router.push("/admin/account");
+            setOpenMobile(false)
+            router.push("/admin/account")
           }}
         >
           <UserRoundIcon />
@@ -178,5 +168,5 @@ function AccountMenu({ me }: { me: { username: string; role: "admin" | "editor" 
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
+  )
 }

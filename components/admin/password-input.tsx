@@ -1,15 +1,15 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import { CheckIcon, CopyIcon, EyeIcon, EyeOffIcon, WandSparklesIcon } from "lucide-react";
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
+import { CheckIcon, CopyIcon, EyeIcon, EyeOffIcon, WandSparklesIcon } from "lucide-react"
+import { useState } from "react"
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 
-const alphabet = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const alphabet = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 /** A readable random password: no 0/O, 1/l/I. */
 export function generatePassword(length = 16) {
-  const bytes = crypto.getRandomValues(new Uint32Array(length));
-  return Array.from(bytes, (n) => alphabet[n % alphabet.length]).join("");
+  const bytes = crypto.getRandomValues(new Uint32Array(length))
+  return Array.from(bytes, n => alphabet[n % alphabet.length]).join("")
 }
 
 /** Password field with show/hide, and optionally generate and copy, for setting someone's password. */
@@ -21,15 +21,15 @@ export function PasswordInput({
   generator = false,
   invalid,
 }: {
-  id: string;
-  value: string;
-  onChange: (value: string) => void;
-  autoComplete?: string;
-  generator?: boolean;
-  invalid?: boolean;
+  id: string
+  value: string
+  onChange: (value: string) => void
+  autoComplete?: string
+  generator?: boolean
+  invalid?: boolean
 }) {
-  const [visible, setVisible] = useState(generator);
-  const [copied, setCopied] = useState(false);
+  const [visible, setVisible] = useState(generator)
+  const [copied, setCopied] = useState(false)
 
   return (
     <InputGroup className="h-10">
@@ -37,7 +37,7 @@ export function PasswordInput({
         id={id}
         type={visible ? "text" : "password"}
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={e => onChange(e.target.value)}
         autoComplete={autoComplete}
         autoCapitalize="none"
         spellCheck={false}
@@ -53,8 +53,8 @@ export function PasswordInput({
               aria-label="Згенерувати пароль"
               title="Згенерувати"
               onClick={() => {
-                onChange(generatePassword());
-                setVisible(true);
+                onChange(generatePassword())
+                setVisible(true)
               }}
             >
               <WandSparklesIcon />
@@ -65,23 +65,19 @@ export function PasswordInput({
               title="Скопіювати"
               disabled={!value}
               onClick={async () => {
-                await navigator.clipboard.writeText(value);
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1500);
+                await navigator.clipboard.writeText(value)
+                setCopied(true)
+                setTimeout(() => setCopied(false), 1500)
               }}
             >
               {copied ? <CheckIcon /> : <CopyIcon />}
             </InputGroupButton>
           </>
         ) : null}
-        <InputGroupButton
-          size="icon-sm"
-          aria-label={visible ? "Сховати пароль" : "Показати пароль"}
-          onClick={() => setVisible((v) => !v)}
-        >
+        <InputGroupButton size="icon-sm" aria-label={visible ? "Сховати пароль" : "Показати пароль"} onClick={() => setVisible(v => !v)}>
           {visible ? <EyeOffIcon /> : <EyeIcon />}
         </InputGroupButton>
       </InputGroupAddon>
     </InputGroup>
-  );
+  )
 }

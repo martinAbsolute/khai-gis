@@ -1,19 +1,19 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import { useCallback, useEffect, useId, useRef, useState, type DragEvent, type ReactNode } from "react";
-import { ImagePlusIcon, RefreshCwIcon, Trash2Icon, UploadIcon } from "lucide-react";
-import type { UploadFolder, UploadKind } from "@/lib/uploads";
-import { uploadKinds } from "@/lib/uploads";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { toast } from "@/components/ui/toast";
-import { uploadFile, UploadError, type UploadedFile } from "./upload";
+import { ImagePlusIcon, RefreshCwIcon, Trash2Icon, UploadIcon } from "lucide-react"
+import Image from "next/image"
+import { useCallback, useEffect, useId, useRef, useState, type DragEvent, type ReactNode } from "react"
+import { Button } from "@/components/ui/button"
+import { Progress } from "@/components/ui/progress"
+import { toast } from "@/components/ui/toast"
+import type { UploadFolder, UploadKind } from "@/lib/uploads"
+import { uploadKinds } from "@/lib/uploads"
+import { cn } from "@/lib/utils"
+import { uploadFile, UploadError, type UploadedFile } from "./upload"
 
-type Media = { url: string; pathname?: string; width?: number; height?: number };
+type Media = { url: string; pathname?: string; width?: number; height?: number }
 
-export type UploadJob = { id: string; name: string; percent: number };
+export type UploadJob = { id: string; name: string; percent: number }
 
 /**
  * Upload several files, three at a time, reporting each one's progress.
@@ -24,61 +24,60 @@ export function useUploads({
   kind,
   onUploaded,
 }: {
-  folder: UploadFolder;
-  kind: UploadKind;
-  onUploaded: (files: UploadedFile[]) => void | Promise<void>;
+  folder: UploadFolder
+  kind: UploadKind
+  onUploaded: (files: UploadedFile[]) => void | Promise<void>
 }) {
-  const [jobs, setJobs] = useState<UploadJob[]>([]);
+  const [jobs, setJobs] = useState<UploadJob[]>([])
   // Uploads finish after re-renders: always hand results to the latest callback.
-  const onUploadedRef = useRef(onUploaded);
+  const onUploadedRef = useRef(onUploaded)
   useEffect(() => {
-    onUploadedRef.current = onUploaded;
-  });
+    onUploadedRef.current = onUploaded
+  })
 
   const start = useCallback(
     async (files: File[]) => {
-      if (files.length === 0) return;
-      const batch = files.map((file) => ({ id: crypto.randomUUID(), name: file.name, percent: 0 }));
-      setJobs((current) => [...current, ...batch]);
-      const results: Array<UploadedFile | null> = Array.from({ length: files.length }, () => null);
-      let next = 0;
+      if (files.length === 0) return
+      const batch = files.map(file => ({ id: crypto.randomUUID(), name: file.name, percent: 0 }))
+      setJobs(current => [...current, ...batch])
+      const results: Array<UploadedFile | null> = Array.from({ length: files.length }, () => null)
+      let next = 0
       async function worker() {
         while (next < files.length) {
-          const index = next++;
-          const job = batch[index];
+          const index = next++
+          const job = batch[index]
           try {
             results[index] = await uploadFile(files[index], {
               folder,
               kind,
-              onProgress: (percent) =>
-                setJobs((current) => current.map((j) => (j.id === job.id ? { ...j, percent } : j))),
-            });
+              onProgress: percent => setJobs(current => current.map(j => (j.id === job.id ? { ...j, percent } : j))),
+            })
           } catch (error) {
             toast.add({
               title: "Не вдалося завантажити",
               description: error instanceof UploadError ? error.message : `«${job.name}»: перевірте зʼєднання.`,
               type: "error",
-            });
+            })
           } finally {
-            setJobs((current) => current.filter((j) => j.id !== job.id));
+            setJobs(current => current.filter(j => j.id !== job.id))
           }
         }
       }
-      await Promise.all([worker(), worker(), worker()]);
-      const done = results.filter((r): r is UploadedFile => r !== null);
-      if (done.length > 0) await onUploadedRef.current(done);
+      await Promise.all([worker(), worker(), worker()])
+      const done = results.filter((r): r is UploadedFile => r !== null)
+      if (done.length > 0) await onUploadedRef.current(done)
     },
     [folder, kind],
-  );
+  )
 
-  return { jobs, start, busy: jobs.length > 0 };
+  return { jobs, start, busy: jobs.length > 0 }
 }
 
 export function UploadProgressList({ jobs }: { jobs: UploadJob[] }) {
-  if (jobs.length === 0) return null;
+  if (jobs.length === 0) return null
   return (
     <ul className="flex flex-col gap-2" aria-live="polite">
-      {jobs.map((job) => (
+      {jobs.map(job => (
         <li key={job.id} className="flex flex-col gap-1 text-xs">
           <span className="flex justify-between gap-2">
             <span className="truncate">{job.name}</span>
@@ -88,7 +87,7 @@ export function UploadProgressList({ jobs }: { jobs: UploadJob[] }) {
         </li>
       ))}
     </ul>
-  );
+  )
 }
 
 /** A drop area that also opens the file picker. */
@@ -100,22 +99,22 @@ export function DropZone({
   children,
   className,
 }: {
-  kind: UploadKind;
-  multiple?: boolean;
-  onFiles: (files: File[]) => void;
-  disabled?: boolean;
-  children?: ReactNode;
-  className?: string;
+  kind: UploadKind
+  multiple?: boolean
+  onFiles: (files: File[]) => void
+  disabled?: boolean
+  children?: ReactNode
+  className?: string
 }) {
-  const inputId = useId();
-  const [over, setOver] = useState(false);
+  const inputId = useId()
+  const [over, setOver] = useState(false)
 
   function onDrop(event: DragEvent) {
-    event.preventDefault();
-    setOver(false);
-    if (disabled) return;
-    const files = Array.from(event.dataTransfer.files);
-    onFiles(multiple ? files : files.slice(0, 1));
+    event.preventDefault()
+    setOver(false)
+    if (disabled) return
+    const files = Array.from(event.dataTransfer.files)
+    onFiles(multiple ? files : files.slice(0, 1))
   }
 
   return (
@@ -123,9 +122,9 @@ export function DropZone({
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <label
       htmlFor={inputId}
-      onDragOver={(e) => {
-        e.preventDefault();
-        setOver(true);
+      onDragOver={e => {
+        e.preventDefault()
+        setOver(true)
       }}
       onDragLeave={() => setOver(false)}
       onDrop={onDrop}
@@ -143,9 +142,9 @@ export function DropZone({
         accept={uploadKinds[kind].accept}
         multiple={multiple}
         disabled={disabled}
-        onChange={(e) => {
-          onFiles(Array.from(e.target.files ?? []));
-          e.target.value = "";
+        onChange={e => {
+          onFiles(Array.from(e.target.files ?? []))
+          e.target.value = ""
         }}
       />
       {children ?? (
@@ -157,7 +156,7 @@ export function DropZone({
         </>
       )}
     </label>
-  );
+  )
 }
 
 /** One picture (a cover, a portrait): preview plus replace and remove. */
@@ -169,34 +168,34 @@ export function ImageField({
   label = "Завантажити зображення",
   hint,
 }: {
-  value: Media | undefined;
-  onChange: (value: Media | undefined) => void;
-  folder: UploadFolder;
-  aspect?: string;
-  label?: string;
-  hint?: string;
+  value: Media | undefined
+  onChange: (value: Media | undefined) => void
+  folder: UploadFolder
+  aspect?: string
+  label?: string
+  hint?: string
 }) {
-  const fileInput = useRef<HTMLInputElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null)
   const { jobs, start, busy } = useUploads({
     folder,
     kind: "image",
-    onUploaded: (files) => {
-      const [file] = files;
-      onChange({ url: file.url, pathname: file.pathname, width: file.width, height: file.height });
+    onUploaded: files => {
+      const [file] = files
+      onChange({ url: file.url, pathname: file.pathname, width: file.width, height: file.height })
     },
-  });
+  })
 
   if (!value || busy) {
     return (
       <div className="flex flex-col gap-2">
-        <DropZone kind="image" multiple={false} onFiles={(files) => start(files)} disabled={busy} className={aspect}>
+        <DropZone kind="image" multiple={false} onFiles={files => start(files)} disabled={busy} className={aspect}>
           <ImagePlusIcon className="size-6" />
           <span className="font-semibold text-primary">{label}</span>
           {hint ? <span className="text-xs">{hint}</span> : null}
         </DropZone>
         <UploadProgressList jobs={jobs} />
       </div>
-    );
+    )
   }
 
   return (
@@ -209,9 +208,9 @@ export function ImageField({
         type="file"
         accept={uploadKinds.image.accept}
         className="sr-only"
-        onChange={(e) => {
-          start(Array.from(e.target.files ?? []).slice(0, 1));
-          e.target.value = "";
+        onChange={e => {
+          start(Array.from(e.target.files ?? []).slice(0, 1))
+          e.target.value = ""
         }}
       />
       <div className="flex gap-2">
@@ -219,16 +218,10 @@ export function ImageField({
           <RefreshCwIcon />
           Замінити
         </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          className="h-9"
-          onClick={() => onChange(undefined)}
-          aria-label="Прибрати зображення"
-        >
+        <Button type="button" variant="ghost" className="h-9" onClick={() => onChange(undefined)} aria-label="Прибрати зображення">
           <Trash2Icon />
         </Button>
       </div>
     </div>
-  );
+  )
 }

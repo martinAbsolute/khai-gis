@@ -1,22 +1,13 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { ArrowUpRightIcon, MenuIcon, XIcon } from "lucide-react";
-import { Link, usePathname } from "@/i18n/navigation";
-import { LanguageSwitch } from "@/components/site/language-switch";
-import { Logo } from "@/components/site/logo";
-import {
-  admissionsLink,
-  contactLink,
-  departmentLinks,
-  galleryLink,
-  newsLink,
-  studentLinks,
-  type NavLink,
-} from "@/components/site/navigation";
-import { SocialLinks } from "@/components/site/social-links";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRightIcon, MenuIcon, XIcon } from "lucide-react"
+import { useLocale, useTranslations } from "next-intl"
+import { useEffect, useState } from "react"
+import { LanguageSwitch } from "@/components/site/language-switch"
+import { Logo } from "@/components/site/logo"
+import { admissionsLink, contactLink, departmentLinks, galleryLink, newsLink, studentLinks, type NavLink } from "@/components/site/navigation"
+import { SocialLinks } from "@/components/site/social-links"
+import { Button } from "@/components/ui/button"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -25,52 +16,53 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
-import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Separator } from "@/components/ui/separator";
-import { studentProjects, studentServices } from "@/lib/site";
-import { cn } from "@/lib/utils";
+} from "@/components/ui/navigation-menu"
+import { Separator } from "@/components/ui/separator"
+import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Link, usePathname } from "@/i18n/navigation"
+import { studentProjects, studentServices } from "@/lib/site"
+import { cn } from "@/lib/utils"
 
 const allHrefs = [admissionsLink, newsLink, galleryLink, contactLink, ...departmentLinks, ...studentLinks]
-  .map((link) => link.href)
-  .filter((href) => !href.includes("#"));
+  .map(link => link.href)
+  .filter(href => !href.includes("#"))
 
 function matches(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
+  return pathname === href || pathname.startsWith(`${href}/`)
 }
 
 /** The current page's link, preferring the most specific one (/news/international over /news). */
 function isActive(pathname: string, href: string) {
-  if (href.includes("#") || !matches(pathname, href)) return false;
-  return !allHrefs.some((other) => other.length > href.length && other.startsWith(href) && matches(pathname, other));
+  if (href.includes("#") || !matches(pathname, href)) return false
+  return !allHrefs.some(other => other.length > href.length && other.startsWith(href) && matches(pathname, other))
 }
 
 export function SiteHeader() {
-  const t = useTranslations("Nav");
-  const tc = useTranslations("Common");
-  const locale = useLocale() as "uk" | "en";
-  const pathname = usePathname();
-  const overHero = pathname === "/";
-  const [scrolled, setScrolled] = useState(false);
+  const t = useTranslations("Nav")
+  const tc = useTranslations("Common")
+  const locale = useLocale() as "uk" | "en"
+  const pathname = usePathname()
+  const overHero = pathname === "/"
+  const [scrolled, setScrolled] = useState(false)
   // The open dropdown. Base UI keeps it open across client-side navigation (the header never
   // remounts), so picking a link, or arriving on another page any other way, closes it.
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const closeMenu = () => setOpenMenu(null);
-  const [menuPath, setMenuPath] = useState(pathname);
+  const [openMenu, setOpenMenu] = useState<string | null>(null)
+  const closeMenu = () => setOpenMenu(null)
+  const [menuPath, setMenuPath] = useState(pathname)
   if (menuPath !== pathname) {
-    setMenuPath(pathname);
-    setOpenMenu(null);
+    setMenuPath(pathname)
+    setOpenMenu(null)
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
-  const transparent = overHero && !scrolled;
-  const compact = scrolled;
+  const transparent = overHero && !scrolled
+  const compact = scrolled
 
   // Nav: small uppercase labels, green carets, a solid green box
   // for the current page.
@@ -84,14 +76,13 @@ export function SiteHeader() {
     "hover:bg-primary! hover:text-primary-foreground! focus-visible:bg-primary! focus-visible:text-primary-foreground! hover:[&_svg]:text-current",
     "data-popup-open:bg-primary! data-popup-open:text-primary-foreground! data-popup-open:[&_svg]:text-current",
     transparent ? "text-white" : "text-foreground/75",
-  );
+  )
 
   // Dropdown rows highlight the same way.
   const menuRowClass =
-    "hover:bg-primary! hover:text-primary-foreground! focus:bg-primary! focus:text-primary-foreground! hover:[&_svg]:text-current! focus:[&_svg]:text-current!";
+    "hover:bg-primary! hover:text-primary-foreground! focus:bg-primary! focus:text-primary-foreground! hover:[&_svg]:text-current! focus:[&_svg]:text-current!"
 
-  const linkClass = (active: boolean) =>
-    cn(triggerClass, active && "bg-primary! text-primary-foreground! [&_svg]:text-current");
+  const linkClass = (active: boolean) => cn(triggerClass, active && "bg-primary! text-primary-foreground! [&_svg]:text-current")
 
   const externalLink = (href: string, label: string) => (
     <li key={href}>
@@ -107,39 +98,32 @@ export function SiteHeader() {
         <span className="sr-only">{tc("opensInNewTab")}</span>
       </NavigationMenuLink>
     </li>
-  );
+  )
 
   const menuHeading = (label: string) => (
-    <p className="border-t px-2.5 pt-3 pb-1 text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase">
-      {label}
-    </p>
-  );
+    <p className="border-t px-2.5 pt-3 pb-1 text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase">{label}</p>
+  )
 
   const logoClass = cn(
     "col-start-1 row-start-1 transition-[height,opacity] duration-300 ease-out motion-reduce:transition-none",
     compact ? "h-10 xl:h-12" : "h-11 xl:h-14",
-  );
+  )
 
-  const groupActive = (links: NavLink[]) => links.some((link) => isActive(pathname, link.href));
+  const groupActive = (links: NavLink[]) => links.some(link => isActive(pathname, link.href))
 
   const navLink = (link: NavLink) => {
-    const active = isActive(pathname, link.href);
+    const active = isActive(pathname, link.href)
     return (
       <NavigationMenuItem key={link.key}>
-        <NavigationMenuLink
-          render={<Link href={link.href} />}
-          active={active}
-          aria-current={active ? "page" : undefined}
-          className={linkClass(active)}
-        >
+        <NavigationMenuLink render={<Link href={link.href} />} active={active} aria-current={active ? "page" : undefined} className={linkClass(active)}>
           {t(link.key)}
         </NavigationMenuLink>
       </NavigationMenuItem>
-    );
-  };
+    )
+  }
 
   const menuLink = (link: NavLink) => {
-    const active = isActive(pathname, link.href);
+    const active = isActive(pathname, link.href)
     return (
       <li key={link.key}>
         <NavigationMenuLink
@@ -152,8 +136,8 @@ export function SiteHeader() {
           {t(link.key)}
         </NavigationMenuLink>
       </li>
-    );
-  };
+    )
+  }
 
   return (
     <header
@@ -183,33 +167,25 @@ export function SiteHeader() {
           className="ml-auto hidden xl:flex"
           align="center"
           value={openMenu}
-          onValueChange={(value) => setOpenMenu((value as string | null) ?? null)}
+          onValueChange={value => setOpenMenu((value as string | null) ?? null)}
         >
           <NavigationMenuList className="gap-1">
             {navLink(admissionsLink)}
             <NavigationMenuItem value="department">
-              <NavigationMenuTrigger className={linkClass(groupActive(departmentLinks))}>
-                {t("department")}
-              </NavigationMenuTrigger>
+              <NavigationMenuTrigger className={linkClass(groupActive(departmentLinks))}>{t("department")}</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[26rem] grid-cols-2 gap-0.5 p-1">{departmentLinks.map(menuLink)}</ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem value="students">
-              <NavigationMenuTrigger className={linkClass(groupActive(studentLinks))}>
-                {t("students")}
-              </NavigationMenuTrigger>
+              <NavigationMenuTrigger className={linkClass(groupActive(studentLinks))}>{t("students")}</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <div className="grid w-80 gap-1 p-1">
                   <ul className="grid gap-0.5">{studentLinks.map(menuLink)}</ul>
                   {menuHeading(t("studentServices"))}
-                  <ul className="grid gap-0.5">
-                    {studentServices.map((service) => externalLink(service.href, service.title[locale]))}
-                  </ul>
+                  <ul className="grid gap-0.5">{studentServices.map(service => externalLink(service.href, service.title[locale]))}</ul>
                   {menuHeading(t("studentProjects"))}
-                  <ul className="grid gap-0.5">
-                    {studentProjects.map((project) => externalLink(project.href, project.title[locale]))}
-                  </ul>
+                  <ul className="grid gap-0.5">{studentProjects.map(project => externalLink(project.href, project.title[locale]))}</ul>
                 </div>
               </NavigationMenuContent>
             </NavigationMenuItem>
@@ -239,15 +215,15 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
-  );
+  )
 }
 
 function MobileMenu({ pathname }: { pathname: string }) {
-  const t = useTranslations("Nav");
-  const tc = useTranslations("Common");
-  const locale = useLocale() as "uk" | "en";
-  const [open, setOpen] = useState(false);
-  const rowClass = "flex min-h-11 items-center rounded-sm px-3 text-base font-medium transition-colors hover:bg-muted";
+  const t = useTranslations("Nav")
+  const tc = useTranslations("Common")
+  const locale = useLocale() as "uk" | "en"
+  const [open, setOpen] = useState(false)
+  const rowClass = "flex min-h-11 items-center rounded-sm px-3 text-base font-medium transition-colors hover:bg-muted"
 
   const item = (link: NavLink) => (
     <li key={link.key}>
@@ -260,19 +236,12 @@ function MobileMenu({ pathname }: { pathname: string }) {
         {t(link.key)}
       </SheetClose>
     </li>
-  );
+  )
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        render={
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-11 hover:bg-current/10 hover:text-current xl:hidden"
-            aria-label={t("openMenu")}
-          />
-        }
+        render={<Button variant="ghost" size="icon" className="size-11 hover:bg-current/10 hover:text-current xl:hidden" aria-label={t("openMenu")} />}
       >
         <MenuIcon className="size-6" />
       </SheetTrigger>
@@ -298,13 +267,11 @@ function MobileMenu({ pathname }: { pathname: string }) {
             <div key={key} className="flex flex-col gap-4">
               <Separator />
               <div>
-                <p className="px-3 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  {t(key)}
-                </p>
+                <p className="px-3 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">{t(key)}</p>
                 <ul className="flex flex-col gap-0.5">
                   {links.map(item)}
                   {key === "students"
-                    ? studentServices.map((service) => (
+                    ? studentServices.map(service => (
                         <li key={service.href}>
                           <SheetClose
                             nativeButton={false}
@@ -330,5 +297,5 @@ function MobileMenu({ pathname }: { pathname: string }) {
         </nav>
       </SheetContent>
     </Sheet>
-  );
+  )
 }

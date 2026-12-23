@@ -1,15 +1,6 @@
-import { defineSchema, defineTable } from "convex/server";
-import { v } from "convex/values";
-import {
-  albumKind,
-  localizedText,
-  media,
-  newsCategory,
-  postFile,
-  postImage,
-  postTranslation,
-  publicationFields,
-} from "./model";
+import { defineSchema, defineTable } from "convex/server"
+import { v } from "convex/values"
+import { albumKind, localizedText, media, newsCategory, postFile, postImage, postTranslation, publicationFields } from "./model"
 
 export default defineSchema({
   /**
@@ -49,10 +40,7 @@ export default defineSchema({
     .index("by_status_and_hasEn_and_category_and_date", ["status", "hasEn", "category", "date"])
     .searchIndex("search_text", { searchField: "searchText", filterFields: ["status", "category"] }),
 
-  galleryCategories: defineTable({
-    name: localizedText,
-    order: v.number(),
-  }).index("by_order", ["order"]),
+  galleryCategories: defineTable({ name: localizedText, order: v.number() }).index("by_order", ["order"]),
 
   /** Photo galleries and museum collections: a titled, ordered set of pictures. */
   albums: defineTable({
@@ -103,4 +91,4 @@ export default defineSchema({
   })
     .index("by_order", ["order"])
     .index("by_visible_and_order", ["visible", "order"]),
-});
+})

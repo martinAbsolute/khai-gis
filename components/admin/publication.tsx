@@ -1,74 +1,59 @@
-"use client";
+"use client"
 
-import { useId, useState } from "react";
-import { CalendarClockIcon, CircleDashedIcon, GlobeIcon } from "lucide-react";
-import type { PublicationStatus } from "@/convex/model";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { cn } from "@/lib/utils";
-import { formatDateTime, toDateTimeLocal } from "./format";
+import { CalendarClockIcon, CircleDashedIcon, GlobeIcon } from "lucide-react"
+import { useId, useState } from "react"
+import { Badge } from "@/components/ui/badge"
+import { Input } from "@/components/ui/input"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import type { PublicationStatus } from "@/convex/model"
+import { cn } from "@/lib/utils"
+import { formatDateTime, toDateTimeLocal } from "./format"
 
-export type PublicationValue = { status: PublicationStatus; publishAt?: number };
+export type PublicationValue = { status: PublicationStatus; publishAt?: number }
 
 export function StatusBadge({ status, publishAt }: PublicationValue) {
-  if (status === "published") return <Badge>Опубліковано</Badge>;
+  if (status === "published") return <Badge>Опубліковано</Badge>
   if (status === "scheduled") {
     return (
-      <Badge
-        variant="outline"
-        className="border-brand-blue/40 text-brand-blue"
-        title={publishAt ? formatDateTime(publishAt) : undefined}
-      >
+      <Badge variant="outline" className="border-brand-blue/40 text-brand-blue" title={publishAt ? formatDateTime(publishAt) : undefined}>
         <CalendarClockIcon data-icon="inline-start" />
         {publishAt ? formatDateTime(publishAt) : "Заплановано"}
       </Badge>
-    );
+    )
   }
-  return <Badge variant="secondary">Чернетка</Badge>;
+  return <Badge variant="secondary">Чернетка</Badge>
 }
 
 const options = [
   { value: "draft", label: "Чернетка", hint: "Видно лише в редакторській", icon: CircleDashedIcon },
   { value: "published", label: "Опублікувати", hint: "Одразу зʼявиться на сайті", icon: GlobeIcon },
   { value: "scheduled", label: "Запланувати", hint: "Зʼявиться у вказаний час", icon: CalendarClockIcon },
-] as const;
+] as const
 
 /** Draft / publish now / publish later. */
-export function PublicationField({
-  value,
-  onChange,
-}: {
-  value: PublicationValue;
-  onChange: (value: PublicationValue) => void;
-}) {
-  const id = useId();
+export function PublicationField({ value, onChange }: { value: PublicationValue; onChange: (value: PublicationValue) => void }) {
+  const id = useId()
   // The earliest time the picker offers: when the form opened is close enough.
-  const [openedAt] = useState(() => Date.now());
+  const [openedAt] = useState(() => Date.now())
   const defaultLater = () => {
-    const d = new Date(Date.now() + 24 * 60 * 60 * 1000);
-    d.setHours(9, 0, 0, 0);
-    return d.getTime();
-  };
+    const d = new Date(Date.now() + 24 * 60 * 60 * 1000)
+    d.setHours(9, 0, 0, 0)
+    return d.getTime()
+  }
 
   return (
     <div className="flex flex-col gap-3">
       <RadioGroup
         value={value.status}
-        onValueChange={(status) =>
+        onValueChange={status =>
           onChange({
             status: status as PublicationStatus,
-            publishAt:
-              status === "scheduled"
-                ? value.publishAt && value.publishAt > Date.now()
-                  ? value.publishAt
-                  : defaultLater()
-                : value.publishAt,
+            publishAt: status === "scheduled" ? (value.publishAt && value.publishAt > Date.now() ? value.publishAt : defaultLater()) : value.publishAt,
           })
         }
         className="gap-2"
       >
-        {options.map((option) => (
+        {options.map(option => (
           <label
             key={option.value}
             htmlFor={`${id}-${option.value}`}
@@ -99,9 +84,9 @@ export function PublicationField({
             className="h-10"
             value={value.publishAt ? toDateTimeLocal(value.publishAt) : ""}
             min={toDateTimeLocal(openedAt)}
-            onChange={(e) => {
-              const ms = e.target.value ? new Date(e.target.value).getTime() : undefined;
-              onChange({ status: "scheduled", publishAt: ms });
+            onChange={e => {
+              const ms = e.target.value ? new Date(e.target.value).getTime() : undefined
+              onChange({ status: "scheduled", publishAt: ms })
             }}
             required
           />
@@ -109,13 +94,12 @@ export function PublicationField({
         </div>
       ) : null}
     </div>
-  );
+  )
 }
 
 /** What to send to the backend. */
 export function toPublicationInput(value: PublicationValue) {
-  if (value.status === "scheduled" && value.publishAt)
-    return { status: "scheduled" as const, publishAt: value.publishAt };
-  if (value.status === "draft") return { status: "draft" as const };
-  return { status: "published" as const };
+  if (value.status === "scheduled" && value.publishAt) return { status: "scheduled" as const, publishAt: value.publishAt }
+  if (value.status === "draft") return { status: "draft" as const }
+  return { status: "published" as const }
 }

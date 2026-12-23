@@ -6,11 +6,11 @@
 export function mailRecipients(): string[] {
   return (process.env.CONTACT_RECIPIENTS ?? "")
     .split(",")
-    .map((address) => address.trim())
-    .filter(Boolean);
+    .map(address => address.trim())
+    .filter(Boolean)
 }
 
 /** Must be an address on a domain verified in Resend. */
 export function mailFrom(): string {
-  return process.env.RESEND_FROM || "Сайт кафедри 407 ХАІ <noreply@khai-gis.info>";
+  return process.env.RESEND_FROM || "Сайт кафедри 407 ХАІ <noreply@khai-gis.info>"
 }

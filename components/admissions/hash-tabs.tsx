@@ -1,23 +1,23 @@
-"use client";
+"use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { cn } from "@/lib/utils"
 
-export type HashTab = { value: string; label: string; icon: ReactNode; content: ReactNode };
+export type HashTab = { value: string; label: string; icon: ReactNode; content: ReactNode }
 
-const DESKTOP = "(min-width: 1024px)";
+const DESKTOP = "(min-width: 1024px)"
 
 /** Height of the scrolled (compact) site header, --header-h-compact. */
 function headerHeight() {
-  const rem = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h-compact")) || 4;
-  return rem * parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const rem = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h-compact")) || 4
+  return rem * parseFloat(getComputedStyle(document.documentElement).fontSize)
 }
 
 function subscribe(onChange: () => void) {
-  const query = window.matchMedia(DESKTOP);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
+  const query = window.matchMedia(DESKTOP)
+  query.addEventListener("change", onChange)
+  return () => query.removeEventListener("change", onChange)
 }
 
 /** lg and up; the server renders the desktop layout. */
@@ -26,11 +26,11 @@ function useIsDesktop() {
     subscribe,
     () => window.matchMedia(DESKTOP).matches,
     () => true,
-  );
+  )
 }
 
 function scrollBehavior(): ScrollBehavior {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
 }
 
 /**
@@ -45,46 +45,46 @@ export function HashTabs({
   heading,
   aside,
 }: {
-  tabs: HashTab[];
-  label: string;
+  tabs: HashTab[]
+  label: string
   /** Shown above the list in the desktop sidebar. */
-  heading?: ReactNode;
+  heading?: ReactNode
   /** Shown under the list in the desktop sidebar. */
-  aside?: ReactNode;
+  aside?: ReactNode
 }) {
-  const [value, setValue] = useState(tabs[0]?.value);
-  const isDesktop = useIsDesktop();
-  const rootRef = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
+  const [value, setValue] = useState(tabs[0]?.value)
+  const isDesktop = useIsDesktop()
+  const rootRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const sync = () => {
-      const hash = window.location.hash.slice(1);
-      if (tabs.some((tab) => tab.value === hash)) setValue(hash);
-    };
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, [tabs]);
+      const hash = window.location.hash.slice(1)
+      if (tabs.some(tab => tab.value === hash)) setValue(hash)
+    }
+    sync()
+    window.addEventListener("hashchange", sync)
+    return () => window.removeEventListener("hashchange", sync)
+  }, [tabs])
 
   // Keep the active item visible in the sideways strip.
   useEffect(() => {
-    const list = listRef.current;
-    const active = list?.querySelector<HTMLElement>("[data-active]");
-    if (!list || !active || isDesktop) return;
-    const left = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
-    list.scrollTo({ left, behavior: scrollBehavior() });
-  }, [value, isDesktop]);
+    const list = listRef.current
+    const active = list?.querySelector<HTMLElement>("[data-active]")
+    if (!list || !active || isDesktop) return
+    const left = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2
+    list.scrollTo({ left, behavior: scrollBehavior() })
+  }, [value, isDesktop])
 
   function select(next: string) {
-    setValue(next);
-    history.replaceState(null, "", `#${next}`);
+    setValue(next)
+    history.replaceState(null, "", `#${next}`)
     // Deep in a long section? Start the new one from its top.
-    const root = rootRef.current;
-    const header = headerHeight();
+    const root = rootRef.current
+    const header = headerHeight()
     if (root && root.getBoundingClientRect().top < header) {
-      const top = root.getBoundingClientRect().top + window.scrollY - header - (isDesktop ? 32 : 0);
-      window.scrollTo({ top, behavior: scrollBehavior() });
+      const top = root.getBoundingClientRect().top + window.scrollY - header - (isDesktop ? 32 : 0)
+      window.scrollTo({ top, behavior: scrollBehavior() })
     }
   }
 
@@ -92,7 +92,7 @@ export function HashTabs({
     <div ref={rootRef}>
       <Tabs
         value={value}
-        onValueChange={(next) => select(next as string)}
+        onValueChange={next => select(next as string)}
         orientation={isDesktop ? "vertical" : "horizontal"}
         className="flex-col gap-8 lg:flex-row lg:items-start lg:gap-12"
       >
@@ -142,12 +142,12 @@ export function HashTabs({
           </TabsList>
           {aside ? <div className="hidden lg:block">{aside}</div> : null}
         </div>
-        {tabs.map((tab) => (
+        {tabs.map(tab => (
           <TabsContent key={tab.value} value={tab.value} keepMounted className="min-w-0 text-base data-hidden:hidden">
             {tab.content}
           </TabsContent>
         ))}
       </Tabs>
     </div>
-  );
+  )
 }

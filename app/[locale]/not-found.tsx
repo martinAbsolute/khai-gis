@@ -1,9 +1,9 @@
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
+import { getTranslations } from "next-intl/server"
+import { Button } from "@/components/ui/button"
+import { Link } from "@/i18n/navigation"
 
 export default async function NotFound() {
-  const t = await getTranslations("NotFound");
+  const t = await getTranslations("NotFound")
 
   return (
     <main className="grid min-h-dvh place-items-center bg-ink px-6 text-center text-ink-foreground">
@@ -13,14 +13,10 @@ export default async function NotFound() {
           <h1 className="font-heading text-2xl font-black uppercase">{t("title")}</h1>
           <p className="text-white/60">{t("text")}</p>
         </div>
-        <Button
-          nativeButton={false}
-          render={<Link href="/" />}
-          className="h-11 px-6 text-sm font-bold tracking-wider uppercase"
-        >
+        <Button nativeButton={false} render={<Link href="/" />} className="h-11 px-6 text-sm font-bold tracking-wider uppercase">
           {t("home")}
         </Button>
       </div>
     </main>
-  );
+  )
 }

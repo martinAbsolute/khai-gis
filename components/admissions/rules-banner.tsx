@@ -1,35 +1,16 @@
-import Image from "next/image";
-import { ArrowUpRightIcon } from "lucide-react";
-import { rulesHref } from "@/lib/content/admissions";
+import { ArrowUpRightIcon } from "lucide-react"
+import Image from "next/image"
+import { rulesHref } from "@/lib/content/admissions"
 
 /**
  * "Dear applicants and parents, the admission rules are on khai.edu": the university's own
  * navy and logo, so it reads as a pointer to KhAI rather than as part of the department's page.
  */
-export function RulesBanner({
-  title,
-  greeting,
-  body,
-  cta,
-  newTab,
-}: {
-  title: string;
-  greeting: string;
-  body: string;
-  cta: string;
-  newTab: string;
-}) {
+export function RulesBanner({ title, greeting, body, cta, newTab }: { title: string; greeting: string; body: string; cta: string; newTab: string }) {
   return (
-    <aside
-      aria-labelledby="rules-banner-title"
-      className="relative isolate overflow-hidden border-l-4 border-brand bg-khai text-white"
-    >
+    <aside aria-labelledby="rules-banner-title" className="relative isolate overflow-hidden border-l-4 border-brand bg-khai text-white">
       {/* The logo's arrow, large and faint, in the right-hand corner. */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 80 80"
-        className="pointer-events-none absolute -right-6 -bottom-10 -z-10 size-56 text-white/[0.06] sm:size-64"
-      >
+      <svg aria-hidden="true" viewBox="0 0 80 80" className="pointer-events-none absolute -right-6 -bottom-10 -z-10 size-56 text-white/[0.06] sm:size-64">
         <path d="M0 14 80 0 0 80 31 32Z" fill="currentColor" />
       </svg>
       <div className="flex flex-col gap-5 px-6 py-6 sm:flex-row sm:items-center sm:gap-8 sm:px-8">
@@ -61,5 +42,5 @@ export function RulesBanner({
         </a>
       </div>
     </aside>
-  );
+  )
 }

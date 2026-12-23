@@ -5,16 +5,8 @@
   "arrowParens": "avoid",
   "objectWrap": "collapse",
   "proseWrap": "never",
-  "sortImports": {
-    "newlinesBetween": false
-  },
-  "sortTailwindcss": {
-    "stylesheet": "./app/globals.css",
-    "functions": [
-      "cn",
-      "cva"
-    ]
-  },
+  "sortImports": { "newlinesBetween": false },
+  "sortTailwindcss": { "stylesheet": "./app/globals.css", "functions": ["cn", "cva"] },
   "ignorePatterns": [
     ".agents/**",
     ".claude/**",

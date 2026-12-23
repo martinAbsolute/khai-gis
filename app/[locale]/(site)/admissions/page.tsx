@@ -1,39 +1,32 @@
-import Image from "next/image";
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import type { Locale } from "@/i18n/routing";
-import { Link } from "@/i18n/navigation";
-import {
-  BlockTitle,
-  CheckList,
-  DocumentCards,
-  FactList,
-  Sources,
-  SpecialtyCards,
-} from "@/components/admissions/blocks";
-import { HashTabs } from "@/components/admissions/hash-tabs";
-import { RulesBanner } from "@/components/admissions/rules-banner";
-import { PhotoGallery } from "@/components/site/photo-gallery";
-import { Container, PageHeader, SectionHeading } from "@/components/site/section";
-import { PlusIcon } from "lucide-react";
-import { bachelor, careers, faqs, master, phd, studentLife } from "@/lib/content/admissions";
-import { pageMetadata } from "@/lib/seo";
-import { PageStructuredData } from "@/components/site/page-structured-data";
-import { contact } from "@/lib/site";
+import { PlusIcon } from "lucide-react"
+import type { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
+import Image from "next/image"
+import { BlockTitle, CheckList, DocumentCards, FactList, Sources, SpecialtyCards } from "@/components/admissions/blocks"
+import { HashTabs } from "@/components/admissions/hash-tabs"
+import { RulesBanner } from "@/components/admissions/rules-banner"
+import { PageStructuredData } from "@/components/site/page-structured-data"
+import { PhotoGallery } from "@/components/site/photo-gallery"
+import { Container, PageHeader, SectionHeading } from "@/components/site/section"
+import { Link } from "@/i18n/navigation"
+import type { Locale } from "@/i18n/routing"
+import { bachelor, careers, faqs, master, phd, studentLife } from "@/lib/content/admissions"
+import { pageMetadata } from "@/lib/seo"
+import { contact } from "@/lib/site"
 
 /** Green line illustration for each tab. */
 function tabIcon(n: number) {
-  return <Image src={`/images/abit/tabs/${n}.png`} alt="" width={80} height={80} className="size-14 shrink-0" />;
+  return <Image src={`/images/abit/tabs/${n}.png`} alt="" width={80} height={80} className="size-14 shrink-0" />
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admissions">): Promise<Metadata> {
-  const { locale } = (await params) as { locale: Locale };
-  return pageMetadata({ locale, page: "admissions" });
+  const { locale } = (await params) as { locale: Locale }
+  return pageMetadata({ locale, page: "admissions" })
 }
 
 export default async function AdmissionsPage({ params }: PageProps<"/[locale]/admissions">) {
-  const { locale } = (await params) as { locale: Locale };
-  const t = await getTranslations({ locale, namespace: "Admissions" });
+  const { locale } = (await params) as { locale: Locale }
+  const t = await getTranslations({ locale, namespace: "Admissions" })
 
   const bachelorPanel = (
     <div className="flex flex-col gap-10">
@@ -49,7 +42,7 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
       </section>
       <Sources sources={bachelor.sources} />
     </div>
-  );
+  )
 
   const masterPanel = (
     <div className="flex flex-col gap-10">
@@ -60,7 +53,7 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
       </section>
       <Sources sources={master.sources} />
     </div>
-  );
+  )
 
   const phdPanel = (
     <div className="flex flex-col gap-10">
@@ -70,7 +63,7 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
           <BlockTitle>{phd.column.title[locale]}</BlockTitle>
           <FactList facts={phd.column.facts} />
           <div className="prose-copy bg-muted p-5 text-sm">
-            {phd.column.about?.map((p) => (
+            {phd.column.about?.map(p => (
               <p key={p.uk}>{p[locale]}</p>
             ))}
           </div>
@@ -79,7 +72,7 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
           <section className="bg-muted p-6 sm:p-8">
             <BlockTitle className="text-lg">{t("usefulLinks")}</BlockTitle>
             <ul className="prose-copy mt-4 text-sm">
-              {phd.links.map((link) => (
+              {phd.links.map(link => (
                 <li key={link.href}>
                   <a href={link.href} target="_blank" rel="noopener noreferrer">
                     {link.label[locale]}
@@ -88,23 +81,16 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
               ))}
             </ul>
           </section>
-          <Image
-            src="/images/abit/phd.png"
-            alt={t("phdImageAlt")}
-            width={384}
-            height={480}
-            sizes="20rem"
-            className="mx-auto h-auto w-full max-w-64"
-          />
+          <Image src="/images/abit/phd.png" alt={t("phdImageAlt")} width={384} height={480} sizes="20rem" className="mx-auto h-auto w-full max-w-64" />
         </div>
       </div>
       <Sources sources={phd.sources} />
     </div>
-  );
+  )
 
   const lifePanel = (
     <div className="grid gap-6 xl:grid-cols-2">
-      {studentLife.map((story) => (
+      {studentLife.map(story => (
         <article key={story.title.uk} className="flex flex-col gap-4 border-t-4 border-brand pt-6">
           <BlockTitle>{story.title[locale]}</BlockTitle>
           <p className="leading-relaxed text-muted-foreground">{story.body[locale]}</p>
@@ -122,16 +108,13 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
           {story.photos.length ? (
             <PhotoGallery
               className="mt-auto pt-2"
-              photos={story.photos.map((src, i) => ({
-                src,
-                alt: t("photoAlt", { title: story.title[locale], n: i + 1 }),
-              }))}
+              photos={story.photos.map((src, i) => ({ src, alt: t("photoAlt", { title: story.title[locale], n: i + 1 }) }))}
             />
           ) : null}
         </article>
       ))}
     </div>
-  );
+  )
 
   const careersPanel = (
     <div className="flex flex-col gap-10">
@@ -139,7 +122,7 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
         <BlockTitle>{t("careersTitle")}</BlockTitle>
         <p className="text-muted-foreground">{t("careersIntro")}</p>
         <ul className="flex flex-wrap gap-2">
-          {careers.fields.map((field) => (
+          {careers.fields.map(field => (
             <li key={field.uk} className="bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground">
               {field[locale]}
             </li>
@@ -167,19 +150,13 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
       </div>
       <Sources sources={careers.sources} />
     </div>
-  );
+  )
 
   return (
     <>
       <PageStructuredData locale={locale} page="admissions" />
       <PageHeader title={t("title")} description={t("description")}>
-        <RulesBanner
-          greeting={t("rulesGreeting")}
-          body={t("rulesBody")}
-          cta={t("rulesCta")}
-          newTab={t("newTab")}
-          title={t("rulesTitle")}
-        />
+        <RulesBanner greeting={t("rulesGreeting")} body={t("rulesBody")} cta={t("rulesCta")} newTab={t("newTab")} title={t("rulesTitle")} />
       </PageHeader>
       <Container className="py-12 sm:py-16">
         <HashTabs
@@ -190,7 +167,7 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
               <p className="font-heading text-xs font-bold tracking-wider uppercase">{t("questionsTitle")}</p>
               <p className="leading-relaxed text-muted-foreground">{t("questionsText")}</p>
               <ul className="flex flex-col gap-1">
-                {contact.phones.map((phone) => (
+                {contact.phones.map(phone => (
                   <li key={phone.tel}>
                     <a href={`tel:${phone.tel}`} className="font-semibold tabular-nums hover:text-primary">
                       {phone.display}
@@ -218,14 +195,11 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
         <Container className="max-w-4xl">
           <SectionHeading id="faq-title" title={t("faqTitle")} />
           <div className="mt-10 divide-y border-y bg-background">
-            {faqs.map((faq) => (
+            {faqs.map(faq => (
               <details key={faq.question.uk} className="group">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-6 px-5 py-4 font-heading text-sm leading-snug font-bold transition-colors hover:text-primary sm:px-6 [&::-webkit-details-marker]:hidden">
                   {faq.question[locale]}
-                  <PlusIcon
-                    aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-brand transition-transform duration-200 group-open:rotate-45"
-                  />
+                  <PlusIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand transition-transform duration-200 group-open:rotate-45" />
                 </summary>
                 <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:px-6">{faq.answer[locale]}</p>
               </details>
@@ -234,5 +208,5 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
         </Container>
       </section>
     </>
-  );
+  )
 }

@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { fontVariables } from "@/lib/fonts";
-import "./globals.css";
+import type { Metadata } from "next"
+import Link from "next/link"
+import { fontVariables } from "@/lib/fonts"
+import "./globals.css"
 
-export const metadata: Metadata = {
-  title: "404: Сторінку не знайдено / Page not found | ХАІ ГІС",
-  robots: { index: false },
-};
+export const metadata: Metadata = { title: "404: Сторінку не знайдено / Page not found | ХАІ ГІС", robots: { index: false } }
 
 /** Shown for URLs that match no route. Bilingual, since the locale is unknown here. */
 export default function GlobalNotFound() {
@@ -39,5 +36,5 @@ export default function GlobalNotFound() {
         </main>
       </body>
     </html>
-  );
+  )
 }

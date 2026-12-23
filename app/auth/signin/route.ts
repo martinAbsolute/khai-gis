@@ -1,3 +1,3 @@
-import { authServer } from "@/lib/auth/server";
+import { authServer } from "@/lib/auth/server"
 
-export const POST = authServer.convexProxyHandler;
+export const POST = authServer.convexProxyHandler

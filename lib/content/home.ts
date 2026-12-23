@@ -1,12 +1,7 @@
-import type { Localized } from "@/lib/site";
+import type { Localized } from "@/lib/site"
 
 export const partners: Array<{ name: string; href: string; logo: string; field: Localized }> = [
-  {
-    name: "Esri",
-    href: "https://www.esri.com/",
-    logo: "/images/partners/esri.png",
-    field: { uk: "ГІС-платформа ArcGIS", en: "ArcGIS platform" },
-  },
+  { name: "Esri", href: "https://www.esri.com/", logo: "/images/partners/esri.png", field: { uk: "ГІС-платформа ArcGIS", en: "ArcGIS platform" } },
   {
     name: "Навігаційно-геодезичний центр",
     href: "http://ngc.com.ua/",
@@ -19,18 +14,8 @@ export const partners: Array<{ name: string; href: string; logo: string; field: 
     logo: "/images/partners/here.png",
     field: { uk: "Картографічні дані", en: "Map and location data" },
   },
-  {
-    name: "ScanEx",
-    href: "https://www.scanex.ru/",
-    logo: "/images/partners/scanex.png",
-    field: { uk: "Дистанційне зондування", en: "Remote sensing" },
-  },
-  {
-    name: "Intetics",
-    href: "https://intetics.com/",
-    logo: "/images/partners/intetics.png",
-    field: { uk: "Розробка ПЗ", en: "Software engineering" },
-  },
+  { name: "ScanEx", href: "https://www.scanex.ru/", logo: "/images/partners/scanex.png", field: { uk: "Дистанційне зондування", en: "Remote sensing" } },
+  { name: "Intetics", href: "https://intetics.com/", logo: "/images/partners/intetics.png", field: { uk: "Розробка ПЗ", en: "Software engineering" } },
   {
     name: "Intergraph",
     href: "https://hexagon.com/",
@@ -49,19 +34,9 @@ export const partners: Array<{ name: string; href: string; logo: string; field: 
     logo: "/images/partners/mapinfo.png",
     field: { uk: "Настільна ГІС", en: "Desktop GIS" },
   },
-  {
-    name: "Jelvix",
-    href: "https://jelvix.com/",
-    logo: "/images/partners/jelvix.png",
-    field: { uk: "Розробка ПЗ", en: "Software development" },
-  },
-  {
-    name: "EOS Data Analytics",
-    href: "https://eos.com/",
-    logo: "/images/partners/eos.png",
-    field: { uk: "Супутникова аналітика", en: "Satellite analytics" },
-  },
-];
+  { name: "Jelvix", href: "https://jelvix.com/", logo: "/images/partners/jelvix.png", field: { uk: "Розробка ПЗ", en: "Software development" } },
+  { name: "EOS Data Analytics", href: "https://eos.com/", logo: "/images/partners/eos.png", field: { uk: "Супутникова аналітика", en: "Satellite analytics" } },
+]
 
 export const studyTopics: Localized[] = [
   {
@@ -69,22 +44,13 @@ export const studyTopics: Localized[] = [
     en: "Internet technologies and networks (HTML, CSS, KML, JavaScript, Leaflet, Google Earth Engine)",
   },
   { uk: "Інформатика і програмування (Python, JS)", en: "Computer science and programming (Python, JS)" },
-  {
-    uk: "Системи та засоби 3D-моделювання рельєфу місцевості (ArcGIS, Blender)",
-    en: "Systems and tools for 3D terrain modelling (ArcGIS, Blender)",
-  },
+  { uk: "Системи та засоби 3D-моделювання рельєфу місцевості (ArcGIS, Blender)", en: "Systems and tools for 3D terrain modelling (ArcGIS, Blender)" },
   { uk: "Методи цифрової обробки аерокосмічних знімків", en: "Digital processing of aerospace imagery" },
   { uk: "Системи і методи дистанційного зондування Землі", en: "Remote sensing systems and methods" },
   { uk: "Системи глобального навігаційного позиціонування", en: "Global navigation satellite systems" },
   { uk: "Системи цифрової картографії (ArcGIS, Digitals)", en: "Digital mapping systems (ArcGIS, Digitals)" },
-  {
-    uk: "Системи землевпорядкування та кадастру (ERDAS Imagine)",
-    en: "Land management and cadastre systems (ERDAS Imagine)",
-  },
-  {
-    uk: "Методи аналізу, фотограмметрії і дешифрування геоданих (EOS College)",
-    en: "Geodata analysis, photogrammetry and interpretation (EOS College)",
-  },
+  { uk: "Системи землевпорядкування та кадастру (ERDAS Imagine)", en: "Land management and cadastre systems (ERDAS Imagine)" },
+  { uk: "Методи аналізу, фотограмметрії і дешифрування геоданих (EOS College)", en: "Geodata analysis, photogrammetry and interpretation (EOS College)" },
   { uk: "Земельне право та інвестиційний аналіз", en: "Land law and investment analysis" },
   { uk: "Загальна, вища і супутникова геодезія", en: "General, higher and satellite geodesy" },
   { uk: "Геоінформаційні та експертні системи", en: "Geoinformation and expert systems" },
@@ -94,11 +60,8 @@ export const studyTopics: Localized[] = [
     uk: "Дизайн і підготовка картографічних матеріалів (Adobe Photoshop, Adobe Illustrator, ArcGIS, QGIS)",
     en: "Design and preparation of cartographic materials (Adobe Photoshop, Adobe Illustrator, ArcGIS, QGIS)",
   },
-  {
-    uk: "Географія, геологія, метеорологія, кліматологія, екологія",
-    en: "Geography, geology, meteorology, climatology, ecology",
-  },
-];
+  { uk: "Географія, геологія, метеорологія, кліматологія, екологія", en: "Geography, geology, meteorology, climatology, ecology" },
+]
 
 export const history: Localized[] = [
   {
@@ -121,4 +84,4 @@ export const history: Localized[] = [
     uk: "20 листопада 2016 року відбулася реструктуризація ХАІ: на базі факультету № 4 «Ракетно-космічна техніка» з’явилася нова кафедра геоінформаційних технологій і космічного моніторингу Землі.",
     en: "On 20 November 2016, KhAI was restructured, and the new Department of Geoinformation Technologies and Space Monitoring of the Earth was formed within Faculty No. 4, Rocket and Space Technology.",
   },
-];
+]

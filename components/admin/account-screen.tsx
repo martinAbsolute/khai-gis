@@ -1,57 +1,53 @@
-"use client";
+"use client"
 
-import { useState, type FormEvent } from "react";
-import { useMutation, useQuery } from "convex/react";
-import { KeyRoundIcon } from "lucide-react";
-import { api } from "@/convex/_generated/api";
-import { AdminPage, Panel } from "@/components/admin/page";
-import { authErrorMessage } from "@/components/admin/errors";
-import { PasswordInput } from "@/components/admin/password-input";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Spinner } from "@/components/ui/spinner";
-import { toast } from "@/components/ui/toast";
+import { useMutation, useQuery } from "convex/react"
+import { KeyRoundIcon } from "lucide-react"
+import { useState, type FormEvent } from "react"
+import { authErrorMessage } from "@/components/admin/errors"
+import { AdminPage, Panel } from "@/components/admin/page"
+import { PasswordInput } from "@/components/admin/password-input"
+import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Spinner } from "@/components/ui/spinner"
+import { toast } from "@/components/ui/toast"
+import { api } from "@/convex/_generated/api"
 
 export function AccountScreen() {
-  const me = useQuery(api.users.me);
-  const changePassword = useMutation(api.auth.changePassword);
-  const [current, setCurrent] = useState("");
-  const [next, setNext] = useState("");
-  const [repeat, setRepeat] = useState("");
-  const [signOutOthers, setSignOutOthers] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [pending, setPending] = useState(false);
+  const me = useQuery(api.users.me)
+  const changePassword = useMutation(api.auth.changePassword)
+  const [current, setCurrent] = useState("")
+  const [next, setNext] = useState("")
+  const [repeat, setRepeat] = useState("")
+  const [signOutOthers, setSignOutOthers] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [pending, setPending] = useState(false)
 
   async function onSubmit(event: FormEvent) {
-    event.preventDefault();
-    setError(null);
+    event.preventDefault()
+    setError(null)
     if (next !== repeat) {
-      setError("Нові паролі не збігаються.");
-      return;
+      setError("Нові паролі не збігаються.")
+      return
     }
-    setPending(true);
+    setPending(true)
     try {
-      const result = await changePassword({
-        currentPassword: current,
-        newPassword: next,
-        signOutOtherSessions: signOutOthers,
-      });
+      const result = await changePassword({ currentPassword: current, newPassword: next, signOutOtherSessions: signOutOthers })
       if (!result.success) {
-        setError(authErrorMessage(result.userError));
-        return;
+        setError(authErrorMessage(result.userError))
+        return
       }
-      setCurrent("");
-      setNext("");
-      setRepeat("");
-      toast.add({ title: "Пароль змінено", type: "success" });
+      setCurrent("")
+      setNext("")
+      setRepeat("")
+      toast.add({ title: "Пароль змінено", type: "success" })
     } catch {
-      setError(authErrorMessage({ error: "OTHER_ERROR" }));
+      setError(authErrorMessage({ error: "OTHER_ERROR" }))
     } finally {
-      setPending(false);
+      setPending(false)
     }
   }
 
@@ -67,9 +63,7 @@ export function AccountScreen() {
               </div>
               <div>
                 <dt className="text-muted-foreground">Роль</dt>
-                <dd className="mt-1">
-                  {me.role === "admin" ? <Badge>Адміністратор</Badge> : <Badge variant="secondary">Редактор</Badge>}
-                </dd>
+                <dd className="mt-1">{me.role === "admin" ? <Badge>Адміністратор</Badge> : <Badge variant="secondary">Редактор</Badge>}</dd>
               </div>
             </dl>
           ) : (
@@ -83,12 +77,7 @@ export function AccountScreen() {
             <FieldGroup className="gap-4">
               <Field>
                 <FieldLabel htmlFor="current-password">Поточний пароль</FieldLabel>
-                <PasswordInput
-                  id="current-password"
-                  value={current}
-                  onChange={setCurrent}
-                  autoComplete="current-password"
-                />
+                <PasswordInput id="current-password" value={current} onChange={setCurrent} autoComplete="current-password" />
               </Field>
               <Field>
                 <FieldLabel htmlFor="next-password">Новий пароль</FieldLabel>
@@ -97,19 +86,10 @@ export function AccountScreen() {
               </Field>
               <Field>
                 <FieldLabel htmlFor="repeat-password">Повторіть новий пароль</FieldLabel>
-                <PasswordInput
-                  id="repeat-password"
-                  value={repeat}
-                  onChange={setRepeat}
-                  invalid={repeat.length > 0 && repeat !== next}
-                />
+                <PasswordInput id="repeat-password" value={repeat} onChange={setRepeat} invalid={repeat.length > 0 && repeat !== next} />
               </Field>
               <Field orientation="horizontal">
-                <Checkbox
-                  id="sign-out-others"
-                  checked={signOutOthers}
-                  onCheckedChange={(checked) => setSignOutOthers(checked === true)}
-                />
+                <Checkbox id="sign-out-others" checked={signOutOthers} onCheckedChange={checked => setSignOutOthers(checked === true)} />
                 <FieldLabel htmlFor="sign-out-others" className="font-normal">
                   Вийти на всіх інших пристроях
                 </FieldLabel>
@@ -128,5 +108,5 @@ export function AccountScreen() {
         </Panel>
       </div>
     </AdminPage>
-  );
+  )
 }

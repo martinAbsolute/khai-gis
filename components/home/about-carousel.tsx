@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import { useEffect, useState, type ReactNode } from "react";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { Carousel, CarouselContent, type CarouselApi } from "@/components/ui/carousel";
-import { cn } from "@/lib/utils";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+import { useEffect, useState, type ReactNode } from "react"
+import { Carousel, CarouselContent, type CarouselApi } from "@/components/ui/carousel"
+import { cn } from "@/lib/utils"
 
 /**
  * "About the department" slides: one panel at a time, with a numbered counter,
@@ -16,31 +16,31 @@ export function AboutCarousel({
   previousLabel,
   nextLabel,
 }: {
-  children: ReactNode;
-  label: string;
-  slideTitles: string[];
-  previousLabel: string;
-  nextLabel: string;
+  children: ReactNode
+  label: string
+  slideTitles: string[]
+  previousLabel: string
+  nextLabel: string
 }) {
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
+  const [api, setApi] = useState<CarouselApi>()
+  const [current, setCurrent] = useState(0)
 
   useEffect(() => {
-    if (!api) return;
-    const onSelect = () => setCurrent(api.selectedScrollSnap());
-    onSelect();
-    api.on("select", onSelect);
-    api.on("reInit", onSelect);
+    if (!api) return
+    const onSelect = () => setCurrent(api.selectedScrollSnap())
+    onSelect()
+    api.on("select", onSelect)
+    api.on("reInit", onSelect)
     return () => {
-      api.off("select", onSelect);
-      api.off("reInit", onSelect);
-    };
-  }, [api]);
+      api.off("select", onSelect)
+      api.off("reInit", onSelect)
+    }
+  }, [api])
 
-  const count = slideTitles.length;
-  const pad = (n: number) => String(n).padStart(2, "0");
+  const count = slideTitles.length
+  const pad = (n: number) => String(n).padStart(2, "0")
   const arrow =
-    "inline-flex size-11 items-center justify-center bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none";
+    "inline-flex size-11 items-center justify-center bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
 
   return (
     <Carousel setApi={setApi} opts={{ loop: true, duration: 28 }} aria-label={label} className="mt-10">
@@ -86,5 +86,5 @@ export function AboutCarousel({
         </div>
       </div>
     </Carousel>
-  );
+  )
 }

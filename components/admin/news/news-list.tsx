@@ -1,38 +1,38 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import Link from "next/link";
-import { useDeferredValue, useState } from "react";
-import { usePaginatedQuery, useQuery } from "convex/react";
-import type { FunctionReturnType } from "convex/server";
-import { ImageIcon, NewspaperIcon, PlusIcon, SearchIcon } from "lucide-react";
-import { api } from "@/convex/_generated/api";
-import type { PublicationStatus } from "@/convex/model";
-import { AdminPage } from "@/components/admin/page";
-import { formatDay } from "@/components/admin/format";
-import { StatusBadge } from "@/components/admin/publication";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Spinner } from "@/components/ui/spinner";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { categoryLabels } from "./post-editor";
+import { usePaginatedQuery, useQuery } from "convex/react"
+import type { FunctionReturnType } from "convex/server"
+import { ImageIcon, NewspaperIcon, PlusIcon, SearchIcon } from "lucide-react"
+import Image from "next/image"
+import Link from "next/link"
+import { useDeferredValue, useState } from "react"
+import { formatDay } from "@/components/admin/format"
+import { AdminPage } from "@/components/admin/page"
+import { StatusBadge } from "@/components/admin/publication"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Spinner } from "@/components/ui/spinner"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { api } from "@/convex/_generated/api"
+import type { PublicationStatus } from "@/convex/model"
+import { categoryLabels } from "./post-editor"
 
-type Row = FunctionReturnType<typeof api.posts.adminSearch>[number];
-type Filter = "all" | PublicationStatus;
+type Row = FunctionReturnType<typeof api.posts.adminSearch>[number]
+type Filter = "all" | PublicationStatus
 
 export function NewsList() {
-  const [filter, setFilter] = useState<Filter>("all");
-  const [search, setSearch] = useState("");
-  const text = useDeferredValue(search.trim());
-  const status = filter === "all" ? undefined : filter;
-  const counts = useQuery(api.posts.counts);
-  const list = usePaginatedQuery(api.posts.adminList, text ? "skip" : { status }, { initialNumItems: 30 });
-  const found = useQuery(api.posts.adminSearch, text ? { text, status } : "skip");
-  const rows: Row[] | undefined = text ? found : list.status === "LoadingFirstPage" ? undefined : list.results;
-  const total = counts ? counts.draft + counts.scheduled + counts.published : undefined;
+  const [filter, setFilter] = useState<Filter>("all")
+  const [search, setSearch] = useState("")
+  const text = useDeferredValue(search.trim())
+  const status = filter === "all" ? undefined : filter
+  const counts = useQuery(api.posts.counts)
+  const list = usePaginatedQuery(api.posts.adminList, text ? "skip" : { status }, { initialNumItems: 30 })
+  const found = useQuery(api.posts.adminSearch, text ? { text, status } : "skip")
+  const rows: Row[] | undefined = text ? found : list.status === "LoadingFirstPage" ? undefined : list.results
+  const total = counts ? counts.draft + counts.scheduled + counts.published : undefined
 
   return (
     <AdminPage
@@ -46,7 +46,7 @@ export function NewsList() {
       }
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)}>
+        <Tabs value={filter} onValueChange={v => setFilter(v as Filter)}>
           <TabsList className="h-10 w-full overflow-x-auto overflow-y-hidden group-data-horizontal/tabs:h-10 md:w-fit">
             <FilterTab value="all" label="Усі" count={total} />
             <FilterTab value="published" label="Опубліковані" count={counts?.published} />
@@ -58,13 +58,7 @@ export function NewsList() {
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
-          <InputGroupInput
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Пошук за заголовком"
-            aria-label="Пошук новин"
-          />
+          <InputGroupInput type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Пошук за заголовком" aria-label="Пошук новин" />
         </InputGroup>
       </div>
 
@@ -81,9 +75,7 @@ export function NewsList() {
               <NewspaperIcon />
             </EmptyMedia>
             <EmptyTitle>{text ? "Нічого не знайдено" : "Тут поки порожньо"}</EmptyTitle>
-            <EmptyDescription>
-              {text ? "Спробуйте інше слово із заголовка." : "Створіть першу новину, і вона зʼявиться в цьому списку."}
-            </EmptyDescription>
+            <EmptyDescription>{text ? "Спробуйте інше слово із заголовка." : "Створіть першу новину, і вона зʼявиться в цьому списку."}</EmptyDescription>
           </EmptyHeader>
           {!text ? (
             <EmptyContent>
@@ -96,7 +88,7 @@ export function NewsList() {
         </Empty>
       ) : (
         <ul className="flex flex-col divide-y border bg-background">
-          {rows.map((row) => (
+          {rows.map(row => (
             <li key={row._id}>
               <PostRow row={row} />
             </li>
@@ -111,7 +103,7 @@ export function NewsList() {
       ) : null}
       {!text && list.status === "LoadingMore" ? <Spinner className="self-center" /> : null}
     </AdminPage>
-  );
+  )
 }
 
 function FilterTab({ value, label, count }: { value: Filter; label: string; count: number | undefined }) {
@@ -120,7 +112,7 @@ function FilterTab({ value, label, count }: { value: Filter; label: string; coun
       {label}
       {count !== undefined ? <span className="text-xs text-muted-foreground tabular-nums">{count}</span> : null}
     </TabsTrigger>
-  );
+  )
 }
 
 function PostRow({ row }: { row: Row }) {
@@ -155,12 +147,11 @@ function PostRow({ row }: { row: Row }) {
         <StatusDot status={row.status} />
       </div>
     </Link>
-  );
+  )
 }
 
 function StatusDot({ status }: { status: PublicationStatus }) {
-  const label = status === "published" ? "Опубліковано" : status === "scheduled" ? "Заплановано" : "Чернетка";
-  const color =
-    status === "published" ? "bg-brand" : status === "scheduled" ? "bg-brand-blue" : "bg-muted-foreground/40";
-  return <span role="img" aria-label={label} title={label} className={`block size-2.5 rounded-full ${color}`} />;
+  const label = status === "published" ? "Опубліковано" : status === "scheduled" ? "Заплановано" : "Чернетка"
+  const color = status === "published" ? "bg-brand" : status === "scheduled" ? "bg-brand-blue" : "bg-muted-foreground/40"
+  return <span role="img" aria-label={label} title={label} className={`block size-2.5 rounded-full ${color}`} />
 }

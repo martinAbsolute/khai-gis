@@ -1,8 +1,7 @@
-"use client";
+"use client"
 
-import { useRef, useState, type ReactNode } from "react";
-import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
-import { CharacterCount, Placeholder } from "@tiptap/extensions";
+import { CharacterCount, Placeholder } from "@tiptap/extensions"
+import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react"
 import {
   BoldIcon,
   Heading2Icon,
@@ -23,25 +22,20 @@ import {
   Undo2Icon,
   UnlinkIcon,
   SquarePlayIcon,
-} from "lucide-react";
-import { parseDoc, richTextExtensions } from "@/lib/rich-text";
-import { uploadKinds, type UploadFolder } from "@/lib/uploads";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Separator } from "@/components/ui/separator";
-import { Spinner } from "@/components/ui/spinner";
-import { toast } from "@/components/ui/toast";
-import { Toggle } from "@/components/ui/toggle";
-import { uploadFile, UploadError } from "./upload";
+} from "lucide-react"
+import { useRef, useState, type ReactNode } from "react"
+import { Button } from "@/components/ui/button"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Input } from "@/components/ui/input"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Separator } from "@/components/ui/separator"
+import { Spinner } from "@/components/ui/spinner"
+import { toast } from "@/components/ui/toast"
+import { Toggle } from "@/components/ui/toggle"
+import { parseDoc, richTextExtensions } from "@/lib/rich-text"
+import { uploadKinds, type UploadFolder } from "@/lib/uploads"
+import { cn } from "@/lib/utils"
+import { uploadFile, UploadError } from "./upload"
 
 /**
  * The post body editor (free Tiptap). Stores Tiptap JSON as a string.
@@ -54,34 +48,29 @@ export function RichTextEditor({
   folder = "posts",
   labelledBy,
 }: {
-  value: string;
-  onChange: (value: string) => void;
-  placeholder?: string;
-  folder?: UploadFolder;
-  labelledBy?: string;
+  value: string
+  onChange: (value: string) => void
+  placeholder?: string
+  folder?: UploadFolder
+  labelledBy?: string
 }) {
-  const [uploading, setUploading] = useState(0);
-  const editorRef = useRef<Editor | null>(null);
+  const [uploading, setUploading] = useState(0)
+  const editorRef = useRef<Editor | null>(null)
 
   async function insertImages(files: File[], at?: number) {
-    const images = files.filter((f) => f.type.startsWith("image/"));
-    if (images.length === 0) return;
-    setUploading((n) => n + images.length);
+    const images = files.filter(f => f.type.startsWith("image/"))
+    if (images.length === 0) return
+    setUploading(n => n + images.length)
     for (const file of images) {
       try {
-        const uploaded = await uploadFile(file, { folder, kind: "image" });
-        const chain = editorRef.current?.chain().focus();
-        if (at !== undefined)
-          chain?.insertContentAt(at, { type: "image", attrs: { src: uploaded.url, alt: "" } }).run();
-        else chain?.setImage({ src: uploaded.url, alt: "" }).run();
+        const uploaded = await uploadFile(file, { folder, kind: "image" })
+        const chain = editorRef.current?.chain().focus()
+        if (at !== undefined) chain?.insertContentAt(at, { type: "image", attrs: { src: uploaded.url, alt: "" } }).run()
+        else chain?.setImage({ src: uploaded.url, alt: "" }).run()
       } catch (error) {
-        toast.add({
-          title: "Не вдалося вставити зображення",
-          description: error instanceof UploadError ? error.message : undefined,
-          type: "error",
-        });
+        toast.add({ title: "Не вдалося вставити зображення", description: error instanceof UploadError ? error.message : undefined, type: "error" })
       } finally {
-        setUploading((n) => n - 1);
+        setUploading(n => n - 1)
       }
     }
   }
@@ -99,44 +88,40 @@ export function RichTextEditor({
         role: "textbox",
       },
       handlePaste: (_view, event) => {
-        const files = Array.from(event.clipboardData?.files ?? []);
-        if (files.some((f) => f.type.startsWith("image/"))) {
-          void insertImages(files);
-          return true;
+        const files = Array.from(event.clipboardData?.files ?? [])
+        if (files.some(f => f.type.startsWith("image/"))) {
+          void insertImages(files)
+          return true
         }
-        return false;
+        return false
       },
       handleDrop: (view, event) => {
-        const files = Array.from(event.dataTransfer?.files ?? []);
-        if (!files.some((f) => f.type.startsWith("image/"))) return false;
-        event.preventDefault();
-        const pos = view.posAtCoords({ left: event.clientX, top: event.clientY })?.pos;
-        void insertImages(files, pos);
-        return true;
+        const files = Array.from(event.dataTransfer?.files ?? [])
+        if (!files.some(f => f.type.startsWith("image/"))) return false
+        event.preventDefault()
+        const pos = view.posAtCoords({ left: event.clientX, top: event.clientY })?.pos
+        void insertImages(files, pos)
+        return true
       },
     },
     onCreate: ({ editor }) => {
-      editorRef.current = editor;
+      editorRef.current = editor
     },
     onUpdate: ({ editor }) => onChange(JSON.stringify(editor.getJSON())),
-  });
+  })
 
   return (
     <div className="flex flex-col border bg-background focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30">
-      {editor ? (
-        <Toolbar editor={editor} onPickImages={(files) => insertImages(files)} uploading={uploading > 0} />
-      ) : (
-        <div className="h-12 border-b" />
-      )}
+      {editor ? <Toolbar editor={editor} onPickImages={files => insertImages(files)} uploading={uploading > 0} /> : <div className="h-12 border-b" />}
       <EditorContent editor={editor} />
       {editor ? <Footer editor={editor} /> : null}
     </div>
-  );
+  )
 }
 
 function Footer({ editor }: { editor: Editor }) {
-  const words = useEditorState({ editor, selector: (ctx) => ctx.editor.storage.characterCount.words() as number });
-  return <div className="border-t px-4 py-1.5 text-right text-xs text-muted-foreground tabular-nums">{words} слів</div>;
+  const words = useEditorState({ editor, selector: ctx => ctx.editor.storage.characterCount.words() as number })
+  return <div className="border-t px-4 py-1.5 text-right text-xs text-muted-foreground tabular-nums">{words} слів</div>
 }
 
 function ToolButton({
@@ -146,11 +131,11 @@ function ToolButton({
   disabled,
   children,
 }: {
-  label: string;
-  pressed?: boolean;
-  onClick: () => void;
-  disabled?: boolean;
-  children: ReactNode;
+  label: string
+  pressed?: boolean
+  onClick: () => void
+  disabled?: boolean
+  children: ReactNode
 }) {
   return (
     <Toggle
@@ -164,19 +149,11 @@ function ToolButton({
     >
       {children}
     </Toggle>
-  );
+  )
 }
 
-function Toolbar({
-  editor,
-  onPickImages,
-  uploading,
-}: {
-  editor: Editor;
-  onPickImages: (files: File[]) => void;
-  uploading: boolean;
-}) {
-  const imageInput = useRef<HTMLInputElement>(null);
+function Toolbar({ editor, onPickImages, uploading }: { editor: Editor; onPickImages: (files: File[]) => void; uploading: boolean }) {
+  const imageInput = useRef<HTMLInputElement>(null)
   const state = useEditorState({
     editor,
     selector: ({ editor: e }) => ({
@@ -197,8 +174,8 @@ function Toolbar({
       canUndo: e.can().undo(),
       canRedo: e.can().redo(),
     }),
-  });
-  const c = () => editor.chain().focus();
+  })
+  const c = () => editor.chain().focus()
 
   return (
     <div
@@ -259,9 +236,9 @@ function Toolbar({
         accept={uploadKinds.image.accept}
         multiple
         className="sr-only"
-        onChange={(e) => {
-          onPickImages(Array.from(e.target.files ?? []));
-          e.target.value = "";
+        onChange={e => {
+          onPickImages(Array.from(e.target.files ?? []))
+          e.target.value = ""
         }}
       />
       <ToolButton label="Зображення" onClick={() => imageInput.current?.click()} disabled={uploading}>
@@ -270,29 +247,29 @@ function Toolbar({
       <TableMenu editor={editor} active={state.table} />
       <YoutubeButton editor={editor} />
     </div>
-  );
+  )
 }
 
 function LinkButton({ editor, active, href }: { editor: Editor; active: boolean; href: string }) {
-  const [open, setOpen] = useState(false);
-  const [url, setUrl] = useState("");
+  const [open, setOpen] = useState(false)
+  const [url, setUrl] = useState("")
 
   function apply() {
-    const value = url.trim();
-    if (!value) editor.chain().focus().extendMarkRange("link").unsetLink().run();
+    const value = url.trim()
+    if (!value) editor.chain().focus().extendMarkRange("link").unsetLink().run()
     else {
-      const withProtocol = /^(https?:|mailto:|tel:|\/)/.test(value) ? value : `https://${value}`;
-      editor.chain().focus().extendMarkRange("link").setLink({ href: withProtocol }).run();
+      const withProtocol = /^(https?:|mailto:|tel:|\/)/.test(value) ? value : `https://${value}`
+      editor.chain().focus().extendMarkRange("link").setLink({ href: withProtocol }).run()
     }
-    setOpen(false);
+    setOpen(false)
   }
 
   return (
     <Popover
       open={open}
-      onOpenChange={(next) => {
-        setOpen(next);
-        if (next) setUrl(href);
+      onOpenChange={next => {
+        setOpen(next)
+        if (next) setUrl(href)
       }}
     >
       <PopoverTrigger
@@ -311,25 +288,17 @@ function LinkButton({ editor, active, href }: { editor: Editor; active: boolean;
       <PopoverContent className="w-80" align="start">
         <form
           className="flex flex-col gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
+          onSubmit={e => {
+            e.preventDefault()
             // The popover renders in a portal, but React still bubbles the submit to the post form.
-            e.stopPropagation();
-            apply();
+            e.stopPropagation()
+            apply()
           }}
         >
           <label htmlFor="link-url" className="text-xs font-semibold">
             Адреса посилання
           </label>
-          <Input
-            id="link-url"
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            placeholder="https://…"
-            className="h-9"
-            autoFocus
-            inputMode="url"
-          />
+          <Input id="link-url" value={url} onChange={e => setUrl(e.target.value)} placeholder="https://…" className="h-9" autoFocus inputMode="url" />
           <div className="flex justify-end gap-2">
             {active ? (
               <Button
@@ -337,8 +306,8 @@ function LinkButton({ editor, active, href }: { editor: Editor; active: boolean;
                 variant="ghost"
                 className="h-9"
                 onClick={() => {
-                  editor.chain().focus().extendMarkRange("link").unsetLink().run();
-                  setOpen(false);
+                  editor.chain().focus().extendMarkRange("link").unsetLink().run()
+                  setOpen(false)
                 }}
               >
                 <UnlinkIcon />
@@ -352,12 +321,12 @@ function LinkButton({ editor, active, href }: { editor: Editor; active: boolean;
         </form>
       </PopoverContent>
     </Popover>
-  );
+  )
 }
 
 function YoutubeButton({ editor }: { editor: Editor }) {
-  const [open, setOpen] = useState(false);
-  const [url, setUrl] = useState("");
+  const [open, setOpen] = useState(false)
+  const [url, setUrl] = useState("")
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
@@ -376,17 +345,17 @@ function YoutubeButton({ editor }: { editor: Editor }) {
       <PopoverContent className="w-80" align="end">
         <form
           className="flex flex-col gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
+          onSubmit={e => {
+            e.preventDefault()
             // The popover renders in a portal, but React still bubbles the submit to the post form.
-            e.stopPropagation();
-            const ok = editor.chain().focus().setYoutubeVideo({ src: url.trim() }).run();
+            e.stopPropagation()
+            const ok = editor.chain().focus().setYoutubeVideo({ src: url.trim() }).run()
             if (!ok) {
-              toast.add({ title: "Це не схоже на посилання YouTube", type: "error" });
-              return;
+              toast.add({ title: "Це не схоже на посилання YouTube", type: "error" })
+              return
             }
-            setUrl("");
-            setOpen(false);
+            setUrl("")
+            setOpen(false)
           }}
         >
           <label htmlFor="youtube-url" className="text-xs font-semibold">
@@ -395,7 +364,7 @@ function YoutubeButton({ editor }: { editor: Editor }) {
           <Input
             id="youtube-url"
             value={url}
-            onChange={(e) => setUrl(e.target.value)}
+            onChange={e => setUrl(e.target.value)}
             placeholder="https://www.youtube.com/watch?v=…"
             className="h-9"
             autoFocus
@@ -407,11 +376,11 @@ function YoutubeButton({ editor }: { editor: Editor }) {
         </form>
       </PopoverContent>
     </Popover>
-  );
+  )
 }
 
 function TableMenu({ editor, active }: { editor: Editor; active: boolean }) {
-  const c = () => editor.chain().focus();
+  const c = () => editor.chain().focus()
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -428,9 +397,7 @@ function TableMenu({ editor, active }: { editor: Editor; active: boolean }) {
         <TableIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className={cn("min-w-52")}>
-        <DropdownMenuItem onClick={() => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}>
-          Вставити таблицю 3 × 3
-        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}>Вставити таблицю 3 × 3</DropdownMenuItem>
         {active ? (
           <>
             <DropdownMenuSeparator />
@@ -447,5 +414,5 @@ function TableMenu({ editor, active }: { editor: Editor; active: boolean }) {
         ) : null}
       </DropdownMenuContent>
     </DropdownMenu>
-  );
+  )
 }
