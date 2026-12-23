@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
 import { AlbumDetail, AlbumDetailSkeleton, albumMetadata, albumStaticParams } from "@/components/albums/album-pages"
-import type { Locale } from "@/i18n/routing"
+import { localeParams } from "@/i18n/params"
 
 type Props = PageProps<"/[locale]/museum/[slug]">
 
@@ -10,7 +10,7 @@ export async function generateStaticParams({ params }: { params: { locale: strin
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug } = (await params) as { locale: Locale; slug: string }
+  const { locale, slug } = await localeParams(params)
   return albumMetadata("museum", locale, slug)
 }
 
@@ -25,6 +25,6 @@ export default function Page({ params }: Props) {
 }
 
 async function Album({ params }: Pick<Props, "params">) {
-  const { locale, slug } = (await params) as { locale: Locale; slug: string }
+  const { locale, slug } = await localeParams(params)
   return <AlbumDetail kind="museum" locale={locale} slug={slug} />
 }

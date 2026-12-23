@@ -7,17 +7,17 @@ import { LocationMap } from "@/components/contact/location-map"
 import { BrandIcon } from "@/components/site/brand-icon"
 import { PageStructuredData } from "@/components/site/page-structured-data"
 import { Container, PageHeader, SectionHeading } from "@/components/site/section"
-import type { Locale } from "@/i18n/routing"
+import { localeParams } from "@/i18n/params"
 import { pageMetadata } from "@/lib/seo"
 import { contact, messengerLinks, social } from "@/lib/site"
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
-  const { locale } = (await params) as { locale: Locale }
+  const { locale } = await localeParams(params)
   return pageMetadata({ locale, page: "contact" })
 }
 
 export default async function ContactPage({ params }: PageProps<"/[locale]/contact">) {
-  const { locale } = (await params) as { locale: Locale }
+  const { locale } = await localeParams(params)
   const t = await getTranslations({ locale, namespace: "Contact" })
   const tc = await getTranslations({ locale, namespace: "Common" })
 

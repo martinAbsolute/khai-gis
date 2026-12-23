@@ -3,16 +3,16 @@ import { getTranslations } from "next-intl/server"
 import { AlbumIndex } from "@/components/albums/album-pages"
 import { PageStructuredData } from "@/components/site/page-structured-data"
 import { Container, PageHeader } from "@/components/site/section"
-import type { Locale } from "@/i18n/routing"
+import { localeParams } from "@/i18n/params"
 import { pageMetadata } from "@/lib/seo"
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/gallery">): Promise<Metadata> {
-  const { locale } = (await params) as { locale: Locale }
+  const { locale } = await localeParams(params)
   return pageMetadata({ locale, page: "gallery" })
 }
 
 export default async function GalleryPage({ params }: PageProps<"/[locale]/gallery">) {
-  const { locale } = (await params) as { locale: Locale }
+  const { locale } = await localeParams(params)
   const t = await getTranslations({ locale, namespace: "Gallery" })
 
   return (

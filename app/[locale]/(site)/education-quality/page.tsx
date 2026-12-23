@@ -3,17 +3,17 @@ import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import { PageStructuredData } from "@/components/site/page-structured-data"
 import { Container, PageHeader } from "@/components/site/section"
-import type { Locale } from "@/i18n/routing"
+import { localeParams } from "@/i18n/params"
 import { qualityYears } from "@/lib/content/education-quality"
 import { pageMetadata } from "@/lib/seo"
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/education-quality">): Promise<Metadata> {
-  const { locale } = (await params) as { locale: Locale }
+  const { locale } = await localeParams(params)
   return pageMetadata({ locale, page: "educationQuality" })
 }
 
 export default async function EducationQualityPage({ params }: PageProps<"/[locale]/education-quality">) {
-  const { locale } = (await params) as { locale: Locale }
+  const { locale } = await localeParams(params)
   const t = await getTranslations({ locale, namespace: "EducationQuality" })
   const tc = await getTranslations({ locale, namespace: "Common" })
 

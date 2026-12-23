@@ -9,7 +9,7 @@ import { PageStructuredData } from "@/components/site/page-structured-data"
 import { PhotoGallery } from "@/components/site/photo-gallery"
 import { Container, PageHeader, SectionHeading } from "@/components/site/section"
 import { Link } from "@/i18n/navigation"
-import type { Locale } from "@/i18n/routing"
+import { localeParams } from "@/i18n/params"
 import { bachelor, careers, faqs, master, phd, studentLife } from "@/lib/content/admissions"
 import { pageMetadata } from "@/lib/seo"
 import { contact } from "@/lib/site"
@@ -20,12 +20,12 @@ function tabIcon(n: number) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admissions">): Promise<Metadata> {
-  const { locale } = (await params) as { locale: Locale }
+  const { locale } = await localeParams(params)
   return pageMetadata({ locale, page: "admissions" })
 }
 
 export default async function AdmissionsPage({ params }: PageProps<"/[locale]/admissions">) {
-  const { locale } = (await params) as { locale: Locale }
+  const { locale } = await localeParams(params)
   const t = await getTranslations({ locale, namespace: "Admissions" })
 
   const bachelorPanel = (

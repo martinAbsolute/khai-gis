@@ -8,7 +8,8 @@ import { PhotoGallery } from "@/components/site/photo-gallery"
 import { RichText } from "@/components/site/rich-text"
 import { Container, SectionHeading } from "@/components/site/section"
 import { Link } from "@/i18n/navigation"
-import { routing, type Locale } from "@/i18n/routing"
+import { localeParams } from "@/i18n/params"
+import { routing } from "@/i18n/routing"
 import { getPublishedPost, getPublishedPostSlugs } from "@/lib/content-source"
 import { absoluteUrl, metaDescription, ogImageSize, ogImageUrl } from "@/lib/seo"
 import { siteUrl } from "@/lib/site"
@@ -25,7 +26,7 @@ export async function generateStaticParams({ params }: { params: { locale: strin
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug } = (await params) as { locale: Locale; slug: string }
+  const { locale, slug } = await localeParams(params)
   const post = await getPublishedPost(locale, slug)
   if (!post) return {}
   const tm = await getTranslations({ locale, namespace: "Metadata" })
@@ -66,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Props) {
-  const { locale, slug } = (await params) as { locale: Locale; slug: string }
+  const { locale, slug } = await localeParams(params)
   const post = await getPublishedPost(locale, slug)
   if (!post) notFound()
 

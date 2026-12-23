@@ -31,6 +31,14 @@ const nextConfig: NextConfig = {
   },
   partialPrefetching: true,
   trailingSlash: false,
+  // The share-card route reads these from disk, which file tracing doesn't see.
+  outputFileTracingIncludes: {
+    "/og/**": [
+      "./node_modules/@fontsource/montserrat/files/montserrat-{cyrillic,latin}-{700,900}-normal.woff",
+      "./public/images/home/hero.jpg",
+      "./public/images/brand/logo-white.png",
+    ],
+  },
   images: {
     // Uploads from /admin live in Vercel Blob (public store).
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],

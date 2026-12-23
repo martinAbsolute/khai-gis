@@ -7,17 +7,17 @@ import { LanguageSwitch } from "@/components/site/language-switch"
 import { Logo } from "@/components/site/logo"
 import { PageStructuredData } from "@/components/site/page-structured-data"
 import { Link } from "@/i18n/navigation"
-import type { Locale } from "@/i18n/routing"
+import { localeParams } from "@/i18n/params"
 import { pageMetadata } from "@/lib/seo"
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/gis-day">): Promise<Metadata> {
-  const { locale } = (await params) as { locale: Locale }
+  const { locale } = await localeParams(params)
   return pageMetadata({ locale, page: "gisDay" })
 }
 
 /** Standalone teaser page (no site header/footer), like the original. */
 export default async function GisDayPage({ params }: PageProps<"/[locale]/gis-day">) {
-  const { locale } = (await params) as { locale: Locale }
+  const { locale } = await localeParams(params)
   const t = await getTranslations({ locale, namespace: "GisDay" })
   const tc = await getTranslations({ locale, namespace: "Common" })
 
