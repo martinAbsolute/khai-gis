@@ -1,5 +1,14 @@
 allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
   esbuild: true
+  # Hooks are installed by the `prepare` script instead.
+  lefthook: false
+minimumReleaseAgeExclude:
+  - lucide-react@1.96.0
+  - next-intl@4.17.5
+  - react-resizable-panels@4.28.0
+  - resend@6.51.2
 overrides:
   # Convex pins a ws version affected by GHSA-37g9-w4hg-h9qr.
   "convex>ws": "^8.23.1"

@@ -1,0 +1,18 @@
+# Git hooks: `pnpm install` runs `lefthook install` (the `prepare` script).
+# Bypass once with `git commit --no-verify`, or `LEFTHOOK=0 git commit`.
+pre-commit:
+  piped: true
+  jobs:
+    # Format staged files and re-stage them, so formatting never blocks a commit.
+    - name: format
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    # Then the same checks CI runs, in parallel, against the working tree.
+    - name: checks
+      group:
+        parallel: true
+        jobs:
+          - name: lint
+            run: pnpm lint
+          - name: typecheck
+            run: pnpm typecheck

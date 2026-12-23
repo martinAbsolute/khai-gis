@@ -33,7 +33,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
         className,
       )}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- tiny local SVG flag */}
+      {/* oxlint-disable-next-line nextjs/no-img-element -- tiny local SVG flag */}
       <img
         src={flag}
         alt=""

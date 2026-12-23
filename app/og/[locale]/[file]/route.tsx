@@ -54,7 +54,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/og/[loca
 
   return new ImageResponse(
     <div style={{ display: "flex", width: "100%", height: "100%", position: "relative", background: "#222222" }}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
+      {/* oxlint-disable-next-line nextjs/no-img-element -- ImageResponse renders plain <img> */}
       <img
         src={hero}
         alt=""
@@ -85,7 +85,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/og/[loca
           padding: "56px 72px",
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
+        {/* oxlint-disable-next-line nextjs/no-img-element -- ImageResponse renders plain <img> */}
         <img src={logo} alt="" width={139} height={100} style={{ width: 139, height: 100 }} />
         <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 940 }}>
           <div style={{ display: "flex", width: 64, height: 8, background: "#4caf50" }} />

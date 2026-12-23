@@ -40,7 +40,7 @@ export function useUploads({
       if (files.length === 0) return;
       const batch = files.map((file) => ({ id: crypto.randomUUID(), name: file.name, percent: 0 }));
       setJobs((current) => [...current, ...batch]);
-      const results: Array<UploadedFile | null> = new Array(files.length).fill(null);
+      const results: Array<UploadedFile | null> = Array.from({ length: files.length }, () => null);
       let next = 0;
       async function worker() {
         while (next < files.length) {
@@ -119,6 +119,8 @@ export function DropZone({
   }
 
   return (
+    // Dropping files is a shortcut; the label's file input does the same by click or keyboard.
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <label
       htmlFor={inputId}
       onDragOver={(e) => {

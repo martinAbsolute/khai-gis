@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/get-convex/convex-js/main/schemas/convex.schema.json",
+  "node": {
+    "nodeVersion": "26"
+  },
+  "aiFiles": {
+    "skills": {
+      "agents": [
+        "codex"
+      ]
+    }
+  }
+}

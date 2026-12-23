@@ -1,4 +1,4 @@
-# khai-gis.info
+# khai-gis
 
 Website of the Department of Geoinformation Technologies and Space Monitoring of
 the Earth (Department 407), National Aerospace University “Kharkiv Aviation
@@ -11,7 +11,8 @@ To run it locally and send changes, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 Vercel pushes the Convex functions first (`convex deploy`), then runs
 `convex deploy --cmd 'pnpm run build'` (see `vercel.json`), using the
-`CONVEX_DEPLOY_KEY` for each environment. Functions go first because the build
+`CONVEX_DEPLOY_KEY` for each environment. The command clears `CONVEX_DEPLOY_CONFIG`:
+the Vercel integration's short-lived tokens currently fail with Convex 1.52. Functions go first because the build
 prerenders pages from Convex queries.
 
 - **Production** (`main`): the production Convex deployment.
@@ -41,7 +42,7 @@ deployment, so publishing refreshes the cached public pages through
 ## Agent guidance
 
 - `AGENTS.md`: project conventions, Next.js and Convex rules (`CLAUDE.md` imports it).
-- `convex/_generated/ai/guidelines.md`: Convex API guidelines. Agent skills live in
+- `node_modules/convex/docs/`: Convex guides for the installed version. Agent skills live in
   `.agents/skills` and `.claude/skills`; refresh them with `pnpm exec convex ai-files update`.
 
 ## License

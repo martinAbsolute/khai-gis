@@ -1,0 +1,124 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "react",
+    "react-perf",
+    "nextjs",
+    "jsx-a11y",
+    "import"
+  ],
+  "jsPlugins": [
+    "@convex-dev/eslint-plugin",
+    {
+      "name": "next-js",
+      "specifier": "@next/eslint-plugin-next"
+    }
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2024": true
+  },
+  "ignorePatterns": [
+    ".agents/**",
+    ".claude/**",
+    ".next/**",
+    "convex/_generated/**",
+    ".import/**",
+    "public/vendor/**",
+    "components/ui/**",
+    "hooks/use-mobile.ts",
+    "hooks/use-highlighted-code.ts",
+    "lib/highlighter.tsx"
+  ],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/react-in-jsx-scope": "off",
+    "typescript/no-explicit-any": "error",
+    "typescript/ban-ts-comment": "error",
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ],
+    "eqeqeq": [
+      "error",
+      "smart"
+    ],
+    "no-var": "error",
+    "prefer-const": "error",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/control-has-associated-label": "off",
+    "jsx-a11y/no-noninteractive-tabindex": "off",
+    "no-array-constructor": "error",
+    "no-unused-expressions": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "typescript/no-this-alias": "error",
+    "react/display-name": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/no-unescaped-entities": "error",
+    "react/require-render-return": "error",
+    "react/static-components": "error",
+    "react/use-memo": "error",
+    "react/preserve-manual-memoization": "error",
+    "react/incompatible-library": "warn",
+    "react/immutability": "error",
+    "react/globals": "error",
+    "react/refs": "error",
+    "react/set-state-in-effect": "error",
+    "react/error-boundaries": "error",
+    "react/purity": "error",
+    "react/set-state-in-render": "error",
+    "react/unsupported-syntax": "warn",
+    "import/no-anonymous-default-export": "warn",
+    "next-js/no-location-assign-relative-destination": "error",
+    "import/namespace": "off",
+    "jsx-a11y/no-autofocus": [
+      "error",
+      {
+        "ignoreNonDOM": true
+      }
+    ]
+  },
+  "settings": {
+    "jsx-a11y": {
+      "components": {
+        "Image": "img",
+        "Link": "a"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "files": [
+        "convex/**/*.ts"
+      ],
+      "rules": {
+        "@convex-dev/no-old-registered-function-syntax": "error",
+        "@convex-dev/require-args-validator": "error",
+        "@convex-dev/explicit-table-ids": "error",
+        "@convex-dev/no-filter-in-query": "error",
+        "@convex-dev/no-top-of-hour-crons": "error",
+        "@convex-dev/no-schema-import-cycle": "error",
+        "@convex-dev/no-duplicate-indexes": "error",
+        "@convex-dev/no-process-env": "error",
+        "@convex-dev/import-wrong-runtime": "off"
+      }
+    }
+  ]
+}

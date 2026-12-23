@@ -16,19 +16,26 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-<!-- convex-ai-start -->
+<!-- BEGIN:convex-agent-rules -->
 
-This project uses [Convex](https://convex.dev) as its backend.
+## This is NOT the Convex you know
 
-When working on Convex code, **always read
-`convex/_generated/ai/guidelines.md` first** for important guidelines on
-how to correctly use Convex APIs and patterns. The file contains rules that
-override what you may have learned about Convex from training data.
+<!-- prettier-ignore -->
+This version of Convex may differ from your training data: APIs, conventions and
+recommended components may all have changed. Before writing any Convex code,
+read `node_modules/convex/docs/what-to-use-when.md` first, then the relevant
+guide in `node_modules/convex/docs/`. They match the installed version.
 
-Convex agent skills for common tasks can be installed by running
-`npx convex ai-files install`.
+<!-- prettier-ignore -->
+If your user has no Convex account, `npx convex dev` runs a backend on this
+machine only. To put the app online without an account, follow
+`node_modules/convex/docs/auth.md`.
 
-<!-- convex-ai-end -->
+`npx convex dev` adds this block back if it's removed, so commit it with your
+work.
+
+<!-- To turn this off, run npx convex ai-files disable. -->
+<!-- END:convex-agent-rules -->
 
 ## Project conventions
 
@@ -46,7 +53,7 @@ with `hooks/use-mobile.ts`, `hooks/use-highlighted-code.ts` and
 - If a change is unavoidable (a real bug, an accessibility fix), keep it small
   and add a `// local change:` comment so it survives an update with
   `pnpm dlx shadcn@latest add <name> --overwrite` (diff before overwriting).
-- They are excluded from ESLint on purpose (see `eslint.config.mjs`).
+- They are excluded from Oxlint and Oxfmt on purpose (see `.oxlintrc.json` and `.oxfmtrc.json`).
 
 ### Content and i18n
 
@@ -66,3 +73,7 @@ green `.title-bar` (use `SectionHeading` / `PageHeader`), grey body copy,
 green (`brand` / `primary`) accents, crimson inline links (`.prose-copy a`),
 square corners, and a dark `ink` footer. Keep new pages in that language
 rather than adding rounded cards or new accent colours.
+
+## Code style
+
+Oxfmt owns formatting (`.oxfmtrc.json`): 160 columns, no semicolons, double quotes, objects collapsed onto one line when they fit. It keeps files short for agents to read and edit, so don't wrap lines by hand. Run `pnpm fix` after editing and `pnpm check` before committing.

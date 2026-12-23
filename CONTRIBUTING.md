@@ -5,18 +5,18 @@ Vercel. This page covers what you need to run it locally and get a change live.
 
 ## 1. Set up once
 
-You need [Node.js](https://nodejs.org) 24+, [pnpm](https://pnpm.io) 10
+You need [Node.js](https://nodejs.org) 26, [pnpm](https://pnpm.io) 12
 (`corepack enable` sets it up from `package.json`), and an account on the
 project's Vercel team (ask the maintainer).
 
 ```bash
-git clone https://github.com/martinAbsolute/khai-gis.info.git
-cd khai-gis.info
+git clone https://github.com/martinAbsolute/khai-gis.git
+cd khai-gis
 pnpm install
 
 pnpm add -g vercel        # or: npm i -g vercel
 vercel login
-vercel link               # pick the martinAbsolute team, project khai-gis.info
+vercel link               # pick the martinAbsolute team, project khai-gis
 vercel env pull .env.local
 ```
 
@@ -44,8 +44,8 @@ alone against the same backend.
 - Read [`AGENTS.md`](AGENTS.md) first. It covers the project conventions:
   vendored `components/ui`, both languages in `messages/` and `lib/content/`,
   `Link` from `@/i18n/navigation`, and the design language.
-- Before pushing, run `pnpm check` (Prettier, TypeScript, ESLint). `pnpm format`
-  fixes formatting.
+- Before pushing, run `pnpm check` (Oxfmt, Oxlint, TypeScript). `pnpm fix`
+  formats and applies lint fixes. The pre-commit hook runs the same checks.
 
 ## 4. Open a pull request
 
