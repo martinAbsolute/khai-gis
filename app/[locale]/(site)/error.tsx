@@ -1,6 +1,8 @@
 "use client"
 
+import * as Sentry from "@sentry/nextjs"
 import { useTranslations } from "next-intl"
+import { useEffect } from "react"
 import { PageHeader } from "@/components/site/section"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
@@ -9,8 +11,12 @@ import { Link } from "@/i18n/navigation"
  * A public page failed to render, usually because Convex couldn't be reached for content
  * that isn't cached yet. The header and footer stay; the visitor can try again or go home.
  */
-export default function SiteError({ retry }: { error: unknown; retry: () => void }) {
+export default function SiteError({ error, retry }: { error: unknown; retry: () => void }) {
   const t = useTranslations("Error")
+
+  useEffect(() => {
+    Sentry.captureException(error)
+  }, [error])
 
   return (
     <div className="pb-20">

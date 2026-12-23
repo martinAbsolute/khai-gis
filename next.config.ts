@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs/config"
 import type { NextConfig } from "next"
 import createNextIntlPlugin from "next-intl/plugin"
 
@@ -31,6 +32,8 @@ const nextConfig: NextConfig = {
   },
   partialPrefetching: true,
   trailingSlash: false,
+  // Inline the Vercel environment (production, preview or development) for Sentry.
+  env: { NEXT_PUBLIC_SENTRY_ENVIRONMENT: process.env.VERCEL_ENV ?? "development" },
   // The share-card route reads these from disk, which file tracing doesn't see.
   outputFileTracingIncludes: {
     "/og/**": [
@@ -68,4 +71,16 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withNextIntl(nextConfig)
+// SENTRY_ORG, SENTRY_PROJECT and SENTRY_AUTH_TOKEN come from Vercel. Without the
+// token (local builds) source maps are not uploaded.
+export default withSentryConfig(withNextIntl(nextConfig), {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  silent: !process.env.CI,
+  // Upload all client chunks so library frames resolve too.
+  widenClientFileUpload: true,
+  sourcemaps: { injectDebugIds: Boolean(process.env.SENTRY_AUTH_TOKEN) },
+  telemetry: false,
+  bundleSizeOptimizations: { excludeDebugStatements: true },
+})

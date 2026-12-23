@@ -29,7 +29,7 @@ export default function proxy(request: NextRequest) {
 
 export const config = {
   // Everything except API routes, the Convex Auth routes (/auth/*, which set
-  // their own cookies), Next and Vercel internals, and files with an
+  // their own cookies), Next and Vercel internals, the Sentry tunnel, and files with an
   // extension (images, PDFs, robots.txt, ...).
-  matcher: "/((?!api|trpc|auth/|auth$|_next|_vercel|.*\\..*).*)",
+  matcher: "/((?!api|trpc|auth/|auth$|_next|_vercel|monitoring$|.*\\..*).*)",
 }
